@@ -2444,6 +2444,10 @@ Specifies the target angle, xangle, and yangle values for the interpolation.
 
 Note: For the nightly build, these have been separated into individual parameters.  
 
+**interpolation.focallength = value (float)**  
+
+Specifies the target focallength value.  
+
 **interpolation.offset = offset_x, offset_y (float, float)**  
 
 Specifies the target x and y offset values for the interpolation.  
@@ -2452,13 +2456,17 @@ Specifies the target x and y offset values for the interpolation.
 
 Specifies the target x and y scale values for the interpolation.  
 
+**interpolation.xangle = xangle (float)** (nightly build only)  
+
+Specifies the target *xangle* value for the interpolation.  
+
 **interpolation.xshear = value (float)**  
 
 Specifies the target xshear value.  
 
-**interpolation.focallength = value (float)**  
+**interpolation.yangle = yangle (float)** (nightly build only)  
 
-Specifies the target focallength value.  
+Specifies the target *yangle* value for the interpolation.  
 
 PalFX is also compatible with the syntax. **interpolation.palfx.time** and **ownppal = 1** are required for any of the parameters to work.  
 
