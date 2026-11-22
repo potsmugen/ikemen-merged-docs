@@ -27,6 +27,7 @@
 - [BGPalFX (old)](#bgpalfx-old)
 - [BGPalFX (changed)](#bgpalfx-changed)
 - [BindToParent (old)](#bindtoparent-old)
+- [BindToPlayer (nightly build only) (new)](#bindtoplayer-nightly-build-only-new)
 - [BindToRoot (old)](#bindtoroot-old)
 - [BindToTarget (old)](#bindtotarget-old)
 - [BindToTarget (changed)](#bindtotarget-changed)
@@ -1286,6 +1287,56 @@ If the player's parent is destroyed (for example, if it is a helper, and execute
 **Example:**  
   
 none
+
+---
+
+<a id="new_bindtoplayer"></a>
+## BindToPlayer (nightly build only) (new)
+
+Binds the player to a specified position relative to the player with the given ID. Works like BindToParent and BindToRoot, but with any player or helper.  
+
+**Required parameters:**  
+
+none  
+
+**Optional parameters:**  
+
+**ID = *player_id* (int)**  
+
+Specifies the ID of the player to bind to.  
+Defaults to -1, which ends the current binding.  
+
+**time = *bind_time* (int)**  
+
+Specify number of ticks that this binding should be effective.  
+Defaults to 1.  
+
+**facing = *facing_flag* (int)**  
+
+If *facing_flag* is -1, makes the player always face the opposite direction from the bind player during the binding time.  
+If *facing_flag* is 1, makes the player always face the same direction as the bind player during the binding time.  
+If *facing_flag* is 0, the player will not turn regardless of what the bind player does.  
+Defaults to 0.  
+
+**pos = *pos_x* (float), *pos_y* (float), *pos_z* (float)**  
+
+*pos_x*, *pos_y* and *pos_z* specify the offsets (from the bind player's axis) to bind to.  
+Defaults to `0, 0, 0`.  
+
+**Notes:**  
+
+A player can only be bound to one other player at a time. A new bind replaces the previous one, including TargetBind and BindToTarget.  
+If the bind player stops existing, the binding is terminated.  
+A player cannot bind to itself, and binding to a player that is already bound to this one cancels that player's bind.  
+
+**Example:**  
+```go
+bindToPlayer{
+    id: p2, ID;
+    pos: 30, 0;
+    facing: 1;
+}
+```
 
 ---
 
