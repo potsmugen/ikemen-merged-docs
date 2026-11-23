@@ -5467,8 +5467,9 @@ none
 **ID = storyboard_ID (int)**  
 The ID of the storyboards to modify. Defaults to -1 (all the player's active storyboards).  
 
-**space = none | stage | screen (string)**  
-Changes the coordinate space used by the storyboard. `none` uses the storyboard's normal rendering and coordinate system without applying match placement or camera transforms.  
+**space = stage | screen | motif (string)**  
+Changes the coordinate space used by the storyboard. `motif` uses the storyboard's normal rendering and coordinate system without applying match placement or camera transforms.  
+Defaults to `motif`.
 
 **pos = x, y (float, float)**  
 Changes the storyboard's position offset.  
@@ -5487,7 +5488,7 @@ Changes how long the storyboard remains bound to the player specified by `bindid
 
 **Notes:**  
 * This state controller modifies the runtime parameters of an active `Storyboard`. It does not modify values stored in the storyboard DEF file.  
-* When `space` is set to `none`, the `pos`, `scale`, `facing`, `bindid`, and `bindtime` placement parameters do not affect rendering. Their values are retained and take effect if the storyboard is later changed to `stage` or `screen` space where applicable.  
+* When `space` is set to `motif`, the `pos`, `scale`, `facing`, `bindid`, and `bindtime` placement parameters do not affect rendering. Their values are retained and take effect if the storyboard is later changed to `stage` or `screen` space where applicable.  
 
 **Example:**
 ```ini
