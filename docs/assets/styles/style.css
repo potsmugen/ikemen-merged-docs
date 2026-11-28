@@ -129,6 +129,13 @@ body {
   cursor: pointer;
 }
 
+/* On phones the fixed button covers content, so let it scroll away */
+@media (max-width: 768px) {
+  .theme-toggle {
+    position: absolute;
+  }
+}
+
 .theme-toggle:hover {
   background-color: var(--page-panel-alt);
 }
