@@ -745,7 +745,11 @@ Explods created in screen space are not affected by camera movement or zoom.
   
 This coordinate space maps to the stage space in which players reside.  
 `0, 0` is the center of the stage at ground level.  
-Explods created in screen space are affected by camera movement and zoom.  
+Explods created in stage space are affected by camera movement and zoom.  
+  
+**auto**  
+  
+Chooses the space from the postype parameter: screen space for front, back, left or right, stage space otherwise.  
 This is the default.  
   
 **pos = *off_x*, *off_y* (float, float)**  
@@ -838,10 +842,11 @@ Set `ontop = 1` to have the explod drawn over all other sprites and background l
 This parameter has precedence over sprpriority.  
 Defaults to 0.  
   
-**shadow = *shadow* (int)**  
+**shadow = *shadow_r*, *shadow_g*, *shadow_b* (int, int, int)**  
   
-If *shadow* is not 0, a shadow will be drawn for the explod, else no shadow will be drawn.  
-Defaults to 0.  
+Sets the color of the shadow drawn for the explod. Each value is from 0 to 255.  
+If *shadow_r* is -1, the default shadow color of the stage is used.  
+Defaults to no shadow if omitted.  
   
 **ownpal = *ownpal_flag* (int)**  
   
@@ -1370,7 +1375,9 @@ The second character must be either `A` for `attack` (a normal hit attack), `T` 
   
 This determines what type of state P2 must be in for P1 to hit. *hit_flags* is a string containing a combination of the following characters:  
   
-`H` for `high`, `L` for `low` or `A` for air. `M` (mid) is equivalent to saying `HL`. `F` is for fall, and if included will allow P1 to juggle falling opponents in the air. `D` is for `lying Down`, and if included allows P1 to hit opponents lying down on the ground. `H`, `L` or `A` (or `M`) must be present in the hitflag string.  
+`H` for `high`, `L` for `low` or `A` for air. `M` (mid) is equivalent to saying `HL`. `F` is for fall, and if included will allow P1 to juggle falling opponents in the air. `D` is for `lying Down`, and if included allows P1 to hit opponents lying down on the ground.  
+`P` is for projectile, and if included allows P1 to hit the opponent's projectiles.  
+`H`, `L` or `A` (or `M`) must be present in the hitflag string.  
   
 Two optional characters are `+` and `-`. If `+` is added, then the hit only affects people in a gethit state. This may be useful for chain-moves that should not affect opponents who were not hit by the first move in the chain attack. If `-` is added, then the hit only affects players that are NOT in a gethit state. You should use `-` for throws and other moves you do not want P1 to be able to combo into. `+` and `-` are mutually exclusive, ie. cannot be used at the same time.  
   
@@ -1402,7 +1409,7 @@ Defaults to the same value as the `animtype` parameter if omitted.
 **fall.animtype = *anim_type* (string)**  
   
 Similar to the `animtype` parameter, this is the animtype to set P2 to if P2 is hit while falling.  
-Defaults to `Up` if air.animtype is `Up`, or `Back` otherwise.  
+Defaults to `Up` if air.animtype is `Up`, `DiagUp` if air.animtype is `DiagUp`, or `Back` otherwise.  
   
 **priority = *hit_prior* (int), *hit_type* (string)**  
   
@@ -1494,7 +1501,7 @@ Defaults to 0 if omitted.
 **guard.slidetime = *slide_time* (int)**  
   
 Same as `ground.slidetime`, but this is the value if P2 guards the hit.  
-Defaults to same value as `guard.hittime`.  
+Defaults to same value as `ground.slidetime`.  
   
 **ground.hittime = *hit_time* (int)**  
   
@@ -1602,9 +1609,10 @@ See below.
 These let you control the minimum and maximum distance of P2 relative to P1, after P2 has been hit. These parameters are not commonly used.  
 Defaults to no change in P2's position if omitted.  
   
-**snap = *x_pos*, *y_pos* (int, int)**  
+**snap = *x_pos*, *y_pos*, *bind_time* (int, int, int)**  
   
 This moves P2 to the specified position relative to P1 if hit.  
+The optional *bind_time* is the number of ticks that P2 stays bound at that position.  
 This parameter is not normally used. If you want to snap P2 to a particular position for a throw, it is recommended you use a `TargetBind` controller in P1's throwing state instead.  
 Defaults to no change in P2's position if omitted.  
   
@@ -1863,13 +1871,9 @@ If *fallset_flag* is -1, then this controller does not change whether the player
 A *fallset_flag* of 0 means that the player should not fall, and a 1 means that he should.  
 Defaults to -1.  
   
-**xvel = *x_velocity* (float)**  
+**velocity = *x_velocity*, *y_velocity* (float, float)**  
   
-See below.  
-  
-**yvel = *y_velocity* (float)**  
-  
-If specified, sets the player's fall.xvel and fall.yvel parameters, respectively.  
+If specified, sets the player's fall.xvel and fall.yvel parameters.  
 See HitDef for a description of these parameters.  
   
 **Example:**  
@@ -2692,10 +2696,11 @@ A positive *off_x* is toward the front of p1.
 Interprets *off_x* relative to the right edge of the screen.  
 A positive *off_x* is toward the front of p1.  
   
-**projshadow = *shadow* (int)**  
+**projshadow = *shadow_r*, *shadow_g*, *shadow_b* (int, int, int)**  
   
-If *shadow* is not 0, a shadow will be drawn for the explod, else no shadow will be drawn.  
-Defaults to 0.  
+Sets the color of the shadow drawn for the projectile. Each value is from 0 to 255.  
+If any value is -1, the default shadow color of the stage is used.  
+Defaults to no shadow if omitted.  
   
 **supermovetime = *move_time* (int)**  
   
@@ -2966,7 +2971,9 @@ Default is 30 ticks (half a second at default speed).
   
 **anim = *anim_no* (int)**  
   
-Specifies the animation number (from fightfx.air) to play during the SuperPause. The default is 30, which is a charging effect. If anim is -1, no animation will be played. If you prepend `S` to *anim_no*, the animation used will be from the player's AIR file. For example, `anim = S10`.  
+Specifies the animation number (from fightfx.air) to play during the SuperPause. The default is 100.  
+If you prepend `S` to *anim_no*, the animation used will be from the player's AIR file. For example, `anim = S10`.  
+If anim is -1, no animation will be played.  
   
 **sound = *snd_grp*, *snd_no* (int, int)**  
   

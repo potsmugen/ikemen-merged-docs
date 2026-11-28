@@ -123,7 +123,8 @@ Gets the animation-time elapsed since the start of a specified element of the cu
 *value1 (int)*  
 Element number to check.  
 *value2 (int)*  
-Value of animation-time to compare with.
+Value of animation-time to compare with.  
+Instead of `[oper] value2`, a range may be used: `= [a, b]` includes both endpoints, `= (a, b)` excludes both, and mixed brackets such as `= [a, b)` include only one.
   
   
 **Return type:**  
@@ -154,6 +155,9 @@ trigger1 = AnimElem = 2, >= 0
 trigger1 = AnimElem = 3, < 0  
 ; True for the whole of the second element of the player's animation, assuming there is a third element.
 ; If a third element does not exist, the second line should read, trigger1 = AnimTime <= 0  
+
+trigger1 = AnimElem = 2, = [0, 4]  
+; True from 0 to 4 game-ticks after the start of the player's second animation element.  
 ```
   
 ## AnimElemNo
@@ -327,7 +331,7 @@ Returns bottom if exprn evaluates to bottom.
 **Example:**  
 ```
 value = atan(1)  
-  Sets value to the arccosine of 1, which is approximately pi/4  
+  Sets value to the arctangent of 1, which is approximately pi/4  
   (possibly with some rounding error.)  
 ```
   
@@ -391,7 +395,7 @@ BackEdgeBodyDist
 none  
   
 **Return type:**  
-float  
+int  
   
 **Error conditions:**  
 none  
@@ -413,7 +417,7 @@ BackEdgeDist
 none  
   
 **Return type:**  
-float  
+int  
   
 **Error conditions:**  
 none  
@@ -660,20 +664,33 @@ The following values of *param_name* return values specified in the `[Velocity]`
   
 - velocity.walk.fwd.x: Returns value of the "walk.fwd" parameter. (float)  
 - velocity.walk.back.x: Returns value of the "walk.back" parameter. (float)  
+- velocity.walk.up.x: Returns value of the "walk.up" parameter. (float)  
+- velocity.walk.down.x: Returns value of the "walk.down" parameter. (float)  
 - velocity.run.fwd.x: Returns x-component of the "run.fwd" parameter. (float)  
 - velocity.run.fwd.y: Returns y-component of the "run.fwd" parameter. (float)  
 - velocity.run.back.x: Returns x-component of the "run.back" parameter. (float)  
 - velocity.run.back.y: Returns y-component of the "run.back" parameter. (float)  
+- velocity.run.down.x: Returns x-component of the "run.down" parameter. (float)  
+- velocity.run.down.y: Returns y-component of the "run.down" parameter. (float)  
+- velocity.run.up.x: Returns x-component of the "run.up" parameter. (float)  
+- velocity.run.up.y: Returns y-component of the "run.up" parameter. (float)  
 - velocity.jump.y: Returns y-component of the "jump.neu" parameter. Note: this is NOT "velocity.jump.neu.y". Only the "neu" parameters take a y-component value. (float)  
 - velocity.jump.neu.x: Returns x-component of the "jump.neu" parameter. (float)  
 - velocity.jump.back.x: Returns value of the "jump.back" parameter. (float)  
 - velocity.jump.fwd.x: Returns value of the "jump.fwd" parameter. (float)  
+- velocity.jump.up.x: Returns value of the "jump.up" parameter. (float)  
+- velocity.jump.down.x: Returns value of the "jump.down" parameter. (float)  
 - velocity.runjump.back.x: Returns value of the "runjump.back" parameter. (float)  
 - velocity.runjump.fwd.x: Returns value of the "runjump.fwd" parameter. (float)  
+- velocity.runjump.up.x: Returns value of the "runjump.up" parameter. (float)  
+- velocity.runjump.down.x: Returns value of the "runjump.down" parameter. (float)  
+- velocity.runjump.y: Returns y-component of the "runjump.fwd" parameter. Note: this is NOT "velocity.runjump.fwd.y". (float)  
 - velocity.airjump.y: Returns y-component of the "airjump.neu" parameter. Note: this is NOT "velocity.airjump.neu.y". (float)  
 - velocity.airjump.neu.x: Returns x-component of the "airjump.neu" parameter. (float)  
 - velocity.airjump.back.x: Returns value of the "airjump.back" parameter. (float)  
 - velocity.airjump.fwd.x: Returns value of the "airjump.fwd" parameter. (float)  
+- velocity.airjump.up.x: Returns value of the "airjump.up" parameter. (float)  
+- velocity.airjump.down.x: Returns value of the "airjump.down" parameter. (float)  
 - velocity.air.gethit.groundrecover.x: Returns x-component of the "air.gethit.groundrecover" parameter. (float)  
 - velocity.air.gethit.groundrecover.y: Returns y-component of the "air.gethit.groundrecover" parameter. (float)  
 - velocity.air.gethit.airrecover.mul.x: Returns x-component of the "air.gethit.airrecover.mul" parameter. (float)  
@@ -694,7 +711,6 @@ The following values of *param_name* return values specified in the `[Movement]`
 - movement.crouch.friction: Returns value of the "crouch.friction" parameter. (float)  
 - movement.stand.friction.threshold: Returns value of the "stand.friction.threshold" parameter. (float)  
 - movement.crouch.friction.threshold: Returns value of the "crouch.friction.threshold" parameter. (float)  
-- movement.jump.changeanim.threshold: Returns value of the "jump.changeanim.threshold" parameter. (float)  
 - movement.air.gethit.groundlevel: Returns value of the "air.gethit.groundlevel" parameter. (float)  
 - movement.air.gethit.groundrecover.ground.threshold: Returns value of the "air.gethit.groundrecover.ground.threshold" parameter. (float)  
 - movement.air.gethit.groundrecover.groundlevel: Returns value of the "air.gethit.groundrecover.groundlevel" parameter. (float)  
@@ -850,7 +866,7 @@ trigger1 = Ctrl
 Returns 1 if the player (or the player's team, in team mode) has ended the round in a draw, 0 otherwise.  
   
 **Format:**  
-Draw  
+DrawGame  
   
 **Arguments:**  
 none  
@@ -989,7 +1005,7 @@ FrontEdgeBodyDist
 none  
   
 **Return type:**  
-float  
+int  
   
 **Error conditions:**  
 none  
@@ -1010,7 +1026,7 @@ FrontEdgeDist
 none  
   
 **Return type:**  
-float  
+int  
   
 **Error conditions:**  
 none  
@@ -1101,7 +1117,7 @@ The game space is defined as the currently-visible area of the stage in which pl
 The dimensions of the game space at a zoom factor of 1.0 is specified by the GameWidth and GameHeight parameters in `mugen.cfg`.  
   
 **Format:**  
-GameHeight  
+GameWidth  
   
 **Arguments:**  
 none  
@@ -1136,9 +1152,11 @@ GetHitVar(param_name)
 **The name of the hit parameter to check. Valid values are:**  
 xveladd, yveladd, type, animtype, airtype, groundtype, damage,  
 hitcount, fallcount, hitshaketime, hittime, slidetime, ctrltime,  
-recovertime, xoff, yoff, zoff, xvel, yvel, yaccel, hitid,  
-chainid, guarded, fall, fall.damage, fall.xvel, fall.yvel,  
-fall.recover, fall.time, fall.recovertime.
+recovertime, xoff, yoff, zoff, xvel, yvel, yaccel, chainid,  
+guarded, isbound, fall, fall.damage, fall.xvel, fall.yvel,  
+fall.recover, fall.time, fall.recovertime, fall.kill,  
+fall.envshake.time, fall.envshake.dir, fall.envshake.freq,  
+fall.envshake.ampl, fall.envshake.phase.
   
   
 **Return type:**  
@@ -1148,8 +1166,8 @@ Depends on specified hit parameter. See Details.
 none  
   
 **Details:**  
-- xveladd: Returns the additional x-velocity that is added to the player's own when he is KOed. (float)  
-- yveladd: Returns the additional y-velocity that is added to the player's own when he is KOed. (float)  
+- xveladd: Returns the additional x-velocity that is added to the player's own when he is KOed. (int)  
+- yveladd: Returns the additional y-velocity that is added to the player's own when he is KOed. (int)  
 - type: Returns the type of the hit: 0 for none, 1 for high, 2 for low, 3 for trip (ground only).  
 - animtype: Returns the animation type of the hit. (0 for light, 1 for medium, 2 for hard, 3 for back, 4 for up, 5 for diag-up)  
 - airtype: Returns the type specified in the HitDef for an air hit.  
@@ -1162,8 +1180,8 @@ none
 - slidetime: Returns time that player slides backwards (on the ground) after the hit. (int)  
 - ctrltime: Returns time before player regains control after guarding the hit. (int)  
 - recovertime: Returns time before player gets up from liedown state. This number counts down to 0 for each game tick, and will count down faster if buttons are hit. (int)  
-- xoff: "Snap" x offset when hit (deprecated)  
-- yoff: "Snap" y offset when hit (deprecated)  
+- xoff: "Snap" x offset when hit (float, deprecated)  
+- yoff: "Snap" y offset when hit (float, deprecated)  
 - xvel: Fixed x-velocity imparted by hit. (float)  
 - yvel: Fixed y-velocity imparted by hit. (float)  
 - yaccel: y acceleration set by the hit. (float)  
@@ -1175,9 +1193,11 @@ none
 - fall.xvel: x velocity after bouncing off ground (float)  
 - fall.yvel: y velocity after bouncing off ground (float)  
 - fall.recover: True if player can recover, false otherwise.  
+- fall.time: Returns the number of game ticks the player has spent falling since being hit. (int)  
 - fall.recovertime: time before player can recover. (int)  
 - fall.kill: value of fall.kill parameter in attacker's hitdef. (int)  
 - fall.envshake.time: See below. (int)  
+- fall.envshake.dir: Returns the direction set by the "fall.envshake.dir" parameter in an attacker's hitdef. (int)  
 - fall.envshake.freq: See below. (float)  
 - fall.envshake.ampl: See below. (int)  
 - fall.envshake.phase: Returns values set by the fall.envshake.\* parameters in an attacker's hitdef. (float)  
@@ -1229,9 +1249,9 @@ A string that has at least one of the letters "S", "C" and "A" for standing, cro
 A set of 2-character strings, separated by commas.  
 Each 2-character string must be of the form described:  
 The first character is either "N" for "normal", "S" for "special", or "H" for "hyper".  
-The second character must be either "A" for "attack" (a normal hit attack) or "T" for "throw".  
+The second character must be "A" for "attack" (a normal hit attack), "T" for "throw", or "P" for "projectile". A single letter on its own ("N", "S" or "H") covers all three.  
 For example, "NA, ST" is for normal attacks and special throws.  
-Assuming the attribute of the player's HitDef is in the form `arg1, arg2`, then the trigger condition is determined to be true only if arg1 is a subset of value1, AND arg2 is a subset of value2.  
+Assuming the attribute of the player's HitDef is in the form `arg1, arg2`, then the trigger condition is determined to be true only if arg1 has at least one state type in common with value1, AND arg2 has at least one attack type in common with value2.  
 See the "attr" parameter of the HitDef controller in Appendix B for details.  
   
 **Return type:**  
@@ -1576,7 +1596,7 @@ positive.
 **Example:**  
 ```
 value = ln(time)  
-  Sets value to the natural logarithm of the player's statetime.  
+  Sets value to the natural logarithm of the player's state time.  
 ```
   
 ## Log (math)
@@ -2018,11 +2038,11 @@ Returns bottom if exprn evaluates to bottom.
   
 **Examples:**  
 ```
-trigger1 = NumExplod >= 4
-; Triggers if the player currently owns 4 or more explods.
+trigger1 = NumTarget >= 4
+; Triggers if the player currently has 4 or more targets.
 
-trigger1 = NumExplod(1234) >= 4
-; Triggers if the player currently owns 4 or more explods with ID 1234.  
+trigger1 = NumTarget(1234) >= 4
+; Triggers if the player currently has 4 or more targets with target ID 1234.  
 ```
   
 ## P1Name
@@ -2044,7 +2064,7 @@ X, Y
 float  
   
 **Error conditions:**  
-none  
+Returns bottom if p2 does not exist (for instance, if the round has been won).  
   
 **Details:**  
 For comparing the Y-distance, P2BodyDist gives the difference in the heights of the players' Y-axes. A negative value means that P2 is above P1.  
@@ -2073,7 +2093,7 @@ X, Y
 float  
   
 **Error conditions:**  
-none  
+Returns bottom if p2 does not exist. (For instance, if the round has been won.)  
   
 **Details:**  
 For comparing the Y-distance, P2Dist gives the difference in the heights of the players' Y-axes. A negative value means that P2 is above P1.  
@@ -2086,11 +2106,13 @@ trigger1 = P2Dist Y <= -12
 ; True if P2 is at least 12 pixels higher up than P1.  
 ```
   
-## P2Life
+## P2Life  
 Same as Life, except that this returns the opponent's life.  
+Returns bottom if p2 does not exist.  
 
-## P2MoveType
+## P2MoveType  
 Same as MoveType, except that this returns the opponent's movetype.  
+Returns bottom if p2 does not exist.  
   
 ## P2Name
 Same as P1Name, except that this returns the name of the primary opponent (the opponent in versus mode, or the first opponent in team mode).  
@@ -2291,7 +2313,7 @@ Returns the number of the state that the player was last in.
 The results of this trigger are not guaranteed to be accurate.  
   
 **Format:**  
-StateNo  
+PrevStateNo  
   
 **Arguments:**  
 none  
@@ -2356,7 +2378,8 @@ Value to compare against. 0 for false, 1 for true.
 **[oper]**  
 =, !=, <, >, <=, >=  
 **value2**  
-Time value to compare against.
+Time value to compare against.  
+Instead of `[oper] value2`, a range may be used: `= [a, b]` includes both endpoints, `= (a, b)` excludes both, and mixed brackets such as `= [a, b)` include only one.
   
   
 **Return type:**  
@@ -2378,6 +2401,9 @@ trigger1 = ProjContact1234 = 1
 
 trigger1 = ProjContact456 = 0, < 15
 ; Triggers if no projectile with ID 456 made contact in the last 15 ticks.
+
+trigger1 = ProjContact = 1, = [0, 15]
+; Triggers if any projectile made contact from 0 to 15 ticks ago.
 ```
   
 ## ProjContactTime
@@ -2429,7 +2455,8 @@ Value to compare against. 0 for false, 1 for true.
 **[oper]**  
 =, !=, <, >, <=, >=  
 **value2**  
-Time value to compare against.
+Time value to compare against.  
+Instead of `[oper] value2`, a range may be used: `= [a, b]` includes both endpoints, `= (a, b)` excludes both, and mixed brackets such as `= [a, b)` include only one.
   
   
 **Return type:**  
@@ -2451,6 +2478,9 @@ trigger1 = ProjGuarded1234 = 1
 
 trigger1 = ProjGuarded = 1, < 15
 ; Triggers if the opponent blocked any projectile in the last 15 ticks.
+
+trigger1 = ProjGuarded = 1, = [0, 15]
+; Triggers if the opponent blocked any projectile from 0 to 15 ticks ago.
 ```
   
 ## ProjGuardedTime
@@ -2460,7 +2490,7 @@ If the specified ID number is 0, then the projectile ID is not checked.
 If no projectile meets all the above conditions, then ProjGuardedTime returns -1.  
   
 **Format:**  
-ProjCancelTime(exprn)  
+ProjGuardedTime(exprn)  
   
 **Arguments:**  
 
@@ -2500,6 +2530,7 @@ Value to compare against. 0 for false, 1 for true.
 =, !=, <, >, <=, >=  
 *value2*  
 Time value to compare against.  
+Instead of `[oper] value2`, a range may be used: `= [a, b]` includes both endpoints, `= (a, b)` excludes both, and mixed brackets such as `= [a, b)` include only one.  
   
 **Return type:**  
 boolean int  
@@ -2520,6 +2551,9 @@ trigger1 = ProjHit1234 = 1
 
 trigger1 = ProjHit1234 = 1, < 15
 ; Triggers if any of the player's projectiles made successful contact with the opponent within the last 15 ticks.
+
+trigger1 = ProjHit = 1, = [0, 15]
+; Triggers if any projectile made successful contact from 0 to 15 ticks ago.
 ```
   
 ## ProjHitTime
@@ -2577,7 +2611,7 @@ trigger1 = Random <= 249
 RightEdge returns the x position of the right edge of the screen, in absolute stage coordinates.  
   
 **Format:**  
-LeftEdge  
+RightEdge  
   
 **Arguments:**  
 none  
@@ -2704,7 +2738,7 @@ trigger1 = RoundState = 2
 ```
   
 ## ScreenPos
-Gets the value of the player's position relative to the top-right corner of the screen.  
+Gets the value of the player's position relative to the top-left corner of the screen.  
   
 **Format:**  
 ScreenPos [component]  
@@ -2790,6 +2824,18 @@ pos = ScreenWidth / 2, ScreenHeight / 2
 Like AnimExist, except that this only checks P1's animation data.  
 If P1 has been given P2's animation data by a hit, SelfAnimExist will not check P2's animation data to determine whether or not a given action exists.  
   
+**Format:**  
+SelfAnimExist(exprn)  
+  
+**Arguments:**  
+
+**exprn**  
+An expression evaluating to an animation number (int).
+  
+  
+**Return type:**  
+boolean int (1 or 0)  
+  
 ## Sin (math)
 Computes the sine of the specified argument (in radians.)  
   
@@ -2835,6 +2881,9 @@ trigger1 = stateno = [200,650]
 ; Returns true if the state number is between 200 and 650, inclusive.  
 ```
   
+## StateTime
+This is a deprecated alias for the Time trigger. See `Time`.  
+  
 ## StateType
 StateType gives the player's state-type. Refer to the section on StateDef in the CNS documentation for more details on StateType.  
 Useful for "move interrupts" in the CMD file.  
@@ -2875,7 +2924,7 @@ StageVar(param_name) [oper] "string"
 **param_name**  
 
 **The name of the stage parameter to check. Valid values are:**  
-info.name, info.displayname, info.authorname.
+info.name, info.displayname, info.author.
   
 **[oper]**  
 =, != (other operators not valid)  
@@ -3078,15 +3127,16 @@ Returns the remainder when the state-time of the player is divided by the specif
 The `%` operator subsumes the functionality of `TimeMod`, so it is recommended that you use `%` instead.  
   
 **Format:**  
-TimeMod [oper] divisor, value1  
+TimeMod = divisor, [oper] value1  
   
 **Arguments:**  
-*[oper]*  
-=, !=, <, >, <=, >=  
 *divisor (int)*  
 Positive number to use as a divisor.  
+*[oper]*  
+=, !=, <, >, <=, >=  
 *value1 (int)*  
-Value to compare remainder against.
+Value to compare remainder against.  
+Instead of `[oper] value1`, a range may be used: `= [a, b]` includes both endpoints, `= (a, b)` excludes both, and mixed brackets such as `= [a, b)` include only one.
   
   
 **Return type:**  
@@ -3099,6 +3149,9 @@ Returns bottom if the divisor is 0.
 ```
 trigger1 = TimeMod = 4, 3  
 ; Triggers when the state-time is 3, 7, 11, 15, ...  
+
+trigger1 = TimeMod = 4, = [2, 3]  
+; Triggers when the state-time remainder is 2 or 3.  
 ```
   
 ## TopEdge

@@ -19,6 +19,8 @@ Ikemen GO documentation:
 https://github.com/ikemen-engine/Ikemen-GO/wiki  
 Copyright (c) Ikemen GO contributors.  
 
+The M.U.G.E.N documentation was validated against the engine itself and updated where it did not match its behavior.
+
 ## Notes
 
 This project is an AI-assisted work.

@@ -20,6 +20,8 @@ Run the scripts from the repository root. They use relative paths, fetch current
 
 This is a documentation merger, not an editorial spellchecker or style linter. Keep validation focused on merge integrity: expected source sections, generated pages, and links between pages. Do not add spelling, grammar, or stylistic checks.
 
+- Struck-through text (`~~...~~`) in `static/*_mugen11.md` is deliberate: it marks M.U.G.E.N statements that no longer hold in Ikemen GO (for example the valid variable number ranges under Var, FVar, SysVar and SysFVar). Keep it when auditing.
+- When correcting `static/*_mugen11.md` against the real engine, document accepted parameters, values, and defaults. Do not describe engine bugs or quirks; the docs are not a bug inventory.
 - The reference pages are generated output. Prefer changing the source Markdown or generator code rather than editing `docs/sctrl.md`, `docs/triggers.md`, or `docs/redirections.md` directly. `docs/index.md` is generated from `static/index_template.md` by the workflow when reference content changes.
 - `merge_lib.py::rewrite_links` maps known trigger/state-controller wiki pages to the generated Pages routes, preserves source heading anchors (including mapped legacy aliases), and sends other extensionless relative wiki-page links to the upstream wiki. Relative paths with file extensions are left alone as likely assets.
 - Generators fail on missing required sections or empty parsed reference entries instead of writing obviously incomplete output. Review these guards when upstream headings change.
@@ -33,3 +35,11 @@ At the follow-up on 2026-09-23, 15 standard-library unit tests passed, all three
 ## Audit baseline (time-sensitive)
 
 At that audit, local `main` was 12 commits behind its available `origin/main` reference. The intervening commits changed generated documentation pages; no generator or workflow files appeared in the diff. The local landing-page timestamp was 2026-07-31, while `origin/main` showed 2026-09-20. Recheck Git state and remote content before relying on these branch and timestamp details.
+
+## Trigger version audit (2026-11-28)
+
+`static/triggers_mugen11.md` was audited against the engine for trigger behavior that changes with a character's `mugenversion`. The only such branches are z-axis: `Pos z` and `ScreenPos z` (pre-1.0 only; they read the stage's startz for the player's slot) and `GetHitVar(zoff)` (pre-1.0 only). These are intentionally left undocumented: Ikemen GO restores the z axis and covers it in the Ikemen pages.
+
+## Open ideas
+
+- Tag corrections made to `static/*_mugen11.md` where the original M.U.G.E.N docs are wrong. First such edit: Explod `space = auto` (default) in `static/sctrl_mugen11.md`.
