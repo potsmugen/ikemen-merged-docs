@@ -5,6 +5,7 @@
 - [enemy (old)](#enemy-old)
 - [enemy(n) (old)](#enemyn-old)
 - [enemyNear (old)](#enemynear-old)
+- [EnemyNear (nighly build only) (changed)](#enemynear-nighly-build-only-changed)
 - [enemyNear(n) (old)](#enemynearn-old)
 - [helper (old)](#helper-old)
 - [Helper (changed)](#helper-changed)
@@ -31,33 +32,47 @@
 
 Redirects the trigger to the first opponent found.  
 Normal helpers and neutral players are not considered opponents.  
-See the related trigger `numenemy` in the trigger documentation.
+See the related trigger `numenemy` in the trigger documentation.  
+Returns bottom if no opponent exists.
 
 ---
 
 ## enemy(n) (old)
 
-`n` should be a well-formed expression that evaluates to a non-negative integer.  
-The trigger is redirected to the n'th opponent.
+`n` should be a well-formed expression that evaluates to a non-negative integer. It defaults to 0.  
+The trigger is redirected to the n'th opponent, where 0 is the first opponent.  
+Returns bottom if there is no n'th opponent.
 
 ---
 
 ## enemyNear (old)
 
-Redirects the trigger to the nearest opponent.
+Redirects the trigger to the nearest opponent.  
+This is equivalent to `enemyNear(0)`.  
+Returns bottom if no opponent exists.
+
+---
+
+<a id="redirection_enemynear"></a>
+## EnemyNear (nighly build only) (changed)
+
+When sorting enemies by distance, height differences now count as well. They only count past the player's own standing height constant, so a far away enemy high above or below no longer beats one standing right next to the player.
 
 ---
 
 ## enemyNear(n) (old)
 
-`n` should be a well-formed expression that evaluates to a non-negative integer.  
-The trigger is redirected to the n'th-nearest opponent.
+`n` should be a well-formed expression that evaluates to a non-negative integer. It defaults to 0.  
+The trigger is redirected to the n'th-nearest opponent.  
+Returns bottom if there is no n'th-nearest opponent.
 
 ---
 
 ## helper (old)
 
-Redirects the trigger to the first helper found. See the related trigger `NumHelper` in the trigger documentation.
+Redirects the trigger to the first helper found. See the related trigger `NumHelper` in the trigger documentation.  
+This is equivalent to `helper(0)`.  
+Returns bottom if no helper exists.
 
 ---
 
@@ -77,8 +92,9 @@ trigger1 = Helper(1005, 1), MoveType = A; The second helper with ID 1005
 
 ## helper(ID) (old)
 
-ID should be a well-formed expression that evaluates to a positive integer. The trigger is then redirected to a helper with the  
-corresponding ID number.
+`ID` should be a well-formed expression that evaluates to a positive integer. The default is 0, which selects the first helper found.  
+The trigger is redirected to the first helper with the corresponding ID number.  
+Returns bottom if no such helper exists.
 
 ---
 
@@ -122,20 +138,23 @@ trigger1 = P2, DizzyPoints <= 100
 
 ## parent (old)
 
-Redirects the trigger to the player's parent. (Player must be a helper.)
+Redirects the trigger to the player's parent. (Player must be a helper.)  
+Returns bottom if the player has no parent.
 
 ---
 
 ## partner (old)
 
-Redirects the trigger to the player's partner. Normal helpers and neutral players are not considered opponents. See the related trigger `numpartner` in the trigger documentation.
+Redirects the trigger to the player's partner. Normal helpers and neutral players are not considered partners. See the related trigger `numpartner` in the trigger documentation.  
+Returns bottom if the player has no partner.
 
 ---
 
 ## partner(n) (old)
 
-`n` should be a well-formed expression that evaluates to a non-negative integer.  
-The trigger is redirected to the n'th partner.
+`n` should be a well-formed expression that evaluates to a non-negative integer. It defaults to 0.  
+The trigger is redirected to the n'th partner, where 0 is the first partner.  
+Returns bottom if there is no n'th partner.
 
 ---
 
@@ -154,8 +173,9 @@ trigger2 = Player(TeamLeader), MoveType = A
 
 ## playerID(n) (old)
 
-`n` should be a well-formed expression that evaluates to a non-negative integer.  
-The trigger is redirected to the player with unique ID equal to `n`. See the `ID` and `PlayerExistID` triggers in the trigger documentation.
+`n` should be a well-formed expression that evaluates to a non-negative integer. The argument is required.  
+The trigger is redirected to the player with unique ID equal to `n`. See the `ID` and `PlayerExistID` triggers in the trigger documentation.  
+Returns bottom if no player with that ID exists.
 
 ---
 
@@ -184,7 +204,8 @@ for i = 0; NumPlayer - 1; 1 {
 
 ## root (old)
 
-Redirects the trigger to the root.
+Redirects the trigger to the root.  
+Returns bottom if the player has no root.
 
 ---
 
@@ -203,7 +224,9 @@ trigger1 = StateOwner,AILevel
 
 ## target (old)
 
-Redirects the trigger to the first target found.
+Redirects the trigger to the first target found.  
+This is equivalent to `target(-1)`.  
+Returns bottom if the player has no target.
 
 ---
 
@@ -223,7 +246,9 @@ trigger1 = Target(-1, 1), Alive; The second target with any ID
 
 ## target(ID) (old)
 
-`ID` should be a well-formed expression that evaluates to a non-negative integer. The trigger is then redirected to a target with the corresponding targetID.  
-The targetID is specified in the `ID` parameter of a HitDef controller.
+`ID` should be a well-formed expression that evaluates to a non-negative integer. The default is -1, which selects the first target found.  
+The trigger is then redirected to a target with the corresponding targetID.  
+The targetID is specified in the `ID` parameter of a HitDef controller.  
+Returns bottom if no such target exists.
 
 ---
