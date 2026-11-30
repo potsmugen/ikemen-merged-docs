@@ -56,6 +56,8 @@
 - [Const720p (old)](#const720p-old)
 - [Cos (math) (old)](#cos-math-old)
 - [Ctrl (old)](#ctrl-old)
+- [CustomBoundLeft (nightly build only) (new)](#customboundleft-nightly-build-only-new)
+- [CustomBoundRight (nightly build only) (new)](#customboundright-nightly-build-only-new)
 - [DebugMode (new)](#debugmode-new)
 - [DecisiveRound (new)](#decisiveround-new)
 - [Defence (new)](#defence-new)
@@ -1868,6 +1870,50 @@ none
 trigger1 = Ctrl  
 ; Triggers if the player has control.  
 ```
+
+---
+
+<a id="new_customboundleft"></a>
+## CustomBoundLeft (nightly build only) (new)
+
+Returns the X coordinate of the player's custom left boundary set by CustomBoundSet. If no custom boundary is active, returns the default left stage boundary.
+
+The returned value uses world coordinates and is unaffected by localcoord, facing or the `camerabound` parameter of CustomBoundSet.
+
+**Format:**  
+CustomBoundLeft
+
+**Arguments:**  
+none
+
+**Return type:**  
+float
+
+**Example:**  
+
+    trigger1 = CustomBoundLeft < -200
+
+---
+
+<a id="new_customboundright"></a>
+## CustomBoundRight (nightly build only) (new)
+
+Returns the X coordinate of the player's custom right boundary set by CustomBoundSet. If no custom boundary is active, returns the default right stage boundary.
+
+The returned value uses world coordinates and is unaffected by localcoord, facing or the `camerabound` parameter of CustomBoundSet.
+
+**Format:**  
+CustomBoundRight
+
+**Arguments:**  
+none
+
+**Return type:**  
+float
+
+**Example:**  
+
+    trigger1 = CustomBoundRight > 200
 
 ---
 
