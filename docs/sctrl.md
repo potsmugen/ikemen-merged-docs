@@ -8,9 +8,9 @@
 - [AllPalFX (old)](#allpalfx-old)
 - [AllPalFx (changed)](#allpalfx-changed)
 - [AngleAdd (old)](#angleadd-old)
+- [AngleAdd, AngleDraw, AngleSet, AngleMul (changed)](#angleadd-angledraw-angleset-anglemul-changed)
 - [AngleDraw (old)](#angledraw-old)
 - [AngleDraw (changed)](#angledraw-changed)
-- [AngleDraw, AngleSet, AngleMul (changed)](#angledraw-angleset-anglemul-changed)
 - [AngleMul (old)](#anglemul-old)
 - [AngleSet (old)](#angleset-old)
 - [AppendToClipboard (old)](#appendtoclipboard-old)
@@ -48,6 +48,7 @@
 - [Depth (new)](#depth-new)
 - [DepthBound (nightly build only) (new)](#depthbound-nightly-build-only-new)
 - [DestroySelf (old)](#destroyself-old)
+- [DestroySelf (changed)](#destroyself-changed)
 - [Dialogue (new)](#dialogue-new)
 - [DisplayToClipboard (old)](#displaytoclipboard-old)
 - [DizzyPointsAdd (new)](#dizzypointsadd-new)
@@ -88,6 +89,7 @@
 - [LifebarAction (new)](#lifebaraction-new)
 - [LifeSet (old)](#lifeset-old)
 - [LoadFile (new)](#loadfile-new)
+- [LoadState (new)](#loadstate-new)
 - [MakeDust (old)](#makedust-old)
 - [MapAdd (new)](#mapadd-new)
 - [MapReset (new)](#mapreset-new)
@@ -120,6 +122,7 @@
 - [ParentMapAdd (new)](#parentmapadd-new)
 - [ParentMapSet (new)](#parentmapset-new)
 - [ParentVarAdd (old)](#parentvaradd-old)
+- [ParentVarAdd, ParentVarSet (changed)](#parentvaradd-parentvarset-changed)
 - [ParentVarSet (old)](#parentvarset-old)
 - [Pause (old)](#pause-old)
 - [PlayBgm (new)](#playbgm-new)
@@ -128,6 +131,7 @@
 - [PlaySnd (old)](#playsnd-old)
 - [PlaySnd (changed)](#playsnd-changed)
 - [PosAdd (old)](#posadd-old)
+- [PosAdd, PosSet, VelAdd, VelMul, VelSet (changed)](#posadd-posset-veladd-velmul-velset-changed)
 - [PosFreeze (old)](#posfreeze-old)
 - [PosSet (old)](#posset-old)
 - [PowerAdd (old)](#poweradd-old)
@@ -153,6 +157,7 @@
 - [RoundTimeSet (new)](#roundtimeset-new)
 - [RunState (nightly build only) (new)](#runstate-nightly-build-only-new)
 - [SaveFile (new)](#savefile-new)
+- [SaveState (new)](#savestate-new)
 - [ScoreAdd (new)](#scoreadd-new)
 - [ScreenBound (old)](#screenbound-old)
 - [ScreenBound (changed)](#screenbound-changed)
@@ -204,6 +209,7 @@
 - [VarRandom (old)](#varrandom-old)
 - [VarRangeSet (old)](#varrangeset-old)
 - [VarSet (old)](#varset-old)
+- [VarSet, VarAdd (changed)](#varset-varadd-changed)
 - [VelAdd (old)](#veladd-old)
 - [VelMul (old)](#velmul-old)
 - [VelSet (old)](#velset-old)
@@ -226,20 +232,18 @@ In all cases, if setting a parameter with an expression, you should be careful t
 
 Both new and old state controllers can now take advantage of some global new features.
 
-
 ## <a name="changed_all_fightfx">fightfx actions</a>
 
-All the remaining CNS parameters used to assign character actions that didn't support the `F` prefix (*[Statedef]*, *ChangeState*, *SelfState*, *ChangeAnim*, *ChangeAnim2*, *Projectile*) have access to loading animations from `fightfx.air`. The implementation is the same as in the *Explod* anim parameter.  
+All the remaining CNS parameters used to assign character actions that didn't support the `F` prefix (*[Statedef]*, *ChangeState*, *SelfState*, *ChangeAnim*, *ChangeAnim2*, *Projectile*) have access to loading animations from `fightfx.air`. The implementation is the same as in the *Explod* anim parameter.
 
-Nightly build only:  
-In addition, prefixes can now take string expressions. For instance `anim = ifelse(random < 500, "F", ""), 40` is now accepted.  
+**Nightly build only:**  
+In addition, prefixes can now take string expressions. For instance `anim = ifelse(random < 500, "F", ""), 40` is now accepted.
 
 **Example:**
 ```ini
 [Statedef 1000]
 anim = F 300
 ```
-
 
 ## <a name="changed_all_redirectid">RedirectID</a>
 
@@ -253,10 +257,10 @@ A poison effect that reduces life, applied without touching the opponent:
 ```ini
 [State -2, Poison]
 type = LifeAdd
-trigger1 = <Is the enemy poisoned?> trigger  
+trigger1 = <Is the enemy poisoned?> trigger
 value = -1
 kill = 0
-RedirectID = <Enemy id here>  
+RedirectID = <Enemy id here>
 ```
 
 Increasing a team leader's map, regardless of who is running it, if leader's map is < 10.
@@ -383,10 +387,9 @@ For instance, for parameter values of `framegap = 5` and `length = 20`:
 - A Mugen character will show afterimages for the 0th, 4th, 9th and 14th recorded frames.
 - An Ikemen character will show afterimages for the 5th, 10th, 15th and 20th recorded frames.
 
-
 ### <a name="changed_afterimage_invertblend">palinvertblend </a>
 
-**palinvertblend = *blend_mode* (int)**  
+**palinvertblend = *blend_mode* (int)**
 
 Inverts current blend mode if enabled so Sub becomes Add and Add becomes Sub.
 
@@ -400,30 +403,50 @@ If character MugenVersion is 1.1 and invertall = 1 and if invertblend param is o
 
 ### <a name="new_afterimage_shader">shader.name</a> (nightly build only)
 
-**shader.name = *"shader_name"* (string)**  
+**shader.name = "*shader_name*" (string)**
 
 Specifying the name of the currently loaded custom shader will apply that shader to the Afterimage.
 
 ### <a name="changed_afterimage_shader_param">shader.paramX</a> (nightly build only)
 
-**shader.paramX = *value* (float)**  
+**shader.paramX = *value* (float)**
 
-Specifies the value to send to the custom shader. The value specified here can be used as a variable within the custom shader.
+Specifies the value to send to the custom shader. The value specified here can be used as a variable within the custom shader.  
 X is limited to 0 to 15, and a maximum of 16 values ​​can be sent.
 
 ### <a name="changed_afterimage_texx.spr">shader.texX.spr</a> (nightly build only)
 
-**shader.texX.spr = *group, image* (int, int)**  
+**shader.texX.spr = *group*, *image* (int, int)**
 
 ### <a name="changed_afterimage_texx.anim">shader.texX.anim</a> (nightly build only)
 
-**shader.texX.anim = *anim_no* (int)**  
+**shader.texX.anim = *anim_no* (int)**
 
 ### <a name="changed_afterimage_shader_playerno">shader.playerno</a> (nightly build only)
 
-**shader.playerno = *player_number* (int)**  
+**shader.playerno = *player_number* (int)**
 
 Specifies the player number who owns the shader to be used. Defaults to own player number.
+
+### <a name="changed_afterimage_alpha">alpha</a>
+
+**alpha = *source*, *dest* (int, int)**  
+Sets the source and destination alpha used by `trans`, as in the [Trans](sctrl#changed_trans) controller. Requires `trans` to be set.
+
+### <a name="changed_afterimage_ignorehitpause">ignorehitpause</a>
+
+**ignorehitpause = *flag* (bool)**  
+Besides its usual meaning, decides whether afterimage frames keep being recorded during hit pause. With the `afterimage.` prefix (Explod, Projectile) it only has this meaning. Defaults to 1.
+
+### <a name="changed_afterimage_palhue">palhue</a>
+
+**palhue = *hue* (int)**  
+Rotates the hue of the afterimages. Works like the PalFX [hue](sctrl#changed_palfx_hue) parameter. Defaults to 0.
+
+### <a name="changed_afterimage_palscroll">palscroll</a> (nightly build only)
+
+**palscroll = *scroll* (int)**  
+Scrolls the palette colors of the afterimages. Works like the PalFX [scroll](sctrl#changed_palfx_scroll) parameter. Defaults to 0.
 
 ---
 
@@ -463,7 +486,7 @@ Same as PalFX, except that this affects the palette of the background and lifeba
 
 ### <a name="changed_allpalfx_invertblend">invertblend</a>
 
-**invertblend = *blend_mode* (int)**  
+**invertblend = *blend_mode* (int)**
 
 Inverts current blend mode if enabled so Sub becomes Add and Add becomes Sub.
 
@@ -492,6 +515,19 @@ none
 **Example:**  
   
 none
+
+---
+
+<a id="changed_angledraw"></a>
+## AngleAdd, AngleDraw, AngleSet, AngleMul (changed)
+
+### <a name="changed_angledraw_xangle">xangle</a>
+
+**xangle = *xangle* (int)**
+
+### <a name="changed_angledraw_yangle">yangle</a>
+
+**yangle = *yangle* (int)**
 
 ---
 
@@ -528,22 +564,9 @@ none
 
 ### <a name="changed_angledraw_pivot">pivot</a> (nightly build only)
 
-**pivot = *pivot_x, pivot_y* (float, float)**  
+**pivot = *pivot_x*, *pivot_y* (float, float)**
 
 Shifts the sprite's rotation center by the specified x and y offsets.
-
----
-
-<a id="changed_angledraw"></a>
-## AngleDraw, AngleSet, AngleMul (changed)
-
-### <a name="changed_angledraw_xangle">xangle</a>
-
-**xangle = *xangle* (int)**  
-
-### <a name="changed_angledraw_yangle">yangle</a>
-
-**yangle = *yangle* (int)**
 
 ---
 
@@ -605,7 +628,7 @@ Unlike Mugen, Ikemen GO can use unlimited amount of numeric arguments. Also it s
 
 This controller allows (de)activating the player's analog vectors without input from a joystick. Values will be clamped to `[-1,1]` with the exception of analog triggers which are normalized to `[0,1]`.
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **leftx = *vector* (float)**  
 Sets the `LeftX` analog vector. Defaults to 0.
@@ -682,42 +705,42 @@ name = ""
 
 This controller allows you to assert up to three input flags simultaneously via single sctrl. Similarly to AssertSpecial, there is no limit how many times this controller is called. Each flag will be automatically "de-asserted" at every game tick, so you must assert a flag for each tick that you want it to be active. Ikemen interprets input flags the same was as if corresponding input keys were pressed.
 
-**Required parameters:**  
+**Required parameters:**
 
 **flag = *flag_name* (string)**  
-String specifying the flag to assert.  
+String specifying the flag to assert.
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **flag2 = *flag_name* (string)**  
-An optional flag to assert.  
+An optional flag to assert.
 
 **flag3 = *flag_name* (string)**  
-Another optional flag to assert.  
+Another optional flag to assert.
 
 **flag4 = *flag_name* (string)**  
-Another optional flag to assert.  
+Another optional flag to assert.
 
 **flag5 = *flag_name* (string)**  
-Another optional flag to assert.  
+Another optional flag to assert.
 
 **flag6 = *flag_name* (string)**  
-Another optional flag to assert.  
+Another optional flag to assert.
 
 **flag7 = *flag_name* (string)**  
-Another optional flag to assert.  
+Another optional flag to assert.
 
 **flag8 = *flag_name* (string)**  
-Another optional flag to assert.  
+Another optional flag to assert.
 
 **enabled = *bool* (int)** (nightly build only)  
 Setting this parameter to 0 will disable the specified flags instead. Defaults to 1.  
-Note: `enabled = 0` disables input flags. Not raw inputs.  
+Note: `enabled = 0` disables input flags. Not raw inputs.
 
 **Details:**  
 The flag name can be one of the following input keys (case sensitive):  
 U, D, L, R, a, b, c, x, y, z, s, d, w, m  
-B, F  
+B, F
 
 **Example:**
 ```go
@@ -849,7 +872,10 @@ Setting this parameter to 0 will disable the specified flags instead. Defaults t
 
 AssertSpecial now allows setting up to 8 flags at a time.
 
-**Example:**  
+**flagN = *flag_name* (string)**  
+`flag4` to `flag8` work like `flag`, `flag2` and `flag3`.
+
+**Example:**
 ```ini
 [State Test]
 type = AssertSpecial
@@ -864,7 +890,7 @@ flag7 = ...
 flag8 = ...
 ```
 
-In addition, the following flags were added or changed.  
+In addition, the following flags were added or changed.
 
 #### <a name="changed_assertspecial_flag_animatehitpause">AnimateHitpause</a>
 
@@ -996,13 +1022,13 @@ Disables the hard-coded state transitions to State 40 when `Ctrl=1 && StateType=
 
 #### <a name="changed_assertspecial_flag_noko">NoKo</a>
 
-While asserted, the player won't die from taking damage.  
+While asserted, the player won't die from taking damage.
 
-If `ikemenversion` is not 0, the `NoKO` flag affects only the player that called it. Otherwise, the MUGEN behavior is replicated, and all players are affected. The new `GlobalNoKo` flag can be used to replicate the old MUGEN behavior.  
+If `ikemenversion` is not 0, the `NoKO` flag affects only the player that called it. Otherwise, the MUGEN behavior is replicated, and all players are affected. The new `GlobalNoKo` flag can be used to replicate the old MUGEN behavior.
 
 #### <a name="changed_assertspecial_flag_nokofall">NoKoFall</a>
 
-While asserted, the player won't be forced to fall when receiving a hit that depletes their remaining life. In Mugen this was hardcoded into Training mode.  
+While asserted, the player won't be forced to fall when receiving a hit that depletes their remaining life. In Mugen this was hardcoded into Training mode.
 
 #### <a name="changed_assertspecial_flag_nokovelocity">NoKoVelocity</a>
 
@@ -1046,7 +1072,7 @@ While asserted, disables displaying stunbars by this playerno.
 
 #### <a name="changed_assertspecial_flag_notimedisplay">NoTimeDisplay</a>
 
-While asserted, disables displaying the fight screens `[Time]` elements.  
+While asserted, disables displaying the fight screens `[Time]` elements.
 
 #### <a name="changed_assertspecial_flag_noturntarget">NoTurnTarget</a>
 
@@ -1234,19 +1260,19 @@ Same as PalFX, except that this affects the palette of the background and lifeba
 <a id="changed_bgpalfx"></a>
 ## BGPalFX (changed)
 
-BGPalFX now also accepts `ID` and `index` parameters. This allows it to apply PalFX to specific BG elements of the stage.  
+BGPalFX now also accepts `ID` and `index` parameters. This allows it to apply PalFX to specific BG elements of the stage.
 
-**Note: This feature was moved to `ModifyStageBG` in the nightly builds. It is now deprecated.**  
+**Note: This feature was moved to `ModifyStageBG` in the nightly builds. It is now deprecated.**
 
 ### <a name="changed_bgpalfx_id">ID</a>
 
-The ID of the stage BG element to affect. Defaults to -1 (any).  
+The ID of the stage BG element to affect. Defaults to -1 (any).
 
 ### <a name="changed_bgpalfx_index">Index</a>
 
-The index of the stage BG element to affect. Defaults to -1 (any).  
+The index of the stage BG element to affect. Defaults to -1 (any).
 
-**Example:**  
+**Example:**
 ```ini
 [State Test]; Invert colors for the sixth BG element with any ID
 type = BGPalFX
@@ -1298,43 +1324,43 @@ none
 <a id="new_bindtoplayer"></a>
 ## BindToPlayer (nightly build only) (new)
 
-Binds the player to a specified position relative to the player with the given ID. Works like BindToParent and BindToRoot, but with any player or helper.  
+Binds the player to a specified position relative to the player with the given ID. Works like BindToParent and BindToRoot, but with any player or helper.
 
-**Required parameters:**  
+**Required parameters:**
 
-none  
+none
 
-**Optional parameters:**  
+**Optional parameters:**
 
-**ID = *player_id* (int)**  
+**ID = *player_id* (int)**
 
 Specifies the ID of the player to bind to.  
-Defaults to -1, which ends the current binding.  
+Defaults to -1, which ends the current binding.
 
-**time = *bind_time* (int)**  
+**time = *bind_time* (int)**
 
 Specify number of ticks that this binding should be effective.  
-Defaults to 1.  
+Defaults to 1.
 
-**facing = *facing_flag* (int)**  
+**facing = *facing_flag* (int)**
 
 If *facing_flag* is -1, makes the player always face the opposite direction from the bind player during the binding time.  
 If *facing_flag* is 1, makes the player always face the same direction as the bind player during the binding time.  
 If *facing_flag* is 0, the player will not turn regardless of what the bind player does.  
-Defaults to 0.  
+Defaults to 0.
 
-**pos = *pos_x* (float), *pos_y* (float), *pos_z* (float)**  
+**pos = *pos_x* (float), *pos_y* (float), *pos_z* (float)**
 
 *pos_x*, *pos_y* and *pos_z* specify the offsets (from the bind player's axis) to bind to.  
-Defaults to `0, 0, 0`.  
+Defaults to `0, 0, 0`.
 
-**Notes:**  
+**Notes:**
 
 A player can only be bound to one other player at a time. A new bind replaces the previous one, including TargetBind and BindToTarget.  
 If the bind player stops existing, the binding is terminated.  
-A player cannot bind to itself, and binding to a player that is already bound to this one cancels that player's bind.  
+A player cannot bind to itself, and binding to a player that is already bound to this one cancels that player's bind.
 
-**Example:**  
+**Example:**
 ```go
 bindToPlayer{
     id: p2, ID;
@@ -1436,20 +1462,22 @@ The index of the target to bind to. Defaults to 0 (first one).
 <a id="new_camera"></a>
 ## Camera [EXPERIMENTAL] (new)
 
-**This SCTRL is still experimental and subject to possible changes, there is no guarantee this will be supported as is in future IKEMEN Go versions.**  
+**This SCTRL is still experimental and subject to possible changes, there is no guarantee this will be supported as is in future IKEMEN Go versions.**
 
-Changes the camera position and the way players interact with screen and stage edges.  
+Changes the camera position and the way players interact with screen and stage edges.
 
-**Required parameters:**  
+**Required parameters:**
 
 **view = "*view_type*" (string)**  
 Specifies the type of view to implement.  
-Valid values are "Fighting", "Follow" or "Free". Fighting works like common MUGEN camera. Follow anchors the camera to a specific player/helper and follows it. Free is not bound to anything other than the own camera's limitations.  
+Valid values are "Fighting", "Follow" or "Free". Fighting works like common MUGEN camera. Follow anchors the camera to a specific player/helper and follows it. Free is not bound to anything other than the own camera's limitations.
 
-**Optional parameters:**  
+**Optional parameters:**
 
-Pos: X (float), Y (float). This should be used during Free view, as it lets a character directly control the camera position values.  
-FollowID: ID (int). When in Follow view and a player/helper ID is specified in this parameter, camera will start following that player/helper.  
+**pos = *x*, *y* (float, float)**  
+This should be used during Free view, as it lets a character directly control the camera position values.  
+**followid = *id* (int)**  
+When in Follow view and a player/helper ID is specified in this parameter, camera will start following that player/helper.
 
 **Details:**  
 When in Free view, Screenbound and Movecamera will not influence camera or char positions. Follow view will only be influenced by Screenbound/Movecamera from the player being followed (this might change in the future).
@@ -1543,14 +1571,14 @@ This parameter lets a character use the specified animation from another charact
 
 Selects which movelist assigned in the character's DEF file should be displayed in the Pause menu command list.
 
-**Required parameters:**  
+**Required parameters:**
 
-none  
+none
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **value = *movelist_index* (int)**  
-Specifies the index of the movelist to use. Defaults to 0.  
+Specifies the index of the movelist to use. Defaults to 0.
 
 The movelist files are specified in the character's DEF file, under the `[Files]` group. `movelist` and `movelist0` both refer to index 0.
 
@@ -1605,6 +1633,11 @@ ctrl = 1
 Due to the way State -1 is normally used to read inputs and change states, Mugen had it so that using a `ChangeState` in a negative state would stop the execution of the rest of the code in that state. Setting `Continue` to 1 will disable this behavior.  
 When a `ChangeState` is redirected, `Continue` will default to 1.
 
+### <a name="changed_changestate_readplayerid">ReadPlayerID</a>
+
+**readplayerid = *player_id* (int)**  
+Change to the state of the character with the specified Player ID. If successful, it would take the character with the specified PlayerID to the selected state.
+
 ---
 
 ## ClearClipboard (old)
@@ -1652,32 +1685,32 @@ Sets custom horizontal boundaries for the player, replacing the normal stage bou
 
 Custom boundaries affect movement restrictions, edge related triggers, corner push.
 
-**Required parameters:**  
+**Required parameters:**
 
-none  
+none
 
-**Optional parameters:**  
+**Optional parameters:**
 
-**left = *left_bound* (float)**  
+**left = *left_bound* (float)**
 
 Specifies the left boundary.  
 If omitted, the current custom left boundary is retained, or the default stage left boundary is used if no custom boundary is active.
 
-**right = *right_bound* (float)**  
+**right = *right_bound* (float)**
 
 Specifies the right boundary.  
 If omitted, the current custom right boundary is retained, or the default stage right boundary is used if no custom boundary is active.
 
-**time = *time* (int)**  
+**time = *time* (int)**
 
 Number of ticks the custom boundaries remain active. Set to -1 to make them last indefinitely, or 0 to immediately restore the normal boundaries.  Defaults to 1.
 
-**camerabound = *bound_flag* (bool)**  
+**camerabound = *bound_flag* (bool)**
 
 If set to 1, both the camera boundaries and the custom boundaries are enforced. If set to 0, only the custom boundaries are enforced, allowing the player to move outside the visible screen.  
 Defaults to 1.
 
-**postype = *position_type* (string)**  
+**postype = *position_type* (string)**
 
 Specifies the reference position for `left` and `right`.
 
@@ -1686,7 +1719,7 @@ Specifies the reference position for `left` and `right`.
 
 Defaults to `None`.
 
-**Details:**  
+**Details:**
 
 The `left` and `right` parameters use world coordinates and are not scaled by the player's localcoord or affected by facing.
 
@@ -1694,7 +1727,7 @@ Helpers inherit their parent's custom boundaries when created.
 
 The `CustomBoundLeft` and `CustomBoundRight` triggers can be used to retrieve the current boundary positions.
 
-**Examples:**  
+**Examples:**
 
 Restrict the player to a specific area for 120 ticks:
 ```ini
@@ -1758,31 +1791,31 @@ value = 0.5
 <a id="changed_defencemulset"></a>
 ## DefenceMulSet (changed)
 
-In Mugen, `DefenceMulSet` changes the player's final defense multiplier. That means it will override any defense buffs such as those gained through the `fall.defence_up` constant or the `SuperPause` `p2defmul` parameter. In Ikemen GO, it is only another multiplier, meaning the other defense buffs will still work correctly.  
+In Mugen, `DefenceMulSet` changes the player's final defense multiplier. That means it will override any defense buffs such as those gained through the `fall.defence_up` constant or the `SuperPause` `p2defmul` parameter. In Ikemen GO, it is only another multiplier, meaning the other defense buffs will still work correctly.
 
 ### <a name="changed_defencemulset_ikemenversion">IkemenVersion</a>
 
-Characters with `ikemenversion` will have `DefenceMulSet` work correctly and more intuitively by default. See `MulType` and `OnHit`.  
+Characters with `ikemenversion` will have `DefenceMulSet` work correctly and more intuitively by default. See `MulType` and `OnHit`.
 
 ### <a name="changed_defencemulset_multype">MulType</a>
 
-**multype = *bvalue* (boolean int)**  
+**multype = *bvalue* (boolean int)**
 
-Defines how damage taken should be multiplied.  
+Defines how damage taken should be multiplied.
 
 If 0, damage taken is multiplied by `value`.  
-If 1, defense is multiplied by `value` (therefore the damage is divided).  
+If 1, defense is multiplied by `value` (therefore the damage is divided).
 
-Defaults to 1 for characters with `ikemenversion`, and to 0 otherwise.  
+Defaults to 1 for characters with `ikemenversion`, and to 0 otherwise.
 
 ### <a name="changed_defencemulset_onhit">OnHit</a>
 
-**onHit = *bvalue* (boolean int)**  
+**onHit = *bvalue* (boolean int)**
 
 Defines if the defense value should also apply outside of `moveType = H`.
 
 If 0, the defense value works without delay.  
-If 1, the defense value is only active if the char is already in `moveType = H`.  
+If 1, the defense value is only active if the char is already in `moveType = H`.
 
 Defaults to 0 for characters with `ikemenversion`, and 1 otherwise.
 
@@ -1804,20 +1837,20 @@ ignorehitpause = 1
 
 Temporarily changes the depth size of the player's for 1 frame. Similar to Width in function.
 
-**Required parameters:**  
+**Required parameters:**
 
-none  
+none
 
-**Optional parameters:**  
+**Optional parameters:**
 
-**edge = *edgedepth_front, edgedepth_back* (int, int)**  
-Sets the player's edge depth in front and behind. Edge depth determines how close the player can get to the topbound and botbound of the screen. These parameters default to 0,0 if omitted.  
+**edge = *edgedepth_front*, *edgedepth_back* (int, int)**  
+Sets the player's edge depth in front and behind. Edge depth determines how close the player can get to the topbound and botbound of the screen. These parameters default to 0,0 if omitted.
 
-**player = *playdepth_front, playdepth_back* (int, int)**  
-Sets the player depth in front and behind. Player depth determines how close the player can get to other players depth and also determines the hitable depth area of a player. These parameters default to 0,0 if omitted  
+**player = *playdepth_front*, *playdepth_back* (int, int)**  
+Sets the player depth in front and behind. Player depth determines how close the player can get to other players depth and also determines the hitable depth area of a player. These parameters default to 0,0 if omitted
 
 **Alternate syntax:**  
-**value = *value = depth_front, depth_back* (int, int)**  
+**value = value = depth_front, *depth_back* (int, int)**  
 This is a shorthand syntax for setting both edge depth and player depth simultaneously. This may only be used if the edge and player parameters are not specified.
 
 **Example:**
@@ -1837,11 +1870,11 @@ edge = 0, 0
 
 Lets a character bypass topbound and botbound from stage.
 
-**Required parameters:**  
+**Required parameters:**
 
-none  
+none
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **value = *bound_flag* (boolean)**  
 If bound_flag is 0, the player will be allowed to move off the z boundaries. If 1, the player is constrained within the zboundaries.  
@@ -1849,7 +1882,7 @@ Defaults to 0 if omitted.
 
 **movecamera = *move_z_flag* (boolean)**  
 If 1, specifies that camera should pan to follow the player in the z direction.  
-Defaults to 0 if omitted.  
+Defaults to 0 if omitted.
 
 **Example:**
 ```ini
@@ -1895,23 +1928,33 @@ none
 
 ---
 
+<a id="changed_destroyself"></a>
+## DestroySelf (changed)
+
+### <a name="changed_destroyself_removetexts">RemoveTexts</a>
+
+**removetexts = *flag* (bool)**  
+If set to 1, also removes the texts created by the player with the [Text](sctrl#new_textrender) controller. Defaults to 0.
+
+---
+
 <a id="new_dialogue"></a>
 ## Dialogue (new)
 
 Assigns dialogue data to be displayed either right before the lifebar calls the fight during first round (last frame of  RoundState = 1) or at the last active frame of the final round (RoundState = 4, right before screen starts fading out). If more than 1 player calls this sctrl, who will end up initiating dialogue is chosen randomly.
 
-**Required parameters:**  
+**Required parameters:**
 
 **textX = "*dialogue_info*" (string)**  
 String containing information needed for displaying dialogue. There can be multiple *text* parameters assigned, each suffixed with numbers in ascending order. The parameter stores both text, as well as optional tokens (enclosed in <> brackets) for controlling other aspects of dialogue (listed below).
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **hidebars = *bars_flag* (int)**  
-Set to nonzero to hide lifebars as soon as the sctrl is called (by default lifebar is hidden only when actual dialogue starts).  
+Set to nonzero to hide lifebars as soon as the sctrl is called (by default lifebar is hidden only when actual dialogue starts).
 
 **force = *force_flag* (int)**  
-Set to nonzero to force dialogue start immediately, ignoring normal rules.  
+Set to nonzero to force dialogue start immediately, ignoring normal rules.
 
 How the rendered dialogue will look like (positioning, default face sprites, background definition, default time between text etc.) is controlled by `[Dialogue Info]` screenpack parameters (refer to system.def distributed with engine for a working example). By default player who called the state controller will use screenpack parameters prefixed with *p1* and his *enemy(0)* will be assigned to use *p2* parameters (this is adjustable via text tokens).
 
@@ -2020,10 +2063,13 @@ The value of var(17) is 1, which is 4.347826% of 23.
 
 Adds the specified amount to the player's dizzy points.
 
-**Required parameters:**  
+**Required parameters:**
 
 **value = *add_amt* (int)**  
-*add_amt* is the number to add to the player's dizzy points.  
+*add_amt* is the number to add to the player's dizzy points.
+
+**absolute = *abs_flag* (bool)**  
+If set to 1, the value is not divided by the player's defence multiplier. Defaults to 0.
 
 **Example:**
 ```go
@@ -2037,10 +2083,10 @@ dizzyPointsAdd{value: 10}
 
 Sets the amount of dizzy points that the player has.
 
-**Required parameters:**  
+**Required parameters:**
 
 **value = *set_amt* (int)**  
-*set_amt* is the new value to set the player's dizzy points to.  
+*set_amt* is the new value to set the player's dizzy points to.
 
 **Example:**
 ```go
@@ -2054,10 +2100,10 @@ dizzyPointsSet{value: 100}
 
 Sets the player's Dizzy flag. For the duration that this flag is set, combo hit counter does not reset and the combo count lifebar text will stay on screen.
 
-**Required parameters:**  
+**Required parameters:**
 
 **value = *dizzy_flag* (int)**  
-Set to nonzero to add Dizzy flag, or 0 to remove it.  
+Set to nonzero to add Dizzy flag, or 0 to remove it.
 
 **Example:**
 ```go
@@ -2139,16 +2185,16 @@ none
 
 ### <a name="changed_envshake_decay">Decay</a>
 
-**decay = *exponent* (float)**  
+**decay = *exponent* (float)**
 
-Applies an exponential decay to the shake amplitude over time, making it fade out automatically.  
+Applies an exponential decay to the shake amplitude over time, making it fade out automatically.
 
 - `decay = 0`: no fading
 - `0 < decay < 1`: fades slow, then fast
 - `decay = 1`: fades linearly
 - `decay > 1`: fades fast, then slow
 
-**Example:**  
+**Example:**
 ```ini
 [State Shake]
 type = envshake
@@ -2161,19 +2207,19 @@ decay = 1.5
 
 ### <a name="changed_envshake_dir">Dir</a>
 
-**dir = *angle* (int)**  
+**dir = *angle* (int)**
 
 Changes the direction in degrees in which the shake is applied. Defaults to 0. For a negative amplitude, 90 will make the screen shake from left to right.
 
 ### <a name="changed_envshake_diradd">DirAdd</a>
 
-**diradd = *angle* (int)**  
+**diradd = *angle* (int)**
 
-Increases the shaking angle by the specified value each frame. Allows the effect to appear more exaggerated and erratic.  
+Increases the shaking angle by the specified value each frame. Allows the effect to appear more exaggerated and erratic.
 
 ### <a name="changed_envshake_mul">Mul</a>
 
-**mul = *factor* (float)**  
+**mul = *factor* (float)**
 
 For every EnvShake cycle, the amplitude is multiplied by this value. Defaults to 1. Cycle duration is determined by frequency, with a frequency of 180 needing two frames to complete one cycle.
 
@@ -2188,7 +2234,7 @@ freq = 180
 mul = 0.9
 ```
 
-In this case, the screen shakes 5 pixels in the first cycle, then 4.50 pixels, then 4.05 and so on.  
+In this case, the screen shakes 5 pixels in the first cycle, then 4.50 pixels, then 4.05 and so on.
 
 Note: This parameter has been superseded by the `decay` parameter.
 
@@ -2479,41 +2525,41 @@ For example, assume the player has an x velocity of 5 and a position of (160, 0)
 ## Explod (changed)
 
 ### <a name="changed_explod_aferimage">AfterImage</a>
-Explods now support AfterImage parameters (e.g. afterimage.time, afterimage.length, afterimage.trans). Usage is identical to Projectile's AfterImage.
+Accepts the [AfterImage](sctrl#changed_afterimage) parameters with the `afterimage.` prefix, for example `afterimage.time`. <!-- inherit: afterimage prefix=afterimage. -->
 
 ### <a name="changed_explod_animelem">AnimElem</a>
 
-**animelem = *elem_no* (int)**  
+**animelem = *elem_no* (int)**
 
 Sets the element where the explod's animation should start. Defaults to 1.
 
 ### <a name="changed_explod_animplayerno">AnimPlayerNo</a>
 
-**animplayerno = *playerno* (int)**  
+**animplayerno = *playerno* (int)**
 
 This parameter lets a explod use the specified animation from another character. Defaults to own playerno.
 
 ### <a name="changed_explod_hidewithbars">HideWithBars</a>
 
-**hidewithbars = *bvalue* (boolean int)**  
+**hidewithbars = *bvalue* (boolean int)**
 
 This parameter hides the explod automatically when the fight screen is hidden. Defaults to 0.
 
 ### <a name="changed_explod_spriteplayerno">SpritePlayerNo</a>
 
-**spriteplayerno = *playerno* (int)**  
+**spriteplayerno = *playerno* (int)**
 
 This parameter lets a explod use the specified sprites from another character. Defaults to own playerno.
 
 ### <a name="changed_explod_animelemtime">AnimElemTime</a>
 
-**animelemtime = *time* (int)**  
+**animelemtime = *time* (int)**
 
 Sets the time at which the explod's animation element should start. Defaults to 0.
 
 ### <a name="changed_explod_animfreeze">AnimFreeze</a>
 
-**animfreeze = *bvalue* (boolean int)**  
+**animfreeze = *bvalue* (boolean int)**
 
 Freezes the explod's animation. Defaults to 0.
 
@@ -2548,88 +2594,88 @@ ignorehitpause = 1
 
 ### <a name="changed_explod_focallength">FocalLength</a>
 
-Focal Length of the projection. Does nothing when `projection` is not perspective or perspective2.
-This value is fixed in Mugen 1.1, the explods will look differently under different different resolution/loaclcoord/camera zoom.
-In Ikemen, this value scales internally like xy scales so that the explods will always look the same.
+Focal Length of the projection. Does nothing when `projection` is not perspective or perspective2.  
+This value is fixed in Mugen 1.1, the explods will look differently under different different resolution/loaclcoord/camera zoom.  
+In Ikemen, this value scales internally like xy scales so that the explods will always look the same.  
 Default value is 2048.
 
 ### <a name="changed_explod_fricction">Friction</a>
 
 Applies friction to explod on the defined axis (Friction value example: 0.95).
 
-**Friction = friction_x, friction_y, friction_z (float, float, float)**  
+**Friction = *friction_x*, *friction_y*, *friction_z* (float, float, float)**
 
 ### <a name="changed_explod_interpolation">Interpolation</a>
 
-Interpolation works just as the .air counterpart, interpolating linearly between 2 values.  
+Interpolation works just as the .air counterpart, interpolating linearly between 2 values.
 
 The syntax is as follows:  
 **interpolation.parameter**  
-Where "parameter" is the property that will be interpolated.  
+Where "parameter" is the property that will be interpolated.
 
-**interpolation.time** is required for any of the parameters to work.  
+**interpolation.time** is required for any of the parameters to work.
 
-**interpolation.time = value (int)**  
+**interpolation.time = *value* (int)**
 
-Specifies the time period of the animation (if omitted, defaults to 0).  
+Specifies the time period of the animation (if omitted, defaults to 0).
 
-**interpolation.animelem = elem_no (int)**  
+**interpolation.animelem = *elem_no* (int)**
 
-Specifies the target animelem for the interpolation. If animelem is omitted, defaults to 1. animfreeze will stop the animation from going further than interpolation.animelem.  
+Specifies the target animelem for the interpolation. If animelem is omitted, defaults to 1. animfreeze will stop the animation from going further than interpolation.animelem.
 
-**interpolation.alpha = alpha_source, alpha_dest (int, int)**  
+**interpolation.alpha = *alpha_source*, *alpha_dest* (int, int)**
 
-Specifies the source and destination alpha values for the interpolation. sub and add1 are not supported.  
+Specifies the source and destination alpha values for the interpolation. sub and add1 are not supported.
 
-**interpolation.angle = angle, xangle, yangle (float, float, float)**  
+**interpolation.angle = *angle*, *xangle*, *yangle* (float, float, float)**
 
-Specifies the target angle, xangle, and yangle values for the interpolation.  
+Specifies the target angle, xangle, and yangle values for the interpolation.
 
-Note: For the nightly build, these have been separated into individual parameters.  
+Note: For the nightly build, these have been separated into individual parameters.
 
-**interpolation.focallength = value (float)**  
+**interpolation.focallength = *value* (float)**
 
-Specifies the target focallength value.  
+Specifies the target focallength value.
 
-**interpolation.offset = offset_x, offset_y (float, float)**  
+**interpolation.offset = *offset_x*, *offset_y* (float, float)**
 
-Specifies the target x and y offset values for the interpolation.  
+Specifies the target x and y offset values for the interpolation.
 
-**interpolation.scale = scale_x, scale_y (float, float)**  
+**interpolation.scale = *scale_x*, *scale_y* (float, float)**
 
-Specifies the target x and y scale values for the interpolation.  
+Specifies the target x and y scale values for the interpolation.
 
-**interpolation.xangle = xangle (float)** (nightly build only)  
+**interpolation.xangle = *xangle* (float)** (nightly build only)
 
-Specifies the target *xangle* value for the interpolation.  
+Specifies the target *xangle* value for the interpolation.
 
-**interpolation.xshear = value (float)**  
+**interpolation.xshear = *value* (float)**
 
-Specifies the target xshear value.  
+Specifies the target xshear value.
 
-**interpolation.yangle = yangle (float)** (nightly build only)  
+**interpolation.yangle = *yangle* (float)** (nightly build only)
 
-Specifies the target *yangle* value for the interpolation.  
+Specifies the target *yangle* value for the interpolation.
 
-PalFX is also compatible with the syntax. **interpolation.palfx.time** and **ownppal = 1** are required for any of the parameters to work.  
+PalFX is also compatible with the syntax. **interpolation.palfx.time** and **ownppal = 1** are required for any of the parameters to work.
 
-**interpolation.palfx.mul = mul_r, mul_g, mul_b (int, int, int)**
+**interpolation.palfx.mul = *mul_r*, *mul_g*, *mul_b* (int, int, int)**
 
 Specifies the target red, green, and blue multiplication values. If palfx.mul is omitted, defaults to 256, 256, 256.
 
-**interpolation.palfx.add = add_r, add_g, add_b (int, int, int)**
+**interpolation.palfx.add = *add_r*, *add_g*, *add_b* (int, int, int)**
 
 Specifies the target red, green, and blue addition values. If palfx.add is omitted, defaults to 0, 0, 0.
 
-**interpolation.palfx.hue = value (int)**
+**interpolation.palfx.hue = *value* (int)**
 
 Specifies the target hue value. If palfx.hue is omitted, defaults to 0.
 
-**interpolation.palfx.scroll = value (float)** (nightly build only)
+**interpolation.palfx.scroll = *value* (float)** (nightly build only)
 
 Specifies the target scroll value. If palfx.scroll is omitted, defaults to 0.
 
-**interpolation.palfx.color = value (int)**
+**interpolation.palfx.color = *value* (int)**
 
 Specifies the target color value. If palfx.color is omitted, defaults to 256.
 
@@ -2676,11 +2722,12 @@ interpolation.palFx.mul = 256, 0, 0;
 ### <a name="changed_explod_layerno">LayerNo</a>
 
 Specify on which layer the explod should be drawn. Valid values are -1, 0 and 1. Defaults to the same layer as the player.  
-Layer number 1 is effectively the same as the legacy `ontop` parameter.  
+Layer number 1 is effectively the same as the legacy `ontop` parameter.
 
 ### <a name="changed_explod_palfx">PalFx</a>
 
-Apply palette effects on explods. The parameters are the same as in the HitDef controller. Requires `ownpal` to be a nonzero value.
+Applies palette effects to the explod. Accepts the [PalFX](sctrl#changed_palfx) parameters with the `palfx.` prefix, for example `palfx.hue`. <!-- inherit: palfx prefix=palfx. -->  
+Requires `ownpal` to be a nonzero value.
 
 ### <a name="changed_explod_projection">Projection</a>
 
@@ -2697,85 +2744,77 @@ If 0, disables reflection on the explod regardless of its shadow color. If 1, en
 
 If set to 1, the Explod will be removed if the character changes state. Defaults to 0.
 
-
 ### <a name="changed_explod_shader">Shader</a>
 
-**shader = *"shader_name"* (string)**  
+Accepts the [ShaderSet](sctrl#new_shaderset) parameters with the `shader.` prefix, for example `shader.name`. (nightly build only) <!-- inherit: shaderset prefix=shader. -->
+
+**shader = "*shader_name*" (string)**
 
 Specifying the name of the currently loaded custom shader will apply that shader to Explod.
 
 Note: In the nightly build the syntax changed to `shader.name`.
 
-
 ### <a name="changed_explod_shadertime">ShaderTime</a>
 
-**shadertime = *time* (int)**  
+**shadertime = *time* (int)**
 
 Specifying this parameter will remove the custom shader after it has been displayed for the specified number of ticks. The default value is -1.
 
 Note: In the nightly build the syntax changed to `shader.time`.
 
-
 ### <a name="changed_explod_shadersaram.px">ShaderParam.pX</a>
 
-**shaderparam.pX = *value* (float)**  
+**shaderparam.pX = *value* (float)**
 
-Specifies the value to send to the custom shader. The value specified here can be used as a variable within the custom shader.
+Specifies the value to send to the custom shader. The value specified here can be used as a variable within the custom shader.  
 X is limited to 0 to 15, and a maximum of 16 values ​​can be sent.
 
 Note: In the nightly build the syntax changed to `shader.paramX`.
 
-
 ### <a name="changed_explod_shadertexx.spr">ShaderTexX.spr</a>
 
-**shadertexX.spr = *group, image* (int, int)**  
+**shadertexX.spr = *group*, *image* (int, int)**
 
 Note: In the nightly build the syntax changed to `shader.texX.spr`.
 
-
 ### <a name="changed_explod_shadertexx.anim">ShaderTexX.anim</a>
 
-**shadertexX.anim = *anim_no* (int)**  
+**shadertexX.anim = *anim_no* (int)**
 
-Specifies the texture to send to the custom shader. The sprites specified here can be used as textures within the custom shader.
-You can specify 1 or 2 for X, and send up to two sprites.
-Each tex can be assigned either a sprite number (spr) or an anim number. It is not possible to assign both sprite and anim numbers to the same tex number simultaneously.
+Specifies the texture to send to the custom shader. The sprites specified here can be used as textures within the custom shader.  
+You can specify 1 or 2 for X, and send up to two sprites.  
+Each tex can be assigned either a sprite number (spr) or an anim number. It is not possible to assign both sprite and anim numbers to the same tex number simultaneously.  
 Note that since textures are loaded as raw data, images with palettes may not display correctly as is.
 
 Note: In the nightly build the syntax changed to `shader.texX.anim`.
 
-
 ### <a name="changed_explod_shader_playerno">shader.playerno</a> (nightly build only)
 
-**shader.playerno = *player_number* (int)**  
+**shader.playerno = *player_number* (int)**
 
 Specifies the player number who owns the shader to be used. Defaults to own player number.
 
-
 ### <a name="changed_explod_shader_shadow">shader.shadow</a> (nightly build only)
 
-**shader.shadow = *shadow_flag* (boolean)**  
+**shader.shadow = *shadow_flag* (boolean)**
 
 Specifies if the explod shadow is affected by the shader. Defaults to 1.
 
-
 ### <a name="changed_explod_shader_reflection">shader.reflection</a> (nightly build only)
 
-**shader.reflection = *reflection_flag* (boolean)**  
+**shader.reflection = *reflection_flag* (boolean)**
 
 Specifies if the explod reflection is affected by the shader. Defaults to 1.
 
-
 ### <a name="changed_explod_shader_afterimage">shader.afterimage</a> (nightly build only)
 
-**shader.afterimage = *afterimage_flag* (boolean)**  
+**shader.afterimage = *afterimage_flag* (boolean)**
 
 Specifies if the explod afterimage is affected by the shader. Defaults to 1.
 
-
 ### <a name="changed_explod_spriteplayerno_2">SpritePlayerNo</a>
 
-**spriteplayerno = *playerno* (int)**  
+**spriteplayerno = *playerno* (int)**
 
 This parameter lets a explod use the specified sprites from another character. Defaults to own playerno.
 
@@ -2806,7 +2845,7 @@ If set to 1 and the explod is on layer 0, it will always be drawn behind lifebar
 
 ### <a name="changed_explod_window">window</a>
 
-**window = *x1*, *y1*, *x2*, *y2* (float)**  
+**window = *x1*, *y1*, *x2*, *y2* (float)**
 
 This parameter takes four numbers (similar to the format of a Clsn box) which forms a rectangle outside of which the pixels will not be rendered.
 
@@ -2815,6 +2854,16 @@ This parameter takes four numbers (similar to the format of a Clsn box) which fo
 **xshear = *xshear* (float)**
 
 Specifies the amount of horizontal shearing to apply to the explod. Defaults to 0.
+
+### <a name="changed_explod_alpha">alpha</a>
+
+**alpha = *source*, *dest* (int, int)**  
+Sets the source and destination alpha used by `trans`, as in the [Trans](sctrl#changed_trans) controller. Requires `trans` to be set.
+
+### <a name="changed_explod_velocity">velocity</a>
+
+**velocity = *x_vel*, *y_vel*, *z_vel* (float, float, float)**  
+Alternative name for `vel`. Used only when `vel` is not specified.
 
 ---
 
@@ -2923,13 +2972,13 @@ Note: The below parameters are considered "new API" and override all `freq` and 
 
 ### <a name="changed_forcefeedback_lo">lo</a>
 
-**lo = *lo_value* (int)**  
+**lo = *lo_value* (int)**
 
 Sets the frequency for the low frequency (left) rumble motor. Defaults to 0.
 
 ### <a name="changed_forcefeedback_hi">hi</a>
 
-**hi = *hi_value* (int)**  
+**hi = *hi_value* (int)**
 
 Sets the frequency for the high frequency (right) rumble motor. Defaults to 0.
 
@@ -2974,10 +3023,10 @@ none
 <a id="new_grthitvarset"></a>
 ## GetHitVarSet (new)
 
-Changes a player's `GetHitVar` directly, without requiring a hit.  
+Changes a player's `GetHitVar` directly, without requiring a hit.
 
 **Supported parameters:**  
-airtype, animtype, attr, chainid, ctrltime, damage, dizzypoints, down.recovertime, fall, fall.damage, fall.envshake.ampl, fall.envshake.freq, fall.envshake.mul, fall.envshake.phase, fall.envshake.time, fall.kill, fall.recover, fall.recovertime, fall.xvel, fall.yvel, fallcount, groundtype, guardcount, guarded, guardpoints, hitcount, hitshaketime, hittime, ID, playerno, redlife, slidetime, xvel, yaccel, yvel
+ID, airtype, animtype, attr, chainid, crouch.friction, ctrltime, damage, dizzypoints, down.recover, down.recovertime, fall, fall.damage, fall.envshake.ampl, fall.envshake.decay, fall.envshake.dir, fall.envshake.diradd, fall.envshake.freq, fall.envshake.mul, fall.envshake.phase, fall.envshake.time, fall.kill, fall.recover, fall.recovertime, fall.xvel, fall.yvel, fall.zvel, fallcount, groundtype, guardcount, guarded, guardpoints, hitcount, hitshaketime, hittime, playerid, playerno, projid, redlife, slidetime, stand.friction, teamside, xaccel, xvel, yaccel, yvel, zaccel, zvel
 
 **Example:**
 ```ini
@@ -3016,9 +3065,9 @@ type = Gravity
 
 Applies a temporary offset to the player's ground level, which is otherwise 0. This makes the player treat a different position as `pos y = 0`, and therefore allows coding features such as platforms.
 
-**Required parameters:**  
+**Required parameters:**
 
-**value = offset (float)**  
+**value = *offset* (float)**
 
 **Example:**
 ```ini
@@ -3036,10 +3085,10 @@ value = -60
 
 Sets the player's Guard Break flag.
 
-**Required parameters:**  
+**Required parameters:**
 
 **value = *break_flag* (int)**  
-Set to nonzero to add Guard Break flag, or 0 to remove it.  
+Set to nonzero to add Guard Break flag, or 0 to remove it.
 
 **Example:**
 ```go
@@ -3053,10 +3102,13 @@ guardBreakSet{value: 1}
 
 Adds the specified amount to the player's guard points.
 
-**Required parameters:**  
+**Required parameters:**
 
 **value = *add_amt* (int)**  
-*add_amt* is the number to add to the player's guard points.  
+*add_amt* is the number to add to the player's guard points.
+
+**absolute = *abs_flag* (bool)**  
+If set to 1, the value is not divided by the player's defence multiplier. Defaults to 0.
 
 **Example:**
 ```go
@@ -3070,10 +3122,10 @@ guardPointsAdd{value: 10}
 
 Sets the amount of guard points that the player has.
 
-**Required parameters:**  
+**Required parameters:**
 
 **value = *set_amt* (int)**  
-*set_amt* is the new value to set the player's guard points to.  
+*set_amt* is the new value to set the player's guard points to.
 
 **Example:**
 ```go
@@ -3087,9 +3139,9 @@ guardPointsSet{value: 100}
 
 Temporarily changes the vertical size of the player's "push box" for 1 frame. Similar to Width in function: the values are added to the height, as defined in the player's constants file—they do not override them. A positive value will make the box larger, and a negative one will make it smaller.
 
-**Required parameters:**  
+**Required parameters:**
 
-**value = *top_extra_size, bottom_extra_size* (int)**
+**value = *top_extra_size*, *bottom_extra_size* (int)**
 
 **Example:**
 ```ini
@@ -3301,7 +3353,6 @@ A helper's maps can be set immediately upon its creation via `map.<mapname>` syn
 helper{...; map.speed: 8; map.angle: 45}
 ```
 
-
 ### <a name="changed_helper_name">Name</a> (nightly build only)
 
 A helper's name can now use any string expression.
@@ -3309,7 +3360,6 @@ A helper's name can now use any string expression.
 ```
 helper{name: map(helper_name)}
 ```
-
 
 ### <a name="changed_helper_ownclsnscale">OwnClsnScale</a>
 
@@ -3327,6 +3377,15 @@ If set to 1, the helper won't be destroyed after skipping round 1 intro and will
 ### <a name="changed_helper_size">Size</a>
 
 New size constants like `depth` and `weight` can also be attributed to helpers upon their creation, with the `size` prefix.
+
+**size.depth = *top*, *bottom* (int, int)**  
+See [depth](https://github.com/ikemen-engine/Ikemen-GO/wiki/Character-features#cns_size_depth).
+
+**size.weight = *weight* (int)**  
+See [weight](https://github.com/ikemen-engine/Ikemen-GO/wiki/Character-features#cns_size_weight).
+
+**size.pushfactor = *factor* (float)**  
+See [pushfactor](https://github.com/ikemen-engine/Ikemen-GO/wiki/Character-features#cns_size_pushfactor).
 
 **Example:**
 ```ini
@@ -3403,12 +3462,18 @@ value = S, NA
 
 ### <a name="changed_hitby_ikemenversion">IkemenVersion</a>
 
-In Mugen, the behavior of `HitBy` (and `NotHitBy`) is not as documented. The player's invincibility is compared to the enemy's actual statetype instead of their Hitdef's `SCA` flags. If a character has `ikemenversion`, it will work as documented.  
+In Mugen, the behavior of `HitBy` (and `NotHitBy`) is not as documented. The player's invincibility is compared to the enemy's actual statetype instead of their Hitdef's `SCA` flags. If a character has `ikemenversion`, it will work as documented.
 
 ### <a name="changed_hitby_newsyntax">New syntax</a>
 
 `HitBy` (and `NotHitBy`) now also accepts a syntax similar to `HitOverride`, using `attr` and `slot` instead of `value`. Every player has access to 8 individual slots (numbered 0 to 7).  
-This new syntax is required to use the new features.  
+This new syntax is required to use the new features.
+
+**attr = *attr_string* (string)**  
+Same format as `value`.
+
+**slot = *slot_no* (int)**  
+The slot to set, from 0 to 7.
 
 **Example:** Equivalent code in old and new syntax:
 ```ini
@@ -3426,18 +3491,16 @@ slot = 0
 time = 1
 ```
 
-
 ### <a name="changed_hitby_clsn_group">clsn.group</a> (nightly build only)
 
-**clsn.group = *box_type* (int)**  
+**clsn.group = *box_type* (int)**
 
 Determines the type of Clsn box that is affected. Valid values are `All`, `None`, `Clsn1`, `Clsn2`, `Size` and `Dummy`.  
 Defaults to `All`.
 
-
 ### <a name="changed_hitby_clsn_indexp">clsn.index</a> (nightly build only)
 
-**clsn.index = *box_index* (int)**  
+**clsn.index = *box_index* (int)**
 
 Determines the index of the Clsn box that is affected.  
 Defaults to `-1` (all boxes).
@@ -3453,12 +3516,11 @@ hitBy{
 }
 ```
 
-
 ### <a name="changed_hitby_stack">Stack</a>
 
-**stack = *value* (bool)**  
+**stack = *value* (bool)**
 
-Using this parameter makes a vulnerability slot stack with other slots. This allows setting vulnerability combinations not previously possible in Mugen.  
+Using this parameter makes a vulnerability slot stack with other slots. This allows setting vulnerability combinations not previously possible in Mugen.
 
 Example, make a player vulnerable to Standing Attacks and Air Projectiles:
 
@@ -3482,13 +3544,13 @@ stack = 1
 
 ### <a name="changed_hitby_playerno">PlayerNo</a>
 
-**playerno = *player_number* (int)**  
+**playerno = *player_number* (int)**
 
 Using this parameter limits vulnerability to a specific player number.
 
 ### <a name="changed_hitby_playerid">PlayerID</a>
 
-**playerid = *player_id* (int)**  
+**playerid = *player_id* (int)**
 
 Using this parameter limits vulnerability to a specific player ID.
 
@@ -3993,8 +4055,13 @@ none
 <a id="changed_hitdef"></a>
 ## HitDef (changed)
 
-### <a name="changed_hitdef_air_cornerpush_velmul">air.cornerpush.velmul (changed)</a> (nightly build only)
+Accepts the [PalFX](sctrl#changed_palfx) parameters with the `palfx.` prefix, for example `palfx.hue`. <!-- inherit: palfx prefix=palfx. -->
 
+Accepts the [EnvShake](sctrl#changed_envshake) parameters with the `envshake.` prefix, for example `envshake.diradd`. <!-- inherit: envshake prefix=envshake. -->
+
+Accepts the [EnvShake](sctrl#changed_envshake) parameters with the `fall.envshake.` prefix, for example `fall.envshake.diradd`. <!-- inherit: envshake prefix=fall.envshake. -->
+
+### <a name="changed_hitdef_air_cornerpush_velmul">air.cornerpush.velmul (changed)</a> (nightly build only)
 
 See `ground.cornerpush.velmul`.
 
@@ -4002,54 +4069,47 @@ See `ground.cornerpush.velmul`.
 
 See `ground.cornerpush.velmul`.
 
-
 ### <a name="changed_hitdef_airjuggle">air.juggle (changed)</a>
 
-In Mugen, the `air.juggle` parameter is only used by the `Projectile` state controller. Characters with `ikemenversion` can now use this parameter in a `Hitdef` to update their juggle points. This allows a move with multiple hits to have different juggle properties in every hit, for instance.  
-
+In Mugen, the `air.juggle` parameter is only used by the `Projectile` state controller. Characters with `ikemenversion` can now use this parameter in a `Hitdef` to update their juggle points. This allows a move with multiple hits to have different juggle properties in every hit, for instance.
 
 ### <a name="changed_hitdef_air_velocity">air.velocity (changed)</a>
 
 This parameter now takes a third value, It specifies the z velocity.
 
-**air.velocity = *x_vel, y_vel, z_vel* (float, float, float)**
-
+**air.velocity = *x_vel*, *y_vel*, *z_vel* (float, float, float)**
 
 ### <a name="changed_hitdef_airguard_velocity">airguard.velocity (changed)</a>
 
 This parameter now takes a third value, It specifies the z velocity.
 
-**airguard.velocity = *x_vel, y_vel, z_vel* (float, float, float)**
-
+**airguard.velocity = *x_vel*, *y_vel*, *z_vel* (float, float, float)**
 
 ### <a name="changed_hitdef_animtype">animtype</a> (nightly build only)
 
 This parameter now accepts string expressions. The result must be a full type name, such as `light` or `hard`.  
-This also applies to the `air.animtype` and `fall.animtype` parameters, and to other state controllers that use them.  
+This also applies to the `air.animtype` and `fall.animtype` parameters, and to other state controllers that use them.
 
 Example:  
 `animtype = ifelse(random < 500, "light", "hard")`
 
-
 ### <a name="changed_hitdef_attackdepth">attack.depth</a>
 
-**attack.depth = *z_dist_front, z_dist_back* (int, int)**
+**attack.depth = *z_dist_front*, *z_dist_back* (int, int)**
 
-Specifies the range of the attack in the Z plane. An attack with more depth reaches further into or out of the Z plane. Defaults to the character's `attack.depth` size constant.  
-
+Specifies the range of the attack in the Z plane. An attack with more depth reaches further into or out of the Z plane. Defaults to the character's `attack.depth` size constant.
 
 ### <a name="changed_hitdef_attr">attr</a> (nightly build only)
 
 This parameter now accepts string expressions. The result is read like a regular `attr` value.  
-This also applies to the `attr` parameters of other state controllers.  
+This also applies to the `attr` parameters of other state controllers.
 
 Example:  
 `attr = ifelse(random < 500, "S, NA", "A, SP")`
 
-
 ### <a name="changed_hitdef_dizzypoints">dizzypoints</a>
 
-**dizzypoints = *hit_value* (int)**  
+**dizzypoints = *hit_value* (int)**
 
 Specifies the amount of dizzy points to give P2 if this HitDef connects successfully. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToDizzyPointsMul` / `Super.LifeToDizzyPointsMul` specified in data/common.const, scaled by the targets' defense multipliers if necessary.
 
@@ -4059,19 +4119,19 @@ See `ground.cornerpush.velmul`.
 
 ### <a name="changed_hitdef_downrecover">down.recover</a>
 
-**down.recover = *recover_flag* (bool)**  
+**down.recover = *recover_flag* (bool)**
 
-This parameter controls the enemy's ability to use "fast recovery from lie down" after being hit.  
+This parameter controls the enemy's ability to use "fast recovery from lie down" after being hit.
 
 ### <a name="changed_hitdef_downrecovertime">down.recovertime</a>
 
-**down.recovertime = *recover_time* (int)**  
+**down.recovertime = *recover_time* (int)**
 
 This parameter determines how long the enemy will stay down (in state 5110) after being knocked down. Defaults to the enemy's `data.liedown.time` constant. Together with `down.recover`, this allows one to effectively apply "hard knockdown" states on the enemy.
 
 ### <a name="changed_hitdef_down_velocity">down.velocity (changed)</a>
 
-**down.velocity = *x_vel, y_vel, z_vel* (float, float, float)**  
+**down.velocity = *x_vel*, *y_vel*, *z_vel* (float, float, float)**
 
 This parameter now takes a third value, It specifies the z velocity.
 
@@ -4083,7 +4143,7 @@ For every envshake cycle, the envshake.ampl is multiplied by this value. Default
 
 ### <a name="changed_hitdef_envshakedir">envshake.dir</a>
 
-**envshake.dir = *angle* (int)**  
+**envshake.dir = *angle* (int)**
 
 Changes the direction in degrees in which the shake is applied. Defaults to 0. For a negative amplitude, 90 will make the screen shake from left to right.
 
@@ -4095,7 +4155,7 @@ For every fall.envshake cycle, the fall.envshake.ampl is multiplied by this valu
 
 ### <a name="changed_hitdef_fallenvshakedir">fall.envshake.dir</a>
 
-**fall.envshake.dir = *angle* (int)**  
+**fall.envshake.dir = *angle* (int)**
 
 Changes the direction in degrees in which the shake is applied. Defaults to 0. For a negative amplitude, 90 will make the screen shake from left to right.
 
@@ -4114,7 +4174,7 @@ Forces a standing opponent to crouch upon hit. Similar to ForceStand. Defaults t
 ### <a name="changed_hitdef_ground_cornerpush_velmul">ground.cornerpush.velmul (changed)</a> (nightly build only)
 
 Determines friction to apply to cornerpush. Setting to `-1` makes friction depend on the target's statetype.  
-Defaults to -1 for Ikemen characters and 0.7 for Mugen characters.  
+Defaults to -1 for Ikemen characters and 0.7 for Mugen characters.
 
 ### <a name="changed_hitdef_guard_cornerpush_velmul">guard.cornerpush.velmul (changed)</a> (nightly build only)
 
@@ -4126,68 +4186,65 @@ If the character has `ikemenversion`, this value now defaults to `ground.hittime
 
 ### <a name="changed_hitdef_guardpoints">guardpoints</a>
 
-**guardpoints = *hit_value* (float)**  
+**guardpoints = *hit_value* (float)**
 
 Specifies the amount of guard points to give P2 if this HitDef is guarded. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToGuardPointsMul` / `Super.LifeToGuardPointsMul` specified in data/common.const, scaled by the targets' defense multipliers if necessary.
-
 
 ### <a name="changed_hitdef_guardflag">guardflag</a>
 
 See `hitflag`.
 
-
 ### <a name="changed_hitdef_ground_type">ground.type</a> (nightly build only)
 
 This parameter now accepts string expressions. The result must be a full type name, such as `high` or `low`.  
-This also applies to the `air.type` parameter, and to other state controllers that use them.  
+This also applies to the `air.type` parameter, and to other state controllers that use them.
 
 Example:  
 `ground.type = ifelse(random < 500, "high", "low")`
-
 
 ### <a name="changed_hitdef_ground_velocity">ground.velocity (changed)</a>
 
 This parameter now takes a third value, It specifies the z velocity.
 
-**ground.velocity = *x_vel, y_vel, z_vel* (float, float, float)**
+**ground.velocity = *x_vel*, *y_vel*, *z_vel* (float, float, float)**
 
 ### <a name="changed_hitdef_guard_dist">guard.dist (changed)</a>
 
-**guard.dist = *x_dist_front, x_dist_back* (int, int)**
+**guard.dist = *x_dist_front*, *x_dist_back* (int, int)**
 
 This parameter now takes a second value. It specifies the distance that a player can attack behind the enemy and still allow them to enter proximity guard. This second value defaults to 0.
 
 ### <a name="changed_hitdef_guard_width">guard.dist.width</a>
 
-**guard.dist.width = *x_dist_front, x_dist_back* (int, int)**
+**guard.dist.width = *x_dist_front*, *x_dist_back* (int, int)**
 
 Alternative syntax for guard.dist, for consistency with `guard.dist.height` and `guard.dist.depth`.
 
 ### <a name="changed_hitdef_guard_height">guard.dist.height</a>
 
-**guard.dist.height = *y_dist_top, y_dist_bottom* (int, int)**
+**guard.dist.height = *y_dist_top*, *y_dist_bottom* (int, int)**
 
 Specifies the vertical distance (height) within which a player's attack can trigger the enemy's proximity guard. The default value is 1000, 1000.
 
-**guard.dist.depth = *z_dist_top, z_dist_bottom* (int, int)**
+**guard.dist.depth = *z_dist_top*, *z_dist_bottom* (int, int)**
 
 Specifies the depth range (along the Z-axis) within which a player's attack can trigger the enemy's proximity guard. The default value is 4, 4.
 
 ### <a name="changed_hitdef_guard_velocity">guard.velocity (changed)</a>
 
-**guard.velocity = *x_vel, y_vel, z_vel* (float, float, float)**
+**guard.velocity = *x_vel*, *y_vel*, *z_vel* (float, float, float)**
 
 This parameter now takes a second and a third value. It specifies the Y and the Z guard velocities. They default to 0.
 
 ### <a name="changed_hitdef_guardsparkangle">guard.sparkangle</a>
 
-**guard.sparkangle = *angle_value* (float)**  
+**guard.sparkangle = *angle_value* (float)**
 
 Specifies the guard spark rotation directly from a Hitdef. Defaults to 0.
 
 ### <a name="changed_hitdef_guardsparksclae">guard.sparkscale</a>
 
-**guard.sparkscale = *x_scale, y_scale* (float, float)**  
+**guard.sparkscale = *x_scale*, *y_scale* (float, float)**
 
 Specifies the guard spark's scale directly from a Hitdef. Defaults to 1, 1 (no change).
 
@@ -4209,15 +4266,13 @@ Overrides the opponent's Movement.Crouch.Friction constants while they are in th
 
 Specifies which of the player's sound channels the guardsound should play on. If omitted, channel_no defaults to -1, meaning the sound will play on any free channel.
 
-
 ### <a name="changed_hitdef_hitflag">hitflag</a> (nightly build only)
 
 This parameter now accepts string expressions. The result is read like a regular `hitflag` value.  
-This also applies to the `hitflag`/`guardflag` parameters of other state controllers.  
+This also applies to the `hitflag`/`guardflag` parameters of other state controllers.
 
 Example:  
 `hitflag = ifelse(random < 500, "M", "A")`
-
 
 ### <a name="changed_hitdef_hitsoundchannel">hitsound.channel</a>
 
@@ -4249,7 +4304,7 @@ This parameter now takes a third value. It specifies the Z mindist.
 
 **missonoverride = *bvalue* (boolean int)**
 
-This parameter allows you to choose whether or not a HitDef will miss if it would be overridden(HitOverride), by default, it missing only if P1StateNo, P2StateNo, or P2GetP1State is specified.
+This parameter allows you to choose whether or not a HitDef will miss if it would be overridden(HitOverride), by default, it missing only if P1StateNo, P2StateNo, or P2GetP1State is specified.  
 P1StateNo and P2StateNo both do not apply if the hit is overridden.
 
 ### <a name="changed_hitdef_nochainid">nochainID (changed)</a>
@@ -4262,57 +4317,57 @@ In Mugen, the default value for this parameter was not intuitive and often becam
 
 ### <a name="changed_hitdef_p2clsncheck">p2clsncheck</a>
 
-**p2clsncheck= *clsn_type* (string)**  
+**p2clsncheck = *clsn_type* (string)**
 
 This parameter makes a hit be checked against a specific type of collision box. Valid values are `None`, `Clsn1`, `Clsn2`, `Size` and `Dummy` (nightly build only).  
-Traditionally, fighting games check throws with the `Size` box.  
+Traditionally, fighting games check throws with the `Size` box.
 
 ### <a name="changed_hitdef_p2clsnrequire">p2clsnrequire</a>
 
-**p2clsnrequire= *clsn_type* (string)**  
+**p2clsnrequire = *clsn_type* (string)**
 
-This parameter prevents a hit from happening if the enemy lacks a particular type of collision box, regardless of them overlapping or not with the player.  
+This parameter prevents a hit from happening if the enemy lacks a particular type of collision box, regardless of them overlapping or not with the player.
 
-Note: All Mugen characters were created on the assumption that lacking `Clsn2` makes them invulnerable. Therefore, if a character is designed for compatibility with other Mugen characters, this parameter should be used when checking hits against other types of collision boxes.  
+Note: All Mugen characters were created on the assumption that lacking `Clsn2` makes them invulnerable. Therefore, if a character is designed for compatibility with other Mugen characters, this parameter should be used when checking hits against other types of collision boxes.
 
 ### <a name="changed_hitdef_redlife">redlife</a>
 
-**redlife = *hit_value*, *guard_value* (int)**  
+**redlife = *hit_value*, *guard_value* (int)**
 
 Specifies the amount of red life to give P2 if this HitDef connects successfully. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToRedLifeMul` / `Super.LifeToRedLifeMul` specified in data/common.const, scaled by the targets' defense multipliers if necessary. Additional second value is optional and assigns an amount of guard red life to P2.
 
 ### <a name="changed_hitdef_score">score</a>
 
-**score = *p1_value*, *p2_value* (float)**  
+**score = *p1_value*, *p2_value* (float)**
 
 Specifies the score value added to P1 and P2 score count.
 
 ### <a name="changed_hitdef_snap">snap</a>
 
-This parameter now actually uses the third value. It specifies the P2 Pos Z.
+This parameter now actually uses the third value. It specifies the P2 Pos Z.  
 `snap` takes 4 arguments the 4th one being snaptime.
 
 ### <a name="changed_hitdef_sparkangle">sparkangle</a>
 
-**sparkangle = *angle_value* (float)**  
+**sparkangle = *angle_value* (float)**
 
 Specifies the hitspark rotation directly from a Hitdef. Defaults to 0.
 
 ### <a name="changed_hitdef_sparksclae">sparkscale</a>
 
-**sparkscale = *x_scale, y_scale* (float, float)**  
+**sparkscale = *x_scale*, *y_scale* (float, float)**
 
 Specifies the hit spark's scale directly from a Hitdef. Defaults to 1, 1 (no change).
 
 ### <a name="changed_hitdef_teamside">teamside</a>
 
-Makes the HitDef be treated as an attack from the TeamSide you specify (similar to the trigger of TeamSide).  
+Makes the HitDef be treated as an attack from the TeamSide you specify (similar to the trigger of TeamSide).
 
-When used with `Projectile`, setting a teamside different from the player's will allow the projectile to hit its owner and interact with other projectiles from the same player.  
+When used with `Projectile`, setting a teamside different from the player's will allow the projectile to hit its owner and interact with other projectiles from the same player.
 
 ### <a name="changed_hitdef_unhittabletime">unhittabletime</a>
 
-**unhittabletime = *p1_time*, *p2_time* (int)**  
+**unhittabletime = *p1_time*, *p2_time* (int)**
 
 Makes the player or the enemy invincible for the specified number of the frames after the hit. Use -1 for no change.  
 Defaults to `p1_pausetime + 1, p1_pausetime + 1` for throw attribute attacks, `0, p1_pausetime + 1` for ReversalDef, or `-1, -1` otherwise.
@@ -4322,7 +4377,7 @@ Defaults to `p1_pausetime + 1, p1_pausetime + 1` for throw attribute attacks, `0
 **xaccel = *accel* (float)**
 
 Specifies the x acceleration to impart to P2 if the hit connects. Defaults to 0.  
-For backwards compatibility reasons, this acceleration is not used by default, as it is not called by `common1.cns`.  
+For backwards compatibility reasons, this acceleration is not used by default, as it is not called by `common1.cns`.
 
 ### <a name="changed_hitdef_zaccel">zaccel</a>
 
@@ -4330,6 +4385,11 @@ For backwards compatibility reasons, this acceleration is not used by default, a
 
 Specifies the z acceleration to impart to P2 if the hit connects. Defaults to 0.  
 For backwards compatibility reasons, this acceleration is not used by default, as it is not called by `common1.cns`.
+
+### <a name="changed_hitdef_sprpriority">sprpriority</a>
+
+**sprpriority = *drawing_priority* (int)**  
+Alternative name for `p1sprpriority`, kept from DOS M.U.G.E.N. Used only when `p1sprpriority` is not specified.
 
 ---
 
@@ -4454,17 +4514,17 @@ If set to 1, a successful override will be considered a guarded attack.
 
 ### <a name="changed_hitoverride_guardflag">guardflag</a>
 
-**guardflag = *hit_flags* (string)**  
+**guardflag = *hit_flags* (string)**
 
 Only hits containing the specified flags in their `guardflag` will be overridden.
 
 ### <a name="changed_hitoverride_guardflagnot">guardflag.not</a>
 
-**guardflag.not = *hit_flags* (string)**  
+**guardflag.not = *hit_flags* (string)**
 
 Hits containing the specified flags in their `guardflag` will not be overridden.
 
-**Example:**  
+**Example:**
 ```ini
 [State Test]; Override attacks that can be blocked standing but not crouching (overheads)
 type = HitOverride
@@ -4517,7 +4577,7 @@ Obsolete.
 
 ### <a name="changed_hitvelset_z">Z</a>
 
-**z = z_flag (int)**
+**z = *z_flag* (int)**
 
 A nonzero flag means to change that z-component of the player's velocity to the gethit velocity.
 
@@ -4556,52 +4616,53 @@ none
 
 Displays text/sprites/anims synchronized with each other, using [lifebar data](https://github.com/ikemen-engine/Ikemen-GO/wiki/Lifebar-features#new_action). The intended use case is implementation of messages, often found in commercial fighting games.
 
-**Required parameters:**  
+**Required parameters:**
 
- none  
+none
 
-**Optional parameters:**  
+**Optional parameters:**
 
- top = *top_flag* (int)  
- Set to nonzero to move the message on top of the messages queue (by default new messages are appended to the end).  
+**top = *top_flag* (int)**  
+Set to nonzero to move the message on top of the messages queue (by default new messages are appended to the end).
 
- time = *time_set* (int)  
- Specifies how long in ticks the message should be displayed. Defaults to time assigned by lifebar DEF file.  
+**time = *time_set* (int)**  
+Specifies how long in ticks the message should be displayed. Defaults to time assigned by lifebar DEF file.
 
- timemul = *time_mul* (float)  
- Specifies the desired time multiplier. For instance, *time_mul* of 0.5 halves the time in which the message is displayed.  
+**timemul = *time_mul* (float)**  
+Specifies the desired time multiplier. For instance, *time_mul* of 0.5 halves the time in which the message is displayed.
 
- anim = *anim_no* (int)  
- Specifies the number of the animation that should be used as a message (declared in lifebar DEF file).  
+**anim = *anim_no* (int)**  
+Specifies the number of the animation that should be used as a message (declared in lifebar DEF file).
 
- spr = *group_no*, *sprite_no* (int, int)  
- Values correspond to the identifying pair assigned to sprite in the lifebar sff file.  
+**spr = *group_no*, *sprite_no* (int, int)**  
+Values correspond to the identifying pair assigned to sprite in the lifebar sff file.
 
- snd = *group_no*, *sound_no* (int, int)  
- Values correspond to the identifying pair assigned to sound in the lifebar snd file.  
+**snd = *group_no*, *sound_no* (int, int)**  
+Values correspond to the identifying pair assigned to sound in the lifebar snd file.
 
- text = *"message"* (string)  
- Text to be rendered as a message.  
+**text = "*message*" (string)**  
+Text to be rendered as a message.
 
- font.no = *font_no* (int)  
- *font_no* specifies the number of the lifebar font to use for text rendering. Defaults to the font assigned by lifebar DEF file.  
+**font.no = *font_no* (int)**  
+*font_no* specifies the number of the lifebar font to use for text rendering. Defaults to the font assigned by lifebar DEF file.
 
- font.bank = *bank_no* (int)  
- Color bank of the font to use. Refer to the font for what color banks it has. Defaults to the bank assigned by lifebar DEF file.  
+**font.bank = *bank_no* (int)**  
+Color bank of the font to use. Refer to the font for what color banks it has. Defaults to the bank assigned by lifebar DEF file.
 
- font.align = *alignment* (int)  
- *alignment* is a number representing the text alignment. 1 is left, 0 means center, and -1 is for right-alignment. Defaults to the alignment assigned by lifebar DEF file.  
+**font.align = *alignment* (int)**  
+*alignment* is a number representing the text alignment. 1 is left, 0 means center, and -1 is for right-alignment. Defaults to the alignment assigned by lifebar DEF file.
 
- font.color = *r, g, b, a* (int, int, int, int)  
- Color adjustment values for the font. Defaults to values assigned by lifebar DEF file. Alpha is optional.  
+**font.color = *r*, *g*, *b*, *a* (int, int, int, int)**  
+Color adjustment values for the font. Defaults to values assigned by lifebar DEF file. Alpha is optional.
 
- palfx.key = LifebarAction can accept all the same key values from [PalFX state controller](http://www.elecbyte.com/mugendocs/sctrls.html#palfx) for message text rendering.  
+Accepts the [PalFX](sctrl#changed_palfx) parameters with the `palfx.` prefix, for example `palfx.hue`. They apply to the message text. <!-- inherit: palfx prefix=palfx. -->
 
- refreshtype = *type* (int)  
- Determines how to handle duplicate messages:  
- 0 lets duplicates stack  
- 1 refreshes timer of an identical message instead of adding a new one  
- 2 (default) is like 1, except the existing message also reappears from outside the screen  
+**refreshtype = *type* (int)**  
+Determines how to handle duplicate messages:
+
+- 0 lets duplicates stack
+- 1 refreshes timer of an identical message instead of adding a new one
+- 2 (default) is like 1, except the existing message also reappears from outside the screen
 
 Refer to *data/action.zss* file and default lifebar distributed with engine for a working example.
 
@@ -4647,21 +4708,21 @@ none
 
 Loads the specified data and overrides the data of the execution character. Note that all the data before reading will disappear.
 
-**Required parameters:**  
+**Required parameters:**
 
 **savedata = *var_type* (string)**  
-Specifies the data type that should be read. Valid values for var_type are "var", "fvar", and "map".  
+Specifies the data type that should be read. Valid values for var_type are "var", "fvar", and "map".
 
 **path = "*save_path*" (string)**  
-Specifies the path of the file to be read (relative to the character folder). An error occurs if you make a mistake in the path.  
+Specifies the path of the file to be read (relative to the character folder). An error occurs if you make a mistake in the path.
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **maps = *map_1*, *map_2*, *map_3*... (string)**  
-A list of maps to load. Defaults to empty.  
+A list of maps to load. Defaults to empty.
 
 **maps.include = *filter* (string)**  
-All maps containing this string in their names will be loaded. Defaults to empty.  
+All maps containing this string in their names will be loaded. Defaults to empty.
 
 **Example:**
 ```ini
@@ -4670,6 +4731,29 @@ type = LoadFile
 trigger1 = time = 10
 savedata = var
 path = "kfm.gob"
+```
+
+---
+
+<a id="new_loadstate"></a>
+## LoadState (new)
+
+Restores the game state saved by the last [SaveState](sctrl#new_savestate). The state is restored before the next frame. If no state was saved, a message is printed to the debug console instead.  
+This controller is meant for debugging and training tools.
+
+**Required parameters:**
+
+none
+
+**Optional parameters:**
+
+none
+
+**Example:**
+```ini
+[State Test]
+type = LoadState
+trigger1 = Command = "load"
 ```
 
 ---
@@ -4713,19 +4797,19 @@ none
 
 Adds a value to a player's map.
 
-**Required parameters:**  
+**Required parameters:**
 
-*map = "*map_name*" (string)*  
-Specifies a name of the map that we add value to.  
+**map = "*map_name*" (string)**  
+Specifies a name of the map that we add value to.
 
 **value = *expr* (int or float)**  
-*expr* is the value to add to the map.  
+*expr* is the value to add to the map.
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **index = *index* (int)** (nightly build only)  
 The index of the map entry to assign. This lets a single map name act as an array.  
-Index `0` is the same as having no index.   
+Index `0` is the same as having no index.
 
 **Example:**
 ```go
@@ -4738,18 +4822,18 @@ mapAdd{map: "example"; value: 1}
 ## MapReset (new)
 
 Clears all of the player's maps, except those containing the specified strings.  
-Maps that are defined in the character's DEF file will be reset to the value specified there.  
+Maps that are defined in the character's DEF file will be reset to the value specified there.
 
-**Required parameters:**  
+**Required parameters:**
 
-none  
+none
 
-**Optional parameters:**  
+**Optional parameters:**
 
-**exclude = "*exception_string*"** (string)  
+**exclude = "*exception_string*" (string)**  
 If a map's name contains this string, it won't be cleared.
 
-**exclude2 = "*exception_string*"** (string)  
+**exclude2 = "*exception_string*" (string)**  
 Extra filter parameters. Up to `exclude8`.
 
 **Example:**
@@ -4768,19 +4852,19 @@ mapReset{
 
 Sets value to player's map. This state controller can be used to change a number that has already been set via character's DEF file or to set a new map.
 
-**Required parameters:**  
+**Required parameters:**
 
 **map = "*map_name*" (string)**  
-Specifies a name of the map that we assign value to.  
+Specifies a name of the map that we assign value to.
 
 **value = *expr* (int or float) (or string in nightly build)**  
-*expr* is the value to assign to the map.  
+*expr* is the value to assign to the map.
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **index = *index* (int)** (nightly build only)  
 The index of the map entry to assign. This lets a single map name act as an array.  
-Index `0` is the same as having no index.   
+Index `0` is the same as having no index.
 
 **Example:**
 ```go
@@ -4813,7 +4897,7 @@ Path of the def file to read when reloading player 1-8 (replace X with player nu
 
 Path of the stage def file to read when reloading. *stage_path* can be relative to the folder of character that triggered MatchRestart or top ikemen directory.
 
-**reload = *p1, p2, p3, p4, p5, p6, p7, p8* (int)**
+**reload = *p1*, *p2*, *p3*, *p4*, *p5*, *p6*, *p7*, *p8* (int)**
 
 This parameter specifies whether to reload particular character. Defaults to 0 (round is reset without characters reloading).
 
@@ -4825,7 +4909,7 @@ If set to 1, the match will restart from Round 1 instead of the current round. U
 
 Note: This parameter will be ignored in Turns mode if the active characters have already switched and reload is not enabled, as the original characters are no longer in memory.
 
-**preservevars = *p1, p2, p3, p4, p5, p6, p7, p8* (int)**
+**preservevars = *p1*, *p2*, *p3*, *p4*, *p5*, *p6*, *p7*, *p8* (int)**
 
 This parameter specifies whether to preserve variables (var, fvar, map) for a particular character after the restart. Defaults to 0.
 
@@ -4851,41 +4935,47 @@ reload = 1, 1
 <a id="new_modifybgctrl"></a>
 ## ModifyBGCtrl (new)
 
-Modifies the parameters of an existing stage [background controller](http://www.elecbyte.com/mugendocs/bgs.html#background-controllers).
+Modifies the parameters of an existing stage [background controller](https://github.com/ikemen-engine/Ikemen-GO/wiki/Background-features#changed_bgctrl).
 
-**Required parameters:**  
+**Required parameters:**
 
 **id = *sctrlid* (int)**  
-Specifies which controllers should be modified (all BGCtrl marked with [sctrlid](https://github.com/ikemen-engine/Ikemen-GO/wiki/Stage-features#bgctrl_sctrlid) will be affected)  
+Specifies which controllers should be modified (all BGCtrl marked with [sctrlid](https://github.com/ikemen-engine/Ikemen-GO/wiki/Background-features#new_bgctrl_sctrlid) will be affected)
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **time = *start_time*, *end_time*, *looptime* (int)**  
-time values that should modify background controller time parameter.  
+time values that should modify background controller time parameter.
 
 **value = *value_1*, *value_2*, *value_3* (int)**  
-values that should modify background controller value parameter (used by following BGCtrl types: *Visible*, *Enabled*, *Anim*, *SinX*, *SinY*; only SinX and SinY use more than 1 value).  
+values that should modify background controller value parameter (used by following BGCtrl types: *Visible*, *Enabled*, *Anim*, *SinX*, *SinY*; only SinX and SinY use more than 1 value).
 
 **x = *value_x* (float)**  
-x value that should modify background controller *x* parameter (used by following BGCtrl types: *VelSet*, *VelAdd*, *PosSet*, *PosAdd*).  
+x value that should modify background controller *x* parameter (used by following BGCtrl types: *VelSet*, *VelAdd*, *PosSet*, *PosAdd*).
 
 **y = *value_y* (float)**  
-y value that should modify background controller *y* parameter (used by following BGCtrl types: *VelSet*, *VelAdd*, *PosSet*, *PosAdd*).  
+y value that should modify background controller *y* parameter (used by following BGCtrl types: *VelSet*, *VelAdd*, *PosSet*, *PosAdd*).
 
 **shader.name = *shader_name* (string)** (nightly build only)  
-shader name that should modify background controller *shader.name* parameter (used by following BGCtrl type: *ShaderSet*)  
+shader name that should modify background controller *shader.name* parameter (used by following BGCtrl type: *ShaderSet*)
 
 **shader.paramX = *value* (float)** (nightly build only)  
-shader params that should modify background controller *shader.paramX* parameter (used by following BGCtrl type: *ShaderSet*)  
+shader params that should modify background controller *shader.paramX* parameter (used by following BGCtrl type: *ShaderSet*)
 
-**shader.texX.spr = *group, image* (int)** (nightly build only)  
-group and image that should modify background controller *shader.texN.spr* parameter (used by following BGCtrl type: *ShaderSet*)  
+**shader.texX.spr = *group*, *image* (int)** (nightly build only)  
+group and image that should modify background controller *shader.texN.spr* parameter (used by following BGCtrl type: *ShaderSet*)
 
-shader.texX.anim = anim_no (int) (nightly build only)  
-anim no that should modify background controller *shader.texN.anim* parameter (used by following BGCtrl type: *ShaderSet*)  
+**shader.texX.anim = *anim_no* (int)** (nightly build only)  
+anim no that should modify background controller *shader.texN.anim* parameter (used by following BGCtrl type: *ShaderSet*)
+
+**source = *pal_group*, *pal_item* (int, int)**  
+**dest = *pal_group*, *pal_item* (int, int)**  
+Values that should modify background controller *source* and *dest* parameters (used by following BGCtrl type: *RemapPal*).
+
+Accepts all [PalFX](sctrl#changed_palfx) parameters, which modify the parameters of PalFX background controllers. <!-- inherit: palfx -->
 
 **Notes:**  
-This state controller affects background controllers marked with [sctrlid](https://github.com/ikemen-engine/Ikemen-GO/wiki/Stage-features#bgctrl_sctrlid), which is normally not known by individual characters. For this reason the best way to use this sctrl is through [AttachedChar](https://github.com/ikemen-engine/Ikemen-GO/wiki/Stage-features#info_attachedchar) associated with particular stage.
+This state controller affects background controllers marked with [sctrlid](https://github.com/ikemen-engine/Ikemen-GO/wiki/Background-features#new_bgctrl_sctrlid), which is normally not known by individual characters. For this reason the best way to use this sctrl is through [AttachedChar](https://github.com/ikemen-engine/Ikemen-GO/wiki/Stage-features#new_info_attachedchar) associated with particular stage.
 
 **Example:**
 ```ini
@@ -4901,23 +4991,23 @@ value = 0
 <a id="new_modifybgctrl3d"></a>
 ## ModifyBGCtrl3D (new)
 
-Modifies the parameters of an existing [3D stage background controller](https://github.com/ikemen-engine/Ikemen-GO/wiki/Stage-features-(3d)).
+Modifies the parameters of an existing [3D stage background controller](https://github.com/ikemen-engine/Ikemen-GO/wiki/3D-Model-features).
 
-**Required parameters:**  
+**Required parameters:**
 
 **id = *sctrlid* (int)**  
-Specifies which controllers should be modified (all BGCtrl marked with [sctrlid](https://github.com/ikemen-engine/Ikemen-GO/wiki/Stage-features#bgctrl_sctrlid) will be affected)  
+Specifies which controllers should be modified (all BGCtrl marked with [sctrlid](https://github.com/ikemen-engine/Ikemen-GO/wiki/Background-features#new_bgctrl_sctrlid) will be affected)
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **time = *start_time*, *end_time*, *looptime* (int)**  
-time values that should modify background controller time parameter.  
+time values that should modify background controller time parameter.
 
 **value = *value_1*, *value_2*, *value_3* (int)**  
-values that should modify background controller value parameter (used by following BGCtrl types: *Visible*, *Enabled*, *Anim*).  
+values that should modify background controller value parameter (used by following BGCtrl types: *Visible*, *Enabled*, *Anim*).
 
 **Notes:**  
-This state controller affects background controllers marked with [sctrlid](https://github.com/ikemen-engine/Ikemen-GO/wiki/Stage-features#bgctrl_sctrlid), which is normally not known by individual characters. For this reason the best way to use this sctrl is through [AttachedChar](https://github.com/ikemen-engine/Ikemen-GO/wiki/Stage-features#info_attachedchar) associated with particular stage.
+This state controller affects background controllers marked with [sctrlid](https://github.com/ikemen-engine/Ikemen-GO/wiki/Background-features#new_bgctrl_sctrlid), which is normally not known by individual characters. For this reason the best way to use this sctrl is through [AttachedChar](https://github.com/ikemen-engine/Ikemen-GO/wiki/Stage-features#new_info_attachedchar) associated with particular stage.
 
 **Example:**
 ```ini
@@ -4936,29 +5026,29 @@ value = 1
 
 Modifies currently playing music.
 
-**Required parameters:**  
+**Required parameters:**
 
-none  
+none
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **volume = *volume_scale* (int)**  
-*volume_scale* alters volume for currently playing BGM.  
+*volume_scale* alters volume for currently playing BGM.
 
 **loopstart = *start_sample* (int)**  
-Changes the loop start position sample number.  
+Changes the loop start position sample number.
 
 **loopend = *end_sample* (int)**  
-Changes the loop end position sample number.  
+Changes the loop end position sample number.
 
 **position = *sample_point* (int)**  
-Sample point to where the music should seek.  
+Sample point to where the music should seek.
 
 **freqmul = *freqmul* (float)**  
-Frequency multiplier of the BGM (controls pitch & tempo). A value of 0 pauses the BGM.  
+Frequency multiplier of the BGM (controls pitch & tempo). A value of 0 pauses the BGM.
 
 **loopcount = *loop_count* (int)**  
-Changes the number of times this BGM should loop. A negative value makes it loop indefinitely.  
+Changes the number of times this BGM should loop. A negative value makes it loop indefinitely.
 
 **Example:**
 ```go
@@ -4985,9 +5075,11 @@ Syntax is basically the same as Explod.
 <a id="changed_modifyexplod"></a>
 ## ModifyExplod (changed)
 
+Accepts all [Explod](sctrl#changed_explod) parameters. <!-- inherit: explod -->
+
 ### <a name="changed_modifyexplod_ikemenversion">IkemenVersion</a>
 
-In general, characters with `ikemenversion` are able to to modify their explods more freely.  
+In general, characters with `ikemenversion` are able to to modify their explods more freely.
 
 Additionally, if a character has `ikemenversion`, modifying an explod timer such as `bindtime` or `removetime` will use the current frame as the reference time. For example, if `removetime` is modified to 10, the explod will be removed 10 frames later, regardless of what the original time was.
 
@@ -5009,7 +5101,7 @@ Modifies the `ignorehitpause` parameter of an existing Explod. Requires `ikemenv
 
 ### <a name="changed_modifyexplod_index">index</a>
 
-The index of the explod to be affected. Defaults to -1 (all).  
+The index of the explod to be affected. Defaults to -1 (all).
 
 ### <a name="changed_modifyexplod_space">space</a>
 
@@ -5026,13 +5118,13 @@ Modifies the `under` parameter of an existing Explod.
 
 Using this state controller will update the specified parameters of the player's currently active `HitDef`. Has no effect if no `HitDef` is active.
 
-**Required parameters:**  
+**Required parameters:**
 
-none  
+none
 
-**Optional parameters:**  
+**Optional parameters:**
 
-same as HitDef  
+Accepts all [HitDef](sctrl#changed_hitdef) parameters. <!-- inherit: hitdef -->
 
 **Example:**
 ```ini
@@ -5048,78 +5140,78 @@ damage = 100, 25
 <a id="new_modifyplayer"></a>
 ## ModifyPlayer (new)
 
-Allows changing some player parameters that are otherwise out of reach, or don't justify having their own dedicated state controllers. Some parameters should be used with care.  
+Allows changing some player parameters that are otherwise out of reach, or don't justify having their own dedicated state controllers. Some parameters should be used with care.
 
-Note: This state controller was briefly named `ModifyChar` during development. A previous nightly state controller named `MoveHitSet` was also integrated into it.  
+Note: This state controller was briefly named `ModifyChar` during development. A previous nightly state controller named `MoveHitSet` was also integrated into it.
 
-**Required parameters:**  
+**Required parameters:**
 
-none  
+none
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **ailevel = *ailevel* (int)**  
-Sets the character's ailevel.  
+Sets the character's ailevel.
 
 **alive = *flag* (bool)**  
-Toggles the character's alive flag on or off.  
+Toggles the character's alive flag on or off.
 
 **attack = *attack_value* (int)**  
-Changes the player's attack value.  
+Changes the player's attack value.
 
 **defence = *defence_value* (int)**  
-Changes the player's defence value.  
+Changes the player's defence value.
 
-**displayname = *name*(string)**  
-Changes the character's displayname.  
+**displayname = *name* (string)**  
+Changes the character's displayname.
 
 **lifebarname = *name* (string)**  
-Changes the character's lifebarname.  
+Changes the character's lifebarname.
 
 **lifemax = *points* (int)**  
-Changes the character's maximum life points.  
+Changes the character's maximum life points.
 
 **powermax = *points* (int)**  
-Changes the character's maximum life points.  
+Changes the character's maximum life points.
 
 **dizzypointsmax = *points* (int)**  
-Changes the character's maximum dizzy points.  
+Changes the character's maximum dizzy points.
 
 **guardpointsmax = *points* (int)**  
-Changes the character's maximum guardpoints.  
+Changes the character's maximum guardpoints.
 
 **teamside = *side* (int)**  
-Changes the character's team side.  
+Changes the character's team side.
 
 **helpervar.ID = *id* (int)**  
-Changes a helper's helper ID.  
+Changes a helper's helper ID.
 
 **helpername = *name* (string)**  
-Changes a helper's name.  
+Changes a helper's name.
 
 **movehit = *time* (int)**  
-Sets the player's MoveHit timer to the specified value.  
+Sets the player's MoveHit timer to the specified value.
 
 **moveguarded = *time* (int)**  
-Sets the player's MoveGuarded timer to the specified value.  
+Sets the player's MoveGuarded timer to the specified value.
 
 **movereversed = *time* (int)**  
-Sets the player's MoveReversed timer to the specified value.  
+Sets the player's MoveReversed timer to the specified value.
 
 **movecountered = *flag* (bool)**  
-Toggles the player's MoveCountered flag on or off.  
+Toggles the player's MoveCountered flag on or off.
 
 **hitpausetime = *time* (int)**  
-Sets the player's hitpausetime to the specified value.  
+Sets the player's hitpausetime to the specified value.
 
 **pausemovetime = *time* (int)**  
-Sets the player's pausemovetime to the specified value.  
+Sets the player's pausemovetime to the specified value.
 
 **supermovetime = *time* (int)**  
-Sets the player's supermovetime to the specified value.  
+Sets the player's supermovetime to the specified value.
 
 **unhittabletime = *time* (int)**  
-Sets the player's "unhittable" timer to the specified value.  
+Sets the player's "unhittable" timer to the specified value.
 
 **Example:**
 ```ini
@@ -5138,16 +5230,19 @@ teamside = 2
 
 Using this state controller will update the specified parameters for the projectiles with the specified `ID`. Syntax is essentially the same as for `Projectile`.
 
-**Required parameters:**  
+**Required parameters:**
 
-none  
+none
 
-**Optional parameters:**  
-**ID = projectile_ID (int)**  
-The ID of the projectiles to modify. Defaults to -1 (all the player's projectiles)  
+**Optional parameters:**
 
-**index = projectile_index (int)**  
-The index of the projectile to modify. Defaults to -1 (all the player's projectiles)  
+Accepts all [Projectile](sctrl#changed_projectile) parameters. <!-- inherit: projectile -->
+
+**ID = *projectile_ID* (int)**  
+The ID of the projectiles to modify. Defaults to -1 (all the player's projectiles)
+
+**index = *projectile_index* (int)**  
+The index of the projectile to modify. Defaults to -1 (all the player's projectiles)
 
 **Example:**
 ```ini
@@ -5168,30 +5263,40 @@ teamside = 2
 
 This state controller allows modifying parameters of a char's Reflection
 
-**Required parameters:**  
+**Required parameters:**
 
-none  
+none
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **anim = *anim_no* (int)**  
-**animelem = elem_no (int)**  
+**animelem = *elem_no* (int)**  
 **animplayerno = *anim_player_no* (int)**  
 **spriteplayerno = *sprite_player_no* (int)**  
 **color = *r*, *g*, *b* (int, int, int)**  
-**intensity = intensity (int)**  
+**intensity = *intensity* (int)**  
 **offset = *x*, *y* (float, float)**  
 **window = *x1*, *y1*, *x2*, *y2* (float, float, float, float)**  
-**xshear = xshear (float)**  
-**xscale = xscale (float)**  
-**yscale = yscale (float)**  
-**projection = projection (string)**  
-**focallength = focallength (float)**  
-**shader.name = "shader_name" (string)** (nightly build only)  
-**shader.paramX = value (float)** (nightly build only)  
-**shader.texX.spr = group, image (int)** (nightly build only)  
-**shader.texX.anim = anim_no (int)** (nightly build only)  
-**shader.playerno = player_number (int)** (nightly build only)  
+**xshear = *xshear* (float)**  
+**xscale = *xscale* (float)**  
+**yscale = *yscale* (float)**  
+**projection = *projection* (string)**  
+**focallength = *focallength* (float)**  
+**shader.name = "*shader_name*" (string)** (nightly build only)  
+**shader.paramX = *value* (float)** (nightly build only)  
+**shader.texX.spr = *group*, *image* (int)** (nightly build only)  
+**shader.texX.anim = *anim_no* (int)** (nightly build only)  
+**shader.playerno = *player_number* (int)** (nightly build only)
+
+**angle = *angle* (float)**  
+**xangle = *xangle* (float)**  
+**yangle = *yangle* (float)**  
+Rotation, as in the Explod parameters of the same names.
+
+**keeptransform = *flag* (bool)**  
+If set to 1, the reflection keeps the transformations of the player's sprite, such as `xshear`, and the values set here are added to them. If set to 0, only the values set here are used. Defaults to 1.
+
+Accepts the [ShaderSet](sctrl#new_shaderset) parameters with the `shader.` prefix, for example `shader.time`. (nightly build only) <!-- inherit: shaderset prefix=shader. -->
 
 **Example:**
 ```go
@@ -5218,13 +5323,13 @@ modifyReflection{
 
 Using this state controller will update the specified parameters of the player's currently active `ReversalDef`. Has no effect if no `ReversalDef` is active.
 
-**Required parameters:**  
+**Required parameters:**
 
-none  
+none
 
-**Optional parameters:**  
+**Optional parameters:**
 
-same as ReversalDef  
+Accepts all [ReversalDef](sctrl#changed_reversaldef) parameters. <!-- inherit: reversaldef -->
 
 **Example:**
 ```ini
@@ -5242,30 +5347,40 @@ fall = 0
 
 This state controller allows modifying parameters of a char's Shadow
 
-**Required parameters:**  
+**Required parameters:**
 
-none  
+none
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **anim = *anim_no* (int)**  
-**animelem = elem_no (int)**  
+**animelem = *elem_no* (int)**  
 **animplayerno = *anim_player_no* (int)**  
 **spriteplayerno = *sprite_player_no* (int)**  
 **color = *r*, *g*, *b* (int, int, int)**  
-**intensity = intensity (int)**  
+**intensity = *intensity* (int)**  
 **offset = *x*, *y* (float, float)**  
 **window = *x1*, *y1*, *x2*, *y2* (float, float, float, float)**  
-**xshear = xshear (float)**  
-**xscale = xscale (float)**  
-**yscale = yscale (float)**  
-**projection = projection (string)**  
-**focallength = focallength (float)**  
-**shader.name = "shader_name" (string)** (nightly build only)  
-**shader.paramX = value (float)** (nightly build only)  
-**shader.texX.spr = group, image (int)** (nightly build only)  
-**shader.texX.anim = anim_no (int)** (nightly build only)  
-**shader.playerno = player_number (int)** (nightly build only)  
+**xshear = *xshear* (float)**  
+**xscale = *xscale* (float)**  
+**yscale = *yscale* (float)**  
+**projection = *projection* (string)**  
+**focallength = *focallength* (float)**  
+**shader.name = "*shader_name*" (string)** (nightly build only)  
+**shader.paramX = *value* (float)** (nightly build only)  
+**shader.texX.spr = *group*, *image* (int)** (nightly build only)  
+**shader.texX.anim = *anim_no* (int)** (nightly build only)  
+**shader.playerno = *player_number* (int)** (nightly build only)
+
+**angle = *angle* (float)**  
+**xangle = *xangle* (float)**  
+**yangle = *yangle* (float)**  
+Rotation, as in the Explod parameters of the same names.
+
+**keeptransform = *flag* (bool)**  
+If set to 1, the shadow keeps the transformations of the player's sprite, such as `xshear`, and the values set here are added to them. If set to 0, only the values set here are used. Defaults to 1.
+
+Accepts the [ShaderSet](sctrl#new_shaderset) parameters with the `shader.` prefix, for example `shader.time`. (nightly build only) <!-- inherit: shaderset prefix=shader. -->
 
 **Example:**
 ```go
@@ -5292,47 +5407,53 @@ modifyShadow{
 
 Modifies the following sound parameters on-the-fly. This cannot modify the `lowpriority` parameter. If you need your sound to be low priority, call PlaySnd with the respective parameter set.
 
-**Required parameters:**  
+**Required parameters:**
 
-none  
+none
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **channel = *channelNo* (int)**  
-The sound channel to modify. Use -1 to modify all sound channels on the entity.  
+The sound channel to modify. Use -1 to modify all sound channels on the entity.
 
 **volume = *volume* (int)**  
 Changes the volume of the specified sound channel.
 
 **volumescale = *scale* (int)**  
-Changes the volume scale of the specified sound channel.  
+Changes the volume scale of the specified sound channel.
 
 **freqmul = *freqmul* (float)**  
 Changes the sound channel's frequency multiplier.
 
 **pan = *pan* (float)**  
-Changes the sound channel's pan.  
+Changes the sound channel's pan.
 
 **abspan = *abspan* (float)**  
-Changes the sound channel's absolute pan.  
+Changes the sound channel's absolute pan.
 
 **priority = *priority* (int)**  
-Changes the sound channel's priority.  
+Changes the sound channel's priority.
 
 **loopstart = *loop_start_sample* (int)**  
-Changes the sound's loop start point.  
+Changes the sound's loop start point.
 
 **loopend = *loop_end_sample* (int)**  
-Changes the sound's loop end point.  
+Changes the sound's loop end point.
 
 **position = *new_position_sample* (int)**  
-Changes the position of the currently playing sound. Behavior is undefined when the channel is unspecified (-1).  
+Changes the position of the currently playing sound. Behavior is undefined when the channel is unspecified (-1).
 
 **loop = *new_loop_value* (bool)**  
-Changes whether or not this sound should loop forever (nonzero) or not at all (0). This parameter is ignored if `loopcount` is nonzero.  
+Changes whether or not this sound should loop forever (nonzero) or not at all (0). This parameter is ignored if `loopcount` is nonzero.
 
 **loopcount = *new_loop_count* (int)**  
-Changes the number of times this sound should loop.  
+Changes the number of times this sound should loop.
+
+**stopongethit = *stop* (bool)**  
+This parameter makes the sound be interrupted if the player gets hit.
+
+**stoponchangestate = *stop* (bool)**  
+This parameter makes the sound be interrupted if the player changes states.
 
 **Example:**
 ```ini
@@ -5349,94 +5470,96 @@ freqmul = 1 + cos(pi*fightTime/256)
 <a id="new_modifystagebg"></a>
 ## ModifyStageBG (new)
 
-This state controller allows modifying the stage's BG elements. Refer to stage documentation for more information.  
+This state controller allows modifying the stage's BG elements. Refer to stage documentation for more information.
 
-**Required parameters:**  
+**Required parameters:**
 
-At least one parameter modification  
+At least one parameter modification
 
-**Optional parameters:**  
+**Optional parameters:**
 
-**ID = stagebg_ID (int)**  
-The ID of the BG to modify. Defaults to -1 (all)  
+**ID = *stagebg_ID* (int)**  
+The ID of the BG to modify. Defaults to -1 (all)
 
-**index = stagebg_index (int)**  
-The index of the BG to modify. Defaults to -1 (all)  
+**index = *stagebg_index* (int)**  
+The index of the BG to modify. Defaults to -1 (all)
 
 **actionno = *anim* (int)**  
-Changes the animation for anim type elements.  
+Changes the animation for anim type elements.
 
-**alpha = *source, destination* (int, int)**  
-Changes the transparency's alpha parameters. Requires trans parameter.  
+**alpha = *source*, *destination* (int, int)**  
+Changes the transparency's alpha parameters. Requires trans parameter.
 
 **angle = *angle* (int)**  
-Changes the angle parameter.  
+Changes the angle parameter.
 
 **Xangle = *Xangle* (int)**  
-Changes the Xangle parameter.  
+Changes the Xangle parameter.
 
 **Yangle = *Yangle* (int)**  
-Changes the Yangle parameter.  
+Changes the Yangle parameter.
 
 **delta.x = *delta* (float)**  
-Changes the X delta.  
+Changes the X delta.
 
 **delta.y = *delta* (float)**  
-Changes the Y delta.  
+Changes the Y delta.
 
 **layerno = *layer* (int)**  
-Changes the layer number.  
+Changes the layer number.
 
 **palfx.time = *time* (int)** (nightly build only)  
-Changes the BG's PalFX time. All PalFX parameters can be modified this way.  
+Changes the BG's PalFX time. All PalFX parameters can be modified this way.
 
 **pos.x = *position* (float)**  
-Changes the X position in relation to the starting position.  
+Changes the X position in relation to the starting position.
 
 **pos.y = *position* (float)**  
-Changes the Y position in relation to the starting position.  
+Changes the Y position in relation to the starting position.
 
-**spriteno = *group, image* (int, int)**  
-Changes the sprite number for normal type elements.  
+**spriteno = *group*, *image* (int, int)**  
+Changes the sprite number for normal type elements.
 
 **start.x = *position* (float)**  
-Changes the X starting position.  
+Changes the X starting position.
 
 **start.y = *position* (float)**  
-Changes the Y starting position.  
+Changes the Y starting position.
 
-**scalestart = *scale x, scale y* (float, float)**  
-Changes the scalestart parameter.  
+**scalestart = scale x, scale y (float, float)**  
+Changes the scalestart parameter.
 
 **trans = *trans_type* (string)**  
-Changes the transparency type.  
+Changes the transparency type.
 
 **velocity.x = *velocity* (float)**  
-Changes the X velocity.  
+Changes the X velocity.
 
 **velocity.y = *velocity* (float)**  
-Changes the Y velocity.  
+Changes the Y velocity.
 
 **xshear = *xshear* (float)**  
-Changes the xshear parameter.  
+Changes the xshear parameter.
 
 **focallength = *focallength* (float)**  
-Changes the focallength parameter.  
+Changes the focallength parameter.
 
 **projection = *projection* (string)**  
-Changes the projection parameter.  
+Changes the projection parameter.
 
 **shader.name = *shader* (string)** (nightly build only)  
-Changes the shader.name parameter.  
+Changes the shader.name parameter.
 
 **shader.paramX = *value* (float)** (nightly build only)  
-Changes the shader.paramX parameters.  
+Changes the shader.paramX parameters.
 
-**shader.texX.spr = *group, image* (int)** (nightly build only)  
-Changes the shader.tex.sprX parameter.  
+**shader.texX.spr = *group*, *image* (int)** (nightly build only)  
+Changes the shader.tex.sprX parameter.
 
 **shader.texX.anim = *anim_no* (int)** (nightly build only)  
-Changes the shader.texX.anim parameter.  
+Changes the shader.texX.anim parameter.
+
+Accepts the [PalFX](sctrl#changed_palfx) parameters with the `palfx.` prefix, for example `palfx.hue`. (nightly build only) <!-- inherit: palfx prefix=palfx. -->
 
 **Example:**
 ```ini
@@ -5455,11 +5578,11 @@ velocity.x = 4
 
 This SCTRL lets a character modify basic stage parameters or "stage vars", as declared in the stage .def file. Not all parameters are modifable for now, but the SCTRL could be expanded in the future to allow it.
 
-**Required parameters:**  
+**Required parameters:**
 
-none  
+none
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **camera.ytension.enable = *enable_flag* (bool)**  
 **camera.boundleft = *bound_left* (int)**  
@@ -5467,13 +5590,13 @@ none
 **camera.boundhigh = *bound_high* (int)**  
 **camera.boundlow = *bound_low* (int)**  
 **camera.zboundtop = *z_bound_top* (int)** (nightly build only)  
-**camera.zboundbot = *z_bound_bot* (int)** (nightly build only) 
+**camera.zboundbot = *z_bound_bot* (int)** (nightly build only)  
 **camera.verticalfollow = *vertical_follow* (float)**  
 **camera.floortension = *floor_tension* (int)**  
 **camera.tensionhigh = *tension_high* (int)**  
 **camera.tensionlow = *tension_low* (int)**  
 **camera.tension = *tension* (int)**  
-**camera.tension = *ztension* (int)**  (nightly build only)
+**camera.ztension = *ztension* (int)** (nightly build only)  
 **camera.startzoom = *start_zoom* (float)**  
 **camera.zoomout = *zoom_in* (float)**  
 **camera.zoomin = *zoom_out* (float)**  
@@ -5481,13 +5604,14 @@ none
 **camera.zoominspeed = *zoom_in_speed* (float)**  
 **camera.zoomoutspeed = *zoom_out_speed* (float)**  
 **camera.tensionvel = *tension_vel* (float)**  
-**camera.ztensionvel = *z_tension_vel* (float)**  (nightly build only)
+**camera.ztensionvel = *z_tension_vel* (float)** (nightly build only)  
 **camera.cuthigh = *cut_high* (float)**  
 **camera.cutlow = *cut_low* (float)**  
 **camera.yscrollspeed = *y_scroll_speed* (float)**  
 **camera.ytension.enable = *enable_flag* (bool)**  
 **camera.autocenter = *enable_flag* (bool)**  
-**camera.zautocenter = *enable_flag* (bool)**  (nightly build only)
+**camera.lowestcap = *enable_flag* (bool)**  
+**camera.zautocenter = *enable_flag* (bool)** (nightly build only)  
 **playerinfo.leftbound = *left_bound* (float)**  
 **playerinfo.rightbound = *right_bound* (float)**  
 **playerinfo.topbound = *top_bound* (float)**  
@@ -5500,9 +5624,14 @@ none
 **playerinfo.p2startz = *p2startz_pos* (int)**  
 **playerinfo.p1facing = *p1_facing* (int)**  
 **playerinfo.p2facing = *p2_facing* (int)**  
-**scaling.topscale = *top_scale* (float) (<mugen 1.0)**  
+**scaling.topz = *top_z* (float)**  
+**scaling.botz = *bot_z* (float)**  
+**scaling.topscale = *top_scale* (float)** (M.U.G.E.N versions before 1.0 only)  
+**scaling.botscale = *bot_scale* (float)** (M.U.G.E.N versions before 1.0 only)  
 **bound.screenleft = *screen_left* (int)**  
 **bound.screenright = *screen_right* (int)**  
+**bound.zscreentop = *z_screen_top* (float)** (nightly build only)  
+**bound.zscreenbottom = *z_screen_bottom* (float)** (nightly build only)  
 **stageinfo.autoturn = *autoturn* (bool)**  
 **stageinfo.resetbg = *resetbg* (bool)**  
 **stageinfo.xscale = *xscale* (float)**  
@@ -5510,7 +5639,7 @@ none
 **stageinfo.zoffset = *zoffset* (int)**  
 **stageinfo.zoffsetlink = *zoffset_link* (int)**  
 **shadow.angle = *angle* (int)**  
-**shadow.color = *r*, *g*, *b* (int, int, int)**
+**shadow.color = *r*, *g*, *b* (int, int, int)**  
 **shadow.fade.range = *end*, *begin* (int, int)**  
 **shadow.focallength = *focallength* (float)**  
 **shadow.intensity = *intensity* (int)**  
@@ -5525,11 +5654,12 @@ none
 **shadow.yscale = *scale* (float)**  
 **shadow.shader.name = *shader_name* (string)** (nightly build only)  
 **shadow.shader.paramX = *value* (float)** (nightly build only)  
-**shadow.shader.tex1 = *group, image* (int, int)** (nightly build only)  
-**shadow.shader.anim1 = *anim_no* (int)** (nightly build only)  
-**shadow.shader.tex2 = *group, image* (int, int)** (nightly build only)  
-**shadow.shader.anim2 = *anim_no* (int)** (nightly build only)  
+**shadow.shader.tex1.spr = *group*, *image* (int, int)** (nightly build only)  
+**shadow.shader.tex1.anim = *anim_no* (int)** (nightly build only)  
+**shadow.shader.tex2.spr = *group*, *image* (int, int)** (nightly build only)  
+**shadow.shader.tex2.anim = *anim_no* (int)** (nightly build only)  
 **reflection.angle = *angle* (int)**  
+**reflection.color = *r*, *g*, *b* (int, int, int)**  
 **reflection.fade.range = *end*, *begin* (int, int)**  
 **reflection.focallength = *focallength* (float)**  
 **reflection.intensity = *intensity* (int)**  
@@ -5538,18 +5668,19 @@ none
 **reflection.window = *x1*, *y1*, *x2*, *y2* (float, float, float, float)**  
 **reflection.xangle = *xangle* (int)**  
 **reflection.xscale = *scale* (float)**  
+**reflection.xshear = *xshear* (float)**  
 **reflection.yangle = *yangle* (int)**  
 **reflection.ydelta = *delta* (float)**  
 **reflection.yscale = *scale* (float)**  
 **reflection.shader.name = *shader_name* (string)** (nightly build only)  
 **reflection.shader.paramX = *value* (float)** (nightly build only)  
-**reflection.shader.tex1 = *group, image* (int, int)** (nightly build only)  
-**reflection.shader.anim1 = *anim_no* (int)** (nightly build only)  
-**reflection.shader.tex2 = *group, image* (int, int)** (nightly build only)  
-**reflection.shader.anim2 = *anim_no* (int)** (nightly build only)  
+**reflection.shader.tex1.spr = *group*, *image* (int, int)** (nightly build only)  
+**reflection.shader.tex1.anim = *anim_no* (int)** (nightly build only)  
+**reflection.shader.tex2.spr = *group*, *image* (int, int)** (nightly build only)  
+**reflection.shader.tex2.anim = *anim_no* (int)** (nightly build only)
 
 **Details:**  
-camera.ytension.enable is enabled by default when a stage uses tensionhigh and tensionlow  
+camera.ytension.enable is enabled by default when a stage uses tensionhigh and tensionlow
 
 **Example:**
 ```go
@@ -5571,37 +5702,39 @@ modifyStageVar{
 
 Using this state controller will update the specified parameters of currently active `Storyboard` instances with the specified `ID`. Syntax is essentially the same as for `Storyboard`.
 
-**Required parameters:**  
+**Required parameters:**
 
-none  
+none
 
-**Optional parameters:**  
+**Optional parameters:**
 
-**ID = storyboard_ID (int)**  
-The ID of the storyboards to modify. Defaults to -1 (all the player's active storyboards).  
+Accepts all [Storyboard](sctrl#new_storyboard) parameters. <!-- inherit: storyboard -->
+
+**ID = *storyboard_ID* (int)**  
+The ID of the storyboards to modify. Defaults to -1 (all the player's active storyboards).
 
 **space = stage | screen | motif (string)**  
 Changes the coordinate space used by the storyboard. `motif` uses the storyboard's normal rendering and coordinate system without applying match placement or camera transforms.  
 Defaults to `motif`.
 
-**pos = x, y (float, float)**  
-Changes the storyboard's position offset.  
+**pos = *x*, *y* (float, float)**  
+Changes the storyboard's position offset.
 
-**scale = xscale, yscale (float, float)**  
-Changes the storyboard's horizontal and vertical scale.  
+**scale = *xscale*, *yscale* (float, float)**  
+Changes the storyboard's horizontal and vertical scale.
 
-**facing = facing (int)**  
-Changes the storyboard's horizontal facing. Negative values make it face left; zero or positive values make it face right.  
+**facing = *facing* (int)**  
+Changes the storyboard's horizontal facing. Negative values make it face left; zero or positive values make it face right.
 
-**bindid = bind_ID (int)**  
-Changes the player ID the storyboard is bound to. A value of -1 binds it to the player executing the state controller.  
+**bindid = *bind_ID* (int)**  
+Changes the player ID the storyboard is bound to. A value of -1 binds it to the player executing the state controller.
 
-**bindtime = bind_time (int)**  
-Changes how long the storyboard remains bound to the player specified by `bindid`. A value of -1 binds it indefinitely.  
+**bindtime = *bind_time* (int)**  
+Changes how long the storyboard remains bound to the player specified by `bindid`. A value of -1 binds it indefinitely.
 
-**Notes:**  
-* This state controller modifies the runtime parameters of an active `Storyboard`. It does not modify values stored in the storyboard DEF file.  
-* When `space` is set to `motif`, the `pos`, `scale`, `facing`, `bindid`, and `bindtime` placement parameters do not affect rendering. Their values are retained and take effect if the storyboard is later changed to `stage` or `screen` space where applicable.  
+**Notes:**
+* This state controller modifies the runtime parameters of an active `Storyboard`. It does not modify values stored in the storyboard DEF file.
+* When `space` is set to `motif`, the `pos`, `scale`, `facing`, `bindid`, and `bindtime` placement parameters do not affect rendering. Their values are retained and take effect if the storyboard is later changed to `stage` or `screen` space where applicable.
 
 **Example:**
 ```ini
@@ -5623,16 +5756,18 @@ bindTime = -1
 
 Using this state controller will update the specified parameters for the texts with the specified ID. Syntax is essentially the same as for Text sctrl.
 
-**Required parameters:**  
+**Required parameters:**
 
-none  
+none
 
-**Optional parameters:**  
+**Optional parameters:**
 
-**ID = text_id (int)**  
+Accepts all [Text](sctrl#new_textrender) parameters. <!-- inherit: text -->
+
+**ID = *text_id* (int)**  
 The ID of the texts to modify. Defaults to -1 (all the player's texts)  
-**index = text_index (int)**  
-The index of the texts to modify. Defaults to -1 (all the player's texts)  
+**index = *text_index* (int)**  
+The index of the texts to modify. Defaults to -1 (all the player's texts)
 
 **Example:**
 ```ini
@@ -5712,7 +5847,7 @@ value = , NA, AP
 <a id="changed_nothitby"></a>
 ## NotHitBy (changed)
 
-See HitBy.
+Accepts all [HitBy](sctrl#changed_hitby) parameters. <!-- inherit: hitby -->
 
 ---
 
@@ -5783,7 +5918,7 @@ Use `-1` to affect all boxes.
 Using an out-of-bounds index will append a new box.  
 Defaults to `0`.
 
-**rect = *x1, y1, x2, y2* (float)**
+**rect = *x1*, *y1*, *x2*, *y2* (float)**
 
 The rectangle, or coordinates for the box.  
 Using `0, 0, 0, 0` removes the box.
@@ -5871,7 +6006,7 @@ none
 
 ### <a name="changed_palfx_invertblend">invertblend</a>
 
-**invertblend = *blend_mode* (int)**  
+**invertblend = *blend_mode* (int)**
 
 Inverts current blend mode if enabled so Sub becomes Add and Add becomes Sub.
 
@@ -5891,39 +6026,39 @@ This affects the hue level of the palette. Avaiable range is -256 to 256.
 
 ### <a name="changed_palfx_sinmul">sinmul</a>
 
-**sinmul = *ampl_r*, *ampl_g*, *ampl_b*, *period* (int)**  
+**sinmul = *ampl_r*, *ampl_g*, *ampl_b*, *period* (int)**
 
 Similar to "sinadd" parameter but instead it creates effect related to "mul" parameter.
 
 ### <a name="changed_palfx_sincolor">sincolor</a>
 
-**sincolor= *ampl*, *period* (int)**  
+**sincolor = *ampl*, *period* (int)**
 
 Similar to "sinadd" parameter but instead it creates effect related to "color" parameter.
 
 ### <a name="changed_palfx_sinhue">sinhue</a>
 
-**sinhue= *ampl*, *period* (int)**  
+**sinhue = *ampl*, *period* (int)**
 
 Similar to "sinadd" parameter but instead it creates effect related to "hue" parameter.
 
 ### <a name="changed_palfx_scroll">scroll</a> (nightly build only)
 
-**scroll = *value* (float)**  
+**scroll = *value* (float)**
 
-Shifts the brightness of the colors and wraps around from bright back to dark, while keeping their saturation.
+Shifts the brightness of the colors and wraps around from bright back to dark, while keeping their saturation.  
 `256` is one full turn, which gives back the original colors.  
 Emulates retro palette cycling effects.
 
 ### <a name="changed_palfx_sinscroll">sinscroll</a> (nightly build only)
 
-**sinscroll = *ampl*, *period* (int)**  
+**sinscroll = *ampl*, *period* (int)**
 
 Similar to "sinadd" parameter but instead it creates an effect related to "scroll" parameter.
 
 ### <a name="changed_palfx_waveform">waveform</a> (nightly build only)
 
-**waveform = *wave_shape* (string)**  
+**waveform = *wave_shape* (string)**
 
 Sets the wave shape of all the "sin" parameters. Choose from:
 - `sine`: smooth wave. This is the default.
@@ -5941,13 +6076,17 @@ Also accepts string expressions. Every shape uses the same range as `sine`.
 
 If the player is a helper, adds value to parent's map. If the player is not a helper, this controller does nothing. Parent refers to the instance that spawned the helper.
 
-**Required parameters:**  
+**Required parameters:**
 
 **map = "*map_name*" (string)**  
-Specifies a name of the map that we add value to.  
+Specifies a name of the map that we add value to.
 
 **value = *expr* (int or float)**  
-*expr* is the value to add to the map.  
+*expr* is the value to add to the map.
+
+**index = *index* (int)** (nightly build only)  
+The index of the map entry to add to. This lets a single map name act as an array.  
+Index `0` is the same as having no index.
 
 **Example:**
 ```go
@@ -5964,13 +6103,17 @@ parentMapAdd{
 
 If the player is a helper, sets value to parent's map. If the player is not a helper, this controller does nothing. Parent refers to the instance that spawned the helper.
 
-**Required parameters:**  
+**Required parameters:**
 
 **map = "*map_name*" (string)**  
-Specifies a name of the map that we assign value to.  
+Specifies a name of the map that we assign value to.
 
 **value = *expr* (int or float) (or string in nightly build)**  
-*expr* is the value to assign to the map.  
+*expr* is the value to assign to the map.
+
+**index = *index* (int)** (nightly build only)  
+The index of the map entry to assign. This lets a single map name act as an array.  
+Index `0` is the same as having no index.
 
 **Example:**
 ```go
@@ -6030,6 +6173,14 @@ If you have placed P2 in a custom state through a successful hit, do not use var
 **Example:**  
   
 none
+
+---
+
+<a id="changed_parentvar"></a>
+## ParentVarAdd, ParentVarSet (changed)
+
+Accepts all [VarSet](sctrl#changed_varset) parameters, including `sysv` and `sysfv`. <!-- inherit: varset -->  
+ParentVarAdd adds to the variable like VarAdd.
 
 ---
 
@@ -6134,11 +6285,11 @@ Plays back music. Supported file formats: *mp3*, *ogg*, *wav*, *flac*, *mid*, *m
 
 Music can be specified directly with the *bgm* parameter or loaded from existing game music definitions with the *source* parameter.
 
-**Required parameters:**  
+**Required parameters:**
 
-none  
+none
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **source = "*music_source*" (string)**  
 Loads the BGM and its associated parameters from an existing music definition. Valid music sources are:
@@ -6149,31 +6300,31 @@ Loads the BGM and its associated parameters from an existing music definition. V
 * `launchparams`: music assigned through launch parameters.
 * `motif`: music declared by the current motif / screenpack.
 
-A music prefix can optionally be appended to the source after a dot, for example `match.round1` or `motif.title`. The prefix selects the corresponding music entry from that source. If omitted, the default music entry is used. Values loaded from *source*, such as volume, looping, loop points, start position, frequency multiplier and loop count, can be overridden by specifying the corresponding PlayBgm parameters.  
+A music prefix can optionally be appended to the source after a dot, for example `match.round1` or `motif.title`. The prefix selects the corresponding music entry from that source. If omitted, the default music entry is used. Values loaded from *source*, such as volume, looping, loop points, start position, frequency multiplier and loop count, can be overridden by specifying the corresponding PlayBgm parameters.
 
 **bgm = "*bgm_path*" (string)**  
-Path of the music file to play. Leave it blank if you want to stop current music. *bgm_path* file lookup checks paths relative to the character's directory, current stage directory, top Ikemen directory and *data* directory, with *sound* directory lookup also supported.  
+Path of the music file to play. Leave it blank if you want to stop current music. *bgm_path* file lookup checks paths relative to the character's directory, current stage directory, top Ikemen directory and *data* directory, with *sound* directory lookup also supported.
 
 **loop = *loop_flag* (int)**  
-Set *loop_flag* to a nonzero value to have the BGM loop over and over, or 0 to disable looping. Defaults to 1.  
+Set *loop_flag* to a nonzero value to have the BGM loop over and over, or 0 to disable looping. Defaults to 1.
 
 **volume = *volume_scale* (int)**  
-Adjust the volume. 100 is for 100%. Defaults to 100. If no new BGM is successfully selected, *volume_scale* alters volume for currently playing BGM.  
+Adjust the volume. 100 is for 100%. Defaults to 100. If no new BGM is successfully selected, *volume_scale* alters volume for currently playing BGM.
 
 **loopstart = *start_sample* (int)**  
-Loop start position sample number.  
+Loop start position sample number.
 
 **loopend = *end_sample* (int)**  
-Loop end position sample number.  
+Loop end position sample number.
 
 **startposition = *sample_point* (int)**  
-Sample point where the music should start playing.  
+Sample point where the music should start playing.
 
 **freqmul = *freqmul* (float)**  
-Frequency multiplier of the BGM (controls pitch & tempo). Defaults to 1.0.  
+Frequency multiplier of the BGM (controls pitch & tempo). Defaults to 1.0.
 
 **loopcount = *loop_count* (int)**  
-Changes the number of times this BGM should loop. A negative value makes it loop indefinitely. Defaults to -1.  
+Changes the number of times this BGM should loop. A negative value makes it loop indefinitely. Defaults to -1.
 
 **Examples:**
 
@@ -6245,10 +6396,10 @@ none
 
 ### <a name="changed_playerpush_priority">Priority</a>
 
-`PlayerPush` now accepts a `priority` parameter. A player with a higher priority can't be pushed by a player with a lower priority and will also push them out of a stage corner. Priority is reset to 0 every frame.  
+`PlayerPush` now accepts a `priority` parameter. A player with a higher priority can't be pushed by a player with a lower priority and will also push them out of a stage corner. Priority is reset to 0 every frame.
 
 ### <a name="changed_playerpush_affectteam">AffectTeam</a>
-**affectteam = *team_type* (string)**  
+**affectteam = *team_type* (string)**
 
 specifies which team's players can be push.
 
@@ -6336,45 +6487,50 @@ Prior to version 1.0 RC8, a volume parameter was used instead of volumescale. Th
 
 ### <a name="changed_playsnd_priority">Priority</a>
 
-**priority = *snd_priority* (int)**  
+**priority = *snd_priority* (int)**
 
 Sets the priority of the sound. Does nothing when channel is not specified. A sound with higher priority will not be interrupted by sounds with lower priority. Defaults to 0.
 
 ### <a name="changed_playsnd_loopstart">LoopStart</a>
 
-**loopstart = *loop_start_sample* (int)**  
+**loopstart = *loop_start_sample* (int)**
 
 Sets the sample to begin looping from.
 
 ### <a name="changed_playsnd_loopend">LoopEnd</a>
 
-**loopend = *loop_end_sample* (int)**  
+**loopend = *loop_end_sample* (int)**
 
 Sets the sample to end looping at.
 
 ### <a name="changed_playsnd_startposition">StartPosition</a>
 
-**startposition = *start_sample* (int)**  
+**startposition = *start_sample* (int)**
 
 Sets the sample to begin playing from.
 
 ### <a name="changed_playsnd_loopcount">LoopCount</a>
 
-**loopcount =** *loop_count*  
+**loopcount =** *loop_count*
 
 If set, will play the sound *loop_count* number of times before stopping. Nonzero values take precedence over the `loop` parameter.
 
 ### <a name="changed_playsnd_stopongethit">StopOnGetHit</a>
 
-**stopongethit = *stop*  (bool)**
+**stopongethit = *stop* (bool)**
 
 This parameter makes the sound be interrupted if the player gets hit. Defaults to 1 if channel is set to 0.
 
 ### <a name="changed_playsnd_stoponchangestate">StopOnChangeState</a>
 
-**stoponchangestate = *stop*  (bool)**
+**stoponchangestate = *stop* (bool)**
 
 This parameter makes the sound be interrupted if the player changes states.
+
+### <a name="changed_playsnd_volume">Volume</a>
+
+**volume = *volume* (int)**  
+Volume adjustment from older M.U.G.E.N versions. Adds *volume* × 25 / 128 to the volume scale. Use `volumescale` instead.
 
 ---
 
@@ -6403,6 +6559,16 @@ Defaults to 0.
 **Example:**  
   
 none
+
+---
+
+<a id="changed_posvel"></a>
+## PosAdd, PosSet, VelAdd, VelMul, VelSet (changed)
+
+### <a name="changed_posvel_z">Z</a>
+
+**z = *z_value* (float)**  
+The Z axis component, used like `x` and `y`.
 
 ---
 
@@ -6498,22 +6664,22 @@ none
 
 This controller is only useful for debugging. PrintToConsole prints a specified message to debug mode console, as well as terminal / command line window, if it's opened.
 
-The syntax is the same as DisplayToClipboard:
+Accepts all [DisplayToClipboard](sctrl#changed_clipboard) parameters. <!-- inherit: displaytoclipboard -->
 
-**Required parameters:**  
+**Required parameters:**
 
 **text = "*format_string*" (string)**  
-*format_string* must be encased in double-quotes. It is a printf format string, so if you know about printf, you can skip this description. The format string contains any text you wish to display. You can also use \n to generate a line break, and \t to generate a tab character (tab width is equivalent to 4 characters). To display the value of an arithmetic expression, you can put a %d (for ints) or a %f (for floats) in the format string, then specify the expression in the params list. To display a % character, you must put %% in the format string.  
+*format_string* must be encased in double-quotes. It is a printf format string, so if you know about printf, you can skip this description. The format string contains any text you wish to display. You can also use \n to generate a line break, and \t to generate a tab character (tab width is equivalent to 4 characters). To display the value of an arithmetic expression, you can put a %d (for ints) or a %f (for floats) in the format string, then specify the expression in the params list. To display a % character, you must put %% in the format string.
 
-Following format specifiers are accepted: %v (any type), %d, %i, %f, %F, %e, %E, %g, or %G. Format specifier syntax such as %0.2f is also supported. Recognized escape sequences are \n, \t, \\, and \".  
+Following format specifiers are accepted: %v (any type), %d, %i, %f, %F, %e, %E, %g, or %G. Format specifier syntax such as %0.2f is also supported. Recognized escape sequences are \n, \t, \\, and \".
 
-**Optional parameters:**  
+**Optional parameters:**
 
-**params =** *exp_1, exp_2, (...)*
+**params = *exp_1*, *exp_2*, ... (int, float or string)**
 
-Unlimited amount of numeric arguments can be specified in the format string. These should be listed under the params item, in order. The type of each parameter must match its format specifier. You cannot specify more or less parameters than are called for in the format string.  
+Unlimited amount of numeric arguments can be specified in the format string. These should be listed under the params item, in order. The type of each parameter must match its format specifier. You cannot specify more or less parameters than are called for in the format string.
 
-If there is a type mismatch between the format specifier and the parameter actually provided, then the actual value of the parameter will be shown in an appropriate form for that type, using default formatting options.  
+If there is a type mismatch between the format specifier and the parameter actually provided, then the actual value of the parameter will be shown in an appropriate form for that type, using default formatting options.
 
 **Example:**
 ```ini
@@ -6747,9 +6913,13 @@ none
 <a id="changed_projectile"></a>
 ## Projectile (changed)
 
+Accepts the [AfterImage](sctrl#changed_afterimage) parameters with the `afterimage.` prefix, for example `afterimage.palhue`. <!-- inherit: afterimage prefix=afterimage. -->
+
+Accepts the [ShaderSet](sctrl#new_shaderset) parameters with the `shader.` prefix, for example `shader.name`. (nightly build only) <!-- inherit: shaderset prefix=shader. -->
+
 ### <a name="changed_projectile_ikemenversion">IkemenVersion</a>
 
-In MUGEN, contrary to its documentation, projectiles do not support the ChainID and NochainID parameters. This behavior has been replicated by default in Ikemen GO. However, when a character's `ikemenversion` is not 0, projectiles do take these parameters into account.  
+In MUGEN, contrary to its documentation, projectiles do not support the ChainID and NochainID parameters. This behavior has been replicated by default in Ikemen GO. However, when a character's `ikemenversion` is not 0, projectiles do take these parameters into account.
 
 ### <a name="changed_projectile_projangle">ProjAngle</a>
 
@@ -6773,7 +6943,7 @@ Defines the collision box scale for the projectile.
 
 ### <a name="changed_projectile_projdepthbound">ProjDepthBound</a>
 
-Like `projedgebound` but for the Z space. Determines how far out of the Z boundaries the projectile can travel before being removed.  
+Like `projedgebound` but for the Z space. Determines how far out of the Z boundaries the projectile can travel before being removed.
 
 ### <a name="changed_projectile_projlayerno">ProjLayerNo</a>
 
@@ -6803,78 +6973,69 @@ This parameter takes four numbers (similar to the format of a Clsn box) which fo
 
 Specifies the amount of horizontal shearing to apply to the projectile. Defaults to 0.
 
-
 ### <a name="changed_projectile_shader">Shader</a>
 
-**shader = *"shader_name"* (string)**  
+**shader = "*shader_name*" (string)**
 
 Specifying the name of the currently loaded custom shader will apply that shader to Projectile.
 
 Note: In the nightly build the syntax changed to `shader.name`.
 
-
 ### <a name="changed_projectile_shadertime">ShaderTime</a>
 
-**shadertime = *time* (int)**  
+**shadertime = *time* (int)**
 
 Specifying this parameter will remove the custom shader after it has been displayed for the specified number of ticks. The default value is -1.
 
 Note: In the nightly build the syntax changed to `shader.time`.
 
-
 ### <a name="changed_projectile_shader_paramx">ShaderParam.pX</a>
 
-**shaderparam.pX = *value* (float)**  
+**shaderparam.pX = *value* (float)**
 
-Specifies the value to send to the custom shader. The value specified here can be used as a variable within the custom shader.
+Specifies the value to send to the custom shader. The value specified here can be used as a variable within the custom shader.  
 X is limited to 0 to 15, and a maximum of 16 values ​​can be sent.
 
 Note: In the nightly build the syntax changed to `shader.paramX`.
 
-
 ### <a name="changed_projectile_shadertexx.spr">ShaderTexX.spr</a>
 
-**shadertexX.spr = *group, image* (int, int)**  
+**shadertexX.spr = *group*, *image* (int, int)**
 
 Note: In the nightly build the syntax changed to `shader.texX.spr`.
 
-
 ### <a name="changed_projectile_shadertexx.anim">ShaderTexX.anim</a>
 
-**shadertexX.anim = *anim_no* (int)**  
+**shadertexX.anim = *anim_no* (int)**
 
-Specifies the texture to send to the custom shader. The sprites specified here can be used as textures within the custom shader.
-You can specify 1 or 2 for X, and send up to two sprites.
-Each tex can be assigned either a sprite number (spr) or an anim number. It is not possible to assign both sprite and anim numbers to the same tex number simultaneously.
+Specifies the texture to send to the custom shader. The sprites specified here can be used as textures within the custom shader.  
+You can specify 1 or 2 for X, and send up to two sprites.  
+Each tex can be assigned either a sprite number (spr) or an anim number. It is not possible to assign both sprite and anim numbers to the same tex number simultaneously.  
 Note that since textures are loaded as raw data, images with palettes may not display correctly as is.
 
 Note: In the nightly build the syntax changed to `shader.texX.anim`.
 
-
 ### <a name="changed_projectile_shader_playerno">shader.playerno</a> (nightly build only)
 
-**shader.playerno = *player_number* (int)**  
+**shader.playerno = *player_number* (int)**
 
 Specifies the player number who owns the shader to be used. Defaults to own player number.
 
-
 ### <a name="changed_projectile_shader_shadow">shader.shadow</a> (nightly build only)
 
-**shader.shadow = *shadow_flag* (boolean)**  
+**shader.shadow = *shadow_flag* (boolean)**
 
 Specifies if the projectile shadow is affected by the shader. Defaults to 1.
 
-
 ### <a name="changed_projectile_shader_reflection">shader.reflection</a> (nightly build only)
 
-**shader.reflection = *reflection_flag* (boolean)**  
+**shader.reflection = *reflection_flag* (boolean)**
 
 Specifies if the projectile reflection is affected by the shader. Defaults to 1.
 
-
 ### <a name="changed_projectile_shader_afterimage">shader.afterimage</a> (nightly build only)
 
-**shader.afterimage = *afterimage_flag* (boolean)**  
+**shader.afterimage = *afterimage_flag* (boolean)**
 
 Specifies if the projectile afterimage is affected by the shader. Defaults to 1.
 
@@ -6885,15 +7046,15 @@ Specifies if the projectile afterimage is affected by the shader. Defaults to 1.
 
 Adds the specified amount to the player's red life, scaled by the player's defense multiplier if necessary.
 
-**Required parameters:**  
+**Required parameters:**
 
 **value = *add_amt* (int)**  
-*add_amt* is the number to add to the player's red life.  
+*add_amt* is the number to add to the player's red life.
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **absolute = *abs_flag* (int)**  
-If *abs_flag* is 1, then *add_amt* will not be scaled (i.e. attack and defense multipliers will be ignored). Defaults to 0.  
+If *abs_flag* is 1, then *add_amt* will not be scaled (i.e. attack and defense multipliers will be ignored). Defaults to 0.
 
 **Example:**
 ```go
@@ -6907,10 +7068,10 @@ redLifeAdd{value: 10; absolute: 1}
 
 Sets the amount of red life that the player has.
 
-**Required parameters:**  
+**Required parameters:**
 
 **value = *set_amt* (int)**  
-*set_amt* is the new value to set the player's red life to.  
+*set_amt* is the new value to set the player's red life to.
 
 **Example:**
 ```go
@@ -6972,23 +7133,23 @@ dest = 1,3
 
 Remaps one sprite with another (or does this for multiple sprites at once, based on character's CNS [RemapPreset](https://github.com/ikemen-engine/Ikemen-GO/wiki/Character-features#cns_remappreset) data)
 
-**Required parameters:**  
+**Required parameters:**
 
-none  
+none
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **reset = *reset_flag* (int)**  
-Set to 1 to reset all existing sprite remaps. Defaults to 0.  
+Set to 1 to reset all existing sprite remaps. Defaults to 0.
 
 **preset = "*preset_name*" (string)**  
-Name of the character's CNS `RemapPreset` data.  
+Name of the character's CNS `RemapPreset` data.
 
-**source = *src_spr_grp, src_spr_item* (int, int)**  
-See below.  
+**source = *src_spr_grp*, *src_spr_item* (int, int)**  
+See below.
 
-**dest = *dst_spr_grp, dst_spr_item* (int, int)**  
-Any animation that references source sprite will be drawn using the dest sprite instead. Note that the dest sprite group number and item refers to an unmapped sprite numbers.  
+**dest = *dst_spr_grp*, *dst_spr_item* (int, int)**  
+Any animation that references source sprite will be drawn using the dest sprite instead. Note that the dest sprite group number and item refers to an unmapped sprite numbers.
 
 **Example:**
 ```ini
@@ -7031,13 +7192,13 @@ The index of the explod to be affected. Defaults to -1 (all).
 
 Removes all of a player's storyboards, or just the storyboards with a specified ID number.
 
-**Required parameters:**  
+**Required parameters:**
 
-none  
+none
 
-**Optional parameters:**  
+**Optional parameters:**
 
-**ID = remove_id (int)**  
+**ID = *remove_id* (int)**  
 remove_id is the ID number of the storyboard to remove. If omitted, removes all storyboards owned by the player.
 
 **Example:**
@@ -7055,14 +7216,17 @@ ID = 10
 
 Removes all of a player's texts, or just the texts with a specified ID number.
 
-**Required parameters:**  
+**Required parameters:**
 
-none  
+none
 
-**Optional parameters:**  
+**Optional parameters:**
 
-**ID = remove_id (int)**  
+**ID = *remove_id* (int)**  
 remove_id is the ID number of the texts to remove. If omitted, removes all texts owned by the player.
+
+**index = *text_index* (int)**  
+The index of the texts to remove. Defaults to -1 (all the texts with the ID).
 
 **Example:**
 ```ini
@@ -7109,17 +7273,17 @@ ReversalDef can also use the new HitDef parameters. In addition it has the follo
 
 ### <a name="changed_reversaldef_reversalguardflag">reversal.guardflag</a>
 
-**reversal.guardflag = *hit_flags* (string)**  
+**reversal.guardflag = *hit_flags* (string)**
 
 Only hits containing the specified flags in their `guardflag` will be countered.
 
 ### <a name="changed_reversaldef_reversalguardflagnot">reversal.guardflag.not</a>
 
-**reversal.guardflag.not = *hit_flags* (string)**  
+**reversal.guardflag.not = *hit_flags* (string)**
 
 Hits containing the specified flags in their `guardflag` will not be countered.
 
-**Example:**  
+**Example:**
 ```ini
 [State Test]; Counter attacks that can be blocked crouching but not standing (lows)
 type = ReversalDef
@@ -7136,13 +7300,17 @@ reversal.guardflag.not = H
 
 If the player is a helper, adds value to root's map. If the player is not a helper, this controller does nothing. Root refers to the main player.
 
-**Required parameters:**  
+**Required parameters:**
 
 **map = "*map_name*" (string)**  
-Specifies a name of the map that we add value to.  
+Specifies a name of the map that we add value to.
 
 **value = *expr* (int or float)**  
-*expr* is the value to add to the map.  
+*expr* is the value to add to the map.
+
+**index = *index* (int)** (nightly build only)  
+The index of the map entry to add to. This lets a single map name act as an array.  
+Index `0` is the same as having no index.
 
 **Example:**
 ```go
@@ -7156,13 +7324,17 @@ rootMapAdd{map: "example"; value: 1}
 
 If the player is a helper, sets value root's map. If the player is not a helper, this controller does nothing. Root refers to the main player.
 
-**Required parameters:**  
+**Required parameters:**
 
 **map = "*map_name*" (string)**  
-Specifies a name of the map that we assign value to.  
+Specifies a name of the map that we assign value to.
 
 **value = *expr* (int or float) (or string in nightly build)**  
-*expr* is the value to assign to the map.  
+*expr* is the value to assign to the map.
+
+**index = *index* (int)** (nightly build only)  
+The index of the map entry to assign. This lets a single map name act as an array.  
+Index `0` is the same as having no index.
 
 **Example:**
 ```go
@@ -7176,23 +7348,27 @@ rootMapSet{map: "example"; value: 1}
 
 If the player is a helper, adds value to root's working variables. Either a float variable or an int variable can be added by this controller. If the player is not a helper, this controller does nothing. Root refers to the main player.
 
-Required parameters (int version):  
+**Required parameters (int version):**
+
 **v = *var_no* (int)**  
-*var_no* should evaluate to an integer between 0 and 59.  
+*var_no* should evaluate to an integer between 0 and 59.
 
 **value = *int_expr* (int)**  
-*int_expr* is the value to add to the int variable indicated by var_no.  
+*int_expr* is the value to add to the int variable indicated by var_no.
 
-Required parameters (float version):  
+**Required parameters (float version):**
+
 **fv = *var_no* (int)**  
-*var_no* should evaluate to an integer between 0 and 39.  
+*var_no* should evaluate to an integer between 0 and 39.
 
 **value = *float_expr* (float)**  
-*float_expr* is the value to add to the float variable indicated by var_no.  
+*float_expr* is the value to add to the float variable indicated by var_no.
 
 **Alternate syntax:**  
 **var(var_no) = *int_expr* (int version)**  
-**fvar(var_no) = *float_expr* (float version)**  
+**fvar(var_no) = *float_expr* (float version)**
+
+Accepts all [VarAdd](sctrl#changed_varset) parameters. <!-- inherit: varadd -->
 
 **Example:**
 ```go
@@ -7206,23 +7382,27 @@ rootVarAdd{v: 0; value: 1}
 
 If the player is a helper, sets value root's working variables. Either a float variable or an int variable can be set by this controller. If the player is not a helper, this controller does nothing. Root refers to the main player.
 
-Required parameters (int version):  
+**Required parameters (int version):**
+
 **v = *var_no* (int)**  
-*var_no* should evaluate to an integer between 0 and 59.  
+*var_no* should evaluate to an integer between 0 and 59.
 
 **value = *int_expr* (int)**  
-*int_expr* is the value to assign to the int variable indicated by var_no.  
+*int_expr* is the value to assign to the int variable indicated by var_no.
 
-Required parameters (float version):  
+**Required parameters (float version):**
+
 **fv = *var_no* (int)**  
-*var_no* should evaluate to an integer between 0 and 39.  
+*var_no* should evaluate to an integer between 0 and 39.
 
 **value = *float_expr* (float)**  
-*float_expr* is the value to assign to the float variable indicated by var_no.  
+*float_expr* is the value to assign to the float variable indicated by var_no.
 
 **Alternate syntax:**  
 **var(var_no) = *int_expr* (int version)**  
-**fvar(var_no) = *float_expr* (float version)**  
+**fvar(var_no) = *float_expr* (float version)**
+
+Accepts all [VarSet](sctrl#changed_varset) parameters. <!-- inherit: varset -->
 
 **Example:**
 ```go
@@ -7236,10 +7416,10 @@ rootVarSet{v: 0; value: 1}
 
 Add specified amount of ticks into round time.
 
-**Required parameters:**  
+**Required parameters:**
 
 **value = *add_ticks* (int)**  
-add_ticks specifies the number of ticks that should be added to round time.  
+add_ticks specifies the number of ticks that should be added to round time.
 
 **Example:**
 ```go
@@ -7253,10 +7433,10 @@ roundTimeAdd{value: 60}
 
 Set round time to specified amount of ticks.
 
-**Required parameters:**  
+**Required parameters:**
 
 **value = *set_ticks* (int)**  
-set_ticks specifies the number of ticks that should be set as a current round time.  
+set_ticks specifies the number of ticks that should be set as a current round time.
 
 **Example:**
 ```go
@@ -7268,7 +7448,7 @@ roundTimeSet{value: 60}
 <a id="new_runstate"></a>
 ## RunState (nightly build only) (new)
 
-Allows executing a state's code without changing the player's current state. Works with negative states.  
+Allows executing a state's code without changing the player's current state. Works with negative states.
 
 **Required parameters:**
 
@@ -7296,21 +7476,21 @@ if ctrl && prevMoveType = H {
 
 Put specified data together and save it as binary. It uses gob, which is a serialized format for Go language, as the storage format. All characters specified by the character or helper who executed the function are stored at that time.
 
-**Required parameters:**  
+**Required parameters:**
 
 **savedata = *var_type* (string)**  
-Specifies the data type that should be saved. Valid values for var_type are "var", "fvar", and "map".  
+Specifies the data type that should be saved. Valid values for var_type are "var", "fvar", and "map".
 
 **path = "*save_path*" (string)**  
-Specifies the save destination file path (relative to the character folder). Can use any extension (.gob is recommended)  
+Specifies the save destination file path (relative to the character folder). Can use any extension (.gob is recommended)
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **maps = *map_1*, *map_2*, *map_3*... (string)**  
-A list of maps to load. Defaults to empty.  
+A list of maps to load. Defaults to empty.
 
 **maps.include = *filter* (string)**  
-All maps containing this string in their names will be saved. Defaults to empty.  
+All maps containing this string in their names will be saved. Defaults to empty.
 
 **Example:**
 ```ini
@@ -7323,15 +7503,38 @@ path = "kfm.gob"
 
 ---
 
+<a id="new_savestate"></a>
+## SaveState (new)
+
+Saves the current game state, so that [LoadState](sctrl#new_loadstate) can return to it. The state is saved before the next frame. Only one state is kept; saving again replaces it.  
+This controller is meant for debugging and training tools.
+
+**Required parameters:**
+
+none
+
+**Optional parameters:**
+
+none
+
+**Example:**
+```ini
+[State Test]
+type = SaveState
+trigger1 = Command = "save"
+```
+
+---
+
 <a id="new_scoreadd"></a>
 ## ScoreAdd (new)
 
 Adds the specified amount of points to P1 current score counter.
 
-**Required parameters:**  
+**Required parameters:**
 
 **value = *expr* (float)**  
-*expr* is the the number of score points to add to the P1 current score counter.  
+*expr* is the the number of score points to add to the P1 current score counter.
 
 **Example:**
 ```ini
@@ -7376,9 +7579,9 @@ none
 
 ### <a name="changed_screenbound_stagebound">StageBound</a>
 
-Lets a character bypass leftbound and rightbound from stage.  
+Lets a character bypass leftbound and rightbound from stage.
 
-**Note:**
+**Note:**  
 This parameter is deprecated in the nightly build. Its behavior was integrated with the `value` parameter.  
 Using the parameter is a no-op, but removing it is encouraged for ZSS code.
 
@@ -7395,7 +7598,7 @@ Like ChangeState, except that this changes a player back to a state in his own s
 
 ### <a name="changed_selfstate_readplayerid">ReadPlayerID</a>
 
-Change to the state of the character with the specified Player ID. If successful, it would take the character with the specified PlayerID to the selected state.  
+Change to the state of the character with the specified Player ID. If successful, it would take the character with the specified PlayerID to the selected state.
 
 See also [ChangeState](sctrl#changed_changestate).
 
@@ -7406,25 +7609,25 @@ See also [ChangeState](sctrl#changed_changestate).
 
 Sets the specified custom shader to the character.
 
-**Required parameters:**  
+**Required parameters:**
 
-**shader = *"shader_name"* (string)**  
-Specify the name from the currently loaded custom shader.  
+**shader = "*shader_name*" (string)**  
+Specify the name from the currently loaded custom shader.
 
-Note: In the nightly build the syntax was changed to `name`.
+**name = "*shader_name*" (string)** (nightly build only)  
+Replaces `shader` in the nightly build. Works the same way.
 
-
-**Optional parameters:**  
+**Optional parameters:**
 
 **time = *time* (int)**  
 The custom shader is displayed for the specified number of ticks before being removed. The default is 1.  
-Specifying -1 will prevent it from being removed until ShaderSet is applied again.  
+Specifying -1 will prevent it from being removed until ShaderSet is applied again.
 
 **shaderparam.pX = *value* (float)**  
 Specifies the value to send to the custom shader. The value specified here can be used as a variable within the custom shader.  
-X is limited to 0 to 15, and a maximum of 16 values ​​can be sent.  
+X is limited to 0 to 15, and a maximum of 16 values ​​can be sent.
 
-The shaderparam variable is defined within the custom shader, for example:  
+The shaderparam variable is defined within the custom shader, for example:
 
 **OpenGL:**
 ```
@@ -7441,7 +7644,8 @@ layout(push_constant, std430) uniform u {
 };
 ```
 
-Note: In the nightly build the syntax was changed to `paramX`. Additionally, shader language uses an array instead:
+**paramX = *value* (float)** (nightly build only)  
+Replaces `shaderparam.pX` in the nightly build. Additionally, shader language uses an array instead:
 
 **OpenGL:**
 ```
@@ -7456,17 +7660,18 @@ layout(push_constant, std430) uniform u {
 };
 ```
 
-
-**shadertexX.spr = *group, image* (int, int)**  
+**shadertexX.spr = *group*, *image* (int, int)**  
 **shadertexX.anim = *anim_no* (int)**  
 Specifies the texture to send to the custom shader. The sprites specified here can be used as textures within the custom shader.  
 You can specify 1 or 2 for X, and send up to two sprites.  
 Each tex can be assigned either a sprite number (spr) or an anim number. It is not possible to assign both sprite and anim numbers to the same tex number simultaneously.  
-Note that since textures are loaded as raw data, images with palettes may not display correctly as is.  
+Note that since textures are loaded as raw data, images with palettes may not display correctly as is.
 
-Shadertex textures are defined within custom shaders, for example  
+Shadertex textures are defined within custom shaders, for example
 
-Note: In the nightly build the syntax was changed to `texX.spr` and `texX.anim`.
+**texX.spr = *group*, *image* (int, int)** (nightly build only)  
+**texX.anim = *anim_no* (int)** (nightly build only)  
+Replace `shadertexX.spr` and `shadertexX.anim` in the nightly build.
 
 **OpenGL:**
 ```
@@ -7492,7 +7697,7 @@ shaderSet{
 }
 ```
 
-**Nightly build:**
+**Nightly build only:**
 ```go
 shaderSet{
     name: "myShader";
@@ -7504,26 +7709,25 @@ shaderSet{
 }
 ```
 
-
 ### <a name="new_shader_playerno">playerno</a> (nightly build only)
 
-**playerno = *player_number* (int)**  
+**playerno = *player_number* (int)**
 
 Specifies the player number who owns the shader to be used. Defaults to own player number.
 
 ### <a name="new_shader_shadow">shadow</a> (nightly build only)
 
-**shadow = *shadow_flag* (boolean)**  
+**shadow = *shadow_flag* (boolean)**
 
 Specifies if the shader also affects char shadow. Defaults to 1.
 
 ### <a name="new_shader_reflection">reflection</a> (nightly build only)
-**reflection = *reflection_flag* (boolean)**  
+**reflection = *reflection_flag* (boolean)**
 
-Specifies if the shader also affects char reflection. Defaults to 1.  
+Specifies if the shader also affects char reflection. Defaults to 1.
 
 ### <a name="new_shader_afterimage">afteriamge</a> (nightly build only)
-**afterimage = *afterimage_flag* (boolean)**  
+**afterimage = *afterimage_flag* (boolean)**
 
 Specifies if the shader also affects char afterimage. Defaults to 1.
 
@@ -7532,20 +7736,20 @@ Specifies if the shader also affects char afterimage. Defaults to 1.
 <a id="new_shiftinput"></a>
 ## ShiftInput (new)
 
-Allows temporarily changing the function of the player's keys. Resets every frame.  
+Allows temporarily changing the function of the player's keys. Resets every frame.
 
-**Required parameters:**  
+**Required parameters:**
 
 **input = *key* (string)**  
-The key to be changed  
+The key to be changed
 
 **output = *key* (string)**  
-The new function for that key  
+The new function for that key
 
 Valid keys are:  
-U, D, L, R, a, b, c, x, y, z, s, d, w, m, none  
+U, D, L, R, a, b, c, x, y, z, s, d, w, m, none
 
-Setting `input` and `output` both to `none` resets all buttons to normal state immediately.  
+Setting `input` and `output` both to `none` resets all buttons to normal state immediately.
 
 **Example:**
 ```
@@ -7667,19 +7871,22 @@ none
 Type `U` can now also be used. Same functionality as in StateDef: keeps `moveType` unchanged.  
 This change is mostly for the sake of source code consistency.
 
-
 ### <a name="changed_statetypeset_statetype">StateType</a>
 
 Type `U` can now also be used. Same functionality as in StateDef: keeps `stateType` unchanged.  
 This change is mostly for the sake of source code consistency.
 
-
 ### <a name="changed_statetypeset_strings">String expressions</a>
 
-All parameters now accept string expressions.  
+All parameters now accept string expressions.
 
 Example:  
 `statetype = ifelse(random < 500, "S", "C")`
+
+### <a name="changed_statetypeset_value">Value</a>
+
+**value = *state_type* (string)**  
+Alternative name for `statetype`. Used only when `statetype` is not specified.
 
 ---
 
@@ -7717,41 +7924,41 @@ Mugen allowed stopping all sounds for all players with `channel = -1`, but had n
 
 Plays the specified storyboard during a match. Each execution creates a separate instance, allowing several storyboards to play at once.
 
-**Required parameters:**  
+**Required parameters:**
 
 **path = *storyboard_path* (string)**  
-Specifies the path to the storyboard file. Relative paths are searched first from the character's directory, then from the Ikemen top-level directory.  
+Specifies the path to the storyboard file. Relative paths are searched first from the character's directory, then from the Ikemen top-level directory.
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **id = *storyboard_id* (int)** (nightly build only)  
-Assigns an ID used by ModifyStoryboard and RemoveStoryboard. Defaults to 0. IDs are local to the character or helper that owns the instance; another player's storyboard with the same ID is unaffected.  
+Assigns an ID used by ModifyStoryboard and RemoveStoryboard. Defaults to 0. IDs are local to the character or helper that owns the instance; another player's storyboard with the same ID is unaffected.
 
 **space = *coordinate_space* (string)** (nightly build only)  
-Specifies the coordinate space in which the storyboard is to be created. Valid values for `space` are:  
+Specifies the coordinate space in which the storyboard is to be created. Valid values for `space` are:
 * *none*  
-Uses the storyboard's normal rendering and coordinate system, without applying match placement or camera transforms. The `pos`, `scale`, `facing`, `bindID`, and `bindtime` parameters do not affect rendering in this space. This is the default.  
+Uses the storyboard's normal rendering and coordinate system, without applying match placement or camera transforms. The `pos`, `scale`, `facing`, `bindID`, and `bindtime` parameters do not affect rendering in this space. This is the default.
 * *screen*  
-This coordinate space maps to the screen. The upper-left corner is 0,0 and the lower-right corner is ScreenWidth,ScreenHeight (refer to the triggers with these names). Storyboards created in screen space are not affected by camera movement or zoom. Screen-space storyboards cannot be bound to a player.  
+This coordinate space maps to the screen. The upper-left corner is 0,0 and the lower-right corner is ScreenWidth,ScreenHeight (refer to the triggers with these names). Storyboards created in screen space are not affected by camera movement or zoom. Screen-space storyboards cannot be bound to a player.
 * *stage*  
-This coordinate space maps to the stage space in which players reside. 0,0 is the center of the stage at ground level. Storyboards created in stage space are affected by camera movement and zoom.  
+This coordinate space maps to the stage space in which players reside. 0,0 is the center of the stage at ground level. Storyboards created in stage space are affected by camera movement and zoom.
 
-**pos = *off_x, off_y* (float, float)** (nightly build only)  
-If the storyboard is not bound, `off_x` and `off_y` specify the position at which to create the storyboard. If the storyboard is bound, `off_x` and `off_y` specify the offset from the object to which the storyboard is bound to. Has no effect in `none` space.  
+**pos = *off_x*, *off_y* (float, float)** (nightly build only)  
+If the storyboard is not bound, `off_x` and `off_y` specify the position at which to create the storyboard. If the storyboard is bound, `off_x` and `off_y` specify the offset from the object to which the storyboard is bound to. Has no effect in `none` space.
 
-**scale = *x_scale, y_scale* (float, float)** (nightly build only)  
-`x_scale` and `y_scale` specify the scaling factors to apply to the storyboard in the horizontal and vertical directions. Both default to 1 (no scaling) if omitted. Has no effect in `none` space.  
+**scale = *x_scale*, *y_scale* (float, float)** (nightly build only)  
+`x_scale` and `y_scale` specify the scaling factors to apply to the storyboard in the horizontal and vertical directions. Both default to 1 (no scaling) if omitted. Has no effect in `none` space.
 
 **facing = *facing* (int)** (nightly build only)  
-Set facing to 1 to have the storyboard face in the same direction as the positive `off_x`, and -1 to have the storyboard face in the opposite direction. Defaults to 1. Has no effect in `none` space.  
+Set facing to 1 to have the storyboard face in the same direction as the positive `off_x`, and -1 to have the storyboard face in the opposite direction. Defaults to 1. Has no effect in `none` space.
 
 **bindID = *bind_id* (int)** (nightly build only)  
-ID number of a player or helper to bind to. The position of a bound storyboard is relative to the object that it is bound to. Special values are -1 (bind to the player executing the state controller) and -2 (do not bind). Defaults to -2. The bindtime parameter is required if `bindID` is not -2. Only `stage` space storyboards can be bound.  
+ID number of a player or helper to bind to. The position of a bound storyboard is relative to the object that it is bound to. Special values are -1 (bind to the player executing the state controller) and -2 (do not bind). Defaults to -2. The bindtime parameter is required if `bindID` is not -2. Only `stage` space storyboards can be bound.
 
 **bindtime = *bind_time* (int)** (nightly build only)  
-Specifies the number of game ticks to keep the storyboard bound. After the bindtime has expired, the storyboard will no longer be bound to the bind point, and will maintain its position. If `bind_time` is -1, then the storyboard will be bound until the storyboard is removed or another controller affects the bindtime.  
+Specifies the number of game ticks to keep the storyboard bound. After the bindtime has expired, the storyboard will no longer be bound to the bind point, and will maintain its position. If `bind_time` is -1, then the storyboard will be bound until the storyboard is removed or another controller affects the bindtime.
 
-**Notes:**  
+**Notes:**
 * Starting a storyboard with an ID that is already in use does not replace the existing instance.
 * Placement applies to 2D backgrounds, videos, animation layers, and text. The current transform does not place 3D model backgrounds in stage space.
 * Video playback is not rewound by loading a saved state. Do not rely on video frames remaining synchronized with a rollback-restored scene timer.
@@ -7759,8 +7966,8 @@ Specifies the number of game ticks to keep the storyboard bound. After the bindt
 ```ini
 [SceneDef]
 stopmusic = 0
-key.skip = 
-key.cancel = 
+key.skip =
+key.cancel =
 ```
 
 **Examples:**
@@ -7772,7 +7979,7 @@ path = "data/ikemen1/logo.def"
 space = none
 ```
 
-* Attach an effect to the player for its lifetime:  
+* Attach an effect to the player for its lifetime:
 ```ini
 [State 1000, Cinematic effect]
 type = Storyboard
@@ -7881,6 +8088,8 @@ none
 <a id="changed_superpause"></a>
 ## SuperPause (changed)
 
+Accepts all [Pause](https://potsmugen.github.io/ikemen-merged-docs/sctrl#pause-old) parameters. <!-- inherit: pause -->
+
 ### <a name="changed_superpause_brightness">Brightness</a>
 
 Determines how much the screen should darken during the pause. Valid values are between 0 (pitch black) and 255 (no change). Defaults to 128 (same as old `darken` parameter).
@@ -7892,24 +8101,24 @@ Determines how much the screen should darken during the pause. Valid values are 
 
 Makes the P1 and/or the specified partner exit `Standby` state. If no parameters are given it affects the player that called it. (Also affects helpers)
 
-**Required parameters:**  
+**Required parameters:**
 
-none  
+none
 
-**Optional parameters:**  
+**Optional parameters:**
 
-*All [TagOut](sctrl#new_tagout) parameters work with some extra ones specified bellow*  
+Accepts all [TagOut](sctrl#new_tagout) parameters, plus the following ones. <!-- inherit: tagout -->  
 **ctrl = "*ctrl_flag*" (int)**  
-Sets the P1 control flag.  
+Sets the P1 control flag.
 
 **leader = *leader_playerno* (int)**  
-Sets the player who is considered a [team leader](triggers#new_teamleader) to the specified [playerno](triggers#new_playerno).  
+Sets the player who is considered a [team leader](triggers#new_teamleader) to the specified [playerno](triggers#new_playerno).
 
 **partnerctrl = *partnerctrl_flag* (int)**  
-Sets the *partner_no* control flag.  
+Sets the *partner_no* control flag.
 
 **memberno = *player_memberno* (int)**  
-Changes the player's position in the team.  
+Changes the player's position in the team.
 
 **Example:**
 ```ini
@@ -7926,32 +8135,32 @@ stateno = 5600
 ## TagOut (new)
 
 Makes the the player and/or the specified partner enter `Standby` state. If no parameters are given it affects the player that called it.  
-The main purpose of the `Standby` flag is to put a player away so it won't interfere in a Tag match. For that reason it carries several special properties:  
+The main purpose of the `Standby` flag is to put a player away so it won't interfere in a Tag match. For that reason it carries several special properties:
 * The player becomes unhittable
 * The player cannot hit or push other players
 * The camera will not follow the player
 * `Enemy` and `P2` families of triggers will not pick up the player
 
-**Required parameters:**  
+**Required parameters:**
 
-none  
+none
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **self = *self_flag* (int)**  
-Set to 0 to not affect P1. Defaults to 1.  
+Set to 0 to not affect P1. Defaults to 1.
 
 **partner = *partner_no* (int)**  
-Specifies what teammate is afected.  
+Specifies what teammate is afected.
 
 **stateno = *state_no* (int)**  
-The number of the state to change P1 to.  
+The number of the state to change P1 to.
 
 **partnerstateno = *partnerstate_no* (int)**  
-The number of the state to change *partner_no* to.  
+The number of the state to change *partner_no* to.
 
 **memberno = *player_memberno* (int)**  
-Changes the player's position in the team.  
+Changes the player's position in the team.
 
 **Example:**
 ```ini
@@ -7967,9 +8176,9 @@ memberNo = 3
 ## TargetAdd (new)
 
 Adds the player with the specified ID to the original player's target list.  
-Do not confuse this player ID with a target ID. Target ID can be assigned with `chainID` parameter of [GetHitVarSet](sctrl#new_grthitvarset).  
+Do not confuse this player ID with a target ID. Target ID can be assigned with `chainID` parameter of [GetHitVarSet](sctrl#new_grthitvarset).
 
-**Required parameters:**  
+**Required parameters:**
 
 **PlayerID = *ID* (int)**  
 ID of player to be added.
@@ -8013,11 +8222,11 @@ Defaults to `0, 0` if omitted.
 
 ### <a name="changed_targetbind_index">Index</a>
 
-The index of the target to be affected. Defaults to -1 (all).  
+The index of the target to be affected. Defaults to -1 (all).
 
 ### <a name="changed_targebind_pos">Pos (changed)</a>
 
-**pos = *x_pos, y_pos, pos_z* (float, float, float)**
+**pos = *x_pos*, *y_pos*, *pos_z* (float, float, float)**
 
 This parameter now takes a third value, Specifies the offset from the player's z-axis to bind the target to.
 
@@ -8028,15 +8237,17 @@ This parameter now takes a third value, Specifies the offset from the player's z
 
 Adds the specified amount to all targets' dizzy points.
 
-**Required parameters:**  
+**Required parameters:**
 
 **value = *add_amt* (int)**  
-*add_amt* is added to each target's dizzy points.  
+*add_amt* is added to each target's dizzy points.
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **ID = *target_id* (int)**  
-Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)  
+Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)
+
+Accepts all [DizzyPointsAdd](sctrl#new_dizzypointsadd) parameters. <!-- inherit: dizzypointsadd -->
 
 **Example:**
 ```go
@@ -8111,15 +8322,17 @@ The index of the target to be affected. Defaults to -1 (all).
 
 Adds the specified amount to all targets' guard points.
 
-**Required parameters:**  
+**Required parameters:**
 
 **value = *add_amt* (int)**  
-*add_amt* is added to each target's guard points.  
+*add_amt* is added to each target's guard points.
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **ID = *target_id* (int)**  
-Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)  
+Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)
+
+Accepts all [GuardPointsAdd](sctrl#new_guardpointsadd) parameters. <!-- inherit: guardpointsadd -->
 
 **Example:**
 ```go
@@ -8172,6 +8385,11 @@ If set to 1, enables life to dizzy points conversion support using `Default.Life
 
 The index of the target to be affected. Defaults to -1 (all).
 
+### <a name="changed_targetlifeadd_redlife">RedLife</a>
+
+**redlife = *redlife_flag* (bool)**  
+If set to 1, enables life to red life conversion support using `Default.LifeToRedLifeMul` / `Super.LifeToRedLifeMul` const. Defaults to 1.
+
 ---
 
 ## TargetPowerAdd (old)
@@ -8211,18 +8429,18 @@ The index of the target to be affected. Defaults to -1 (all).
 
 Adds the specified amount to all targets' red life, scaled by the targets' defense multipliers if necessary.
 
-**Required parameters:**  
+**Required parameters:**
 
 **value = *add_amt* (int)**  
-*add_amt* is added to each target's red life.  
+*add_amt* is added to each target's red life.
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **ID = *target_id* (int)**  
-Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)  
+Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)
 
 **absolute = *abs_flag* (int)**  
-If *abs_flag* is 1, then *add_amt* will not be scaled (i.e. attack and defense multipliers will be ignored). Defaults to 0.  
+If *abs_flag* is 1, then *add_amt* will not be scaled (i.e. attack and defense multipliers will be ignored). Defaults to 0.
 
 **Example:**
 ```go
@@ -8236,15 +8454,15 @@ targetRedLifeAdd{value: 10; ID: -1; absolute: 1}
 
 Adds the specified amount of points to targets' current score counter.
 
-**Required parameters:**  
+**Required parameters:**
 
 **value = *expr* (float)**  
-*expr* is the the number of score points to add to the target's current score counter.  
+*expr* is the the number of score points to add to the target's current score counter.
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **ID = *target_id* (int)**  
-Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)  
+Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)
 
 **Example:**
 ```go
@@ -8383,13 +8601,17 @@ Specifies the value to set the target's z-velocity to.
 
 Adds value to all team members maps.
 
-**Required parameters:**  
+**Required parameters:**
 
 **map = "*map_name*" (string)**  
-Specifies a name of the map that we add value to.  
+Specifies a name of the map that we add value to.
 
 **value = *expr* (int or float)**  
-*expr* is the value to add to the map.  
+*expr* is the value to add to the map.
+
+**index = *index* (int)** (nightly build only)  
+The index of the map entry to add to. This lets a single map name act as an array.  
+Index `0` is the same as having no index.
 
 **Example:**
 ```go
@@ -8403,13 +8625,17 @@ teamMapAdd{map: "example"; value: 1}
 
 Sets value to all team members maps.
 
-**Required parameters:**  
+**Required parameters:**
 
 **map = "*map_name*" (string)**  
-Specifies a name of the map that we assign value to.  
+Specifies a name of the map that we assign value to.
 
 **value = *expr* (int or float) (or string in nightly build)**  
-*expr* is the value to assign to the map.  
+*expr* is the value to assign to the map.
+
+**index = *index* (int)** (nightly build only)  
+The index of the map entry to assign. This lets a single map name act as an array.  
+Index `0` is the same as having no index.
 
 **Example:**
 ```go
@@ -8423,78 +8649,87 @@ teamMapSet{map: "example"; value: 2}
 
 Text controller is used for displaying text on screen.
 
-**Required parameters:**  
+**Required parameters:**
 
-none  
+none
 
-**Optional parameters:**  
+**Optional parameters:**
 
 **removetime = *rem_time* (int)**  
-The text will be removed after having been displayed for *rem_time* number of game ticks. Defaults to 1.  
+The text will be removed after having been displayed for *rem_time* number of game ticks. Defaults to 1.
 
 **layerno = *layer_no* (int)**  
-Sets the layer to which the text will be drawn on. 0 is in front of the background, but behind the players. 1 is in front of the players, but behind the foreground. 2 is in front of the foreground. Defaults to 1.  
+Sets the layer to which the text will be drawn on. 0 is in front of the background, but behind the players. 1 is in front of the players, but behind the foreground. 2 is in front of the foreground. Defaults to 1.
 
-**localcoord = *coord_x, coord_y* (int, int)**  
-Sets custom localcoord. If omitted, lifebar font defaults to the lifebar localcoord, character font and debug font defaults to the screen localcoord.  
+**localcoord = *coord_x*, *coord_y* (int, int)**  
+Sets custom localcoord. If omitted, lifebar font defaults to the lifebar localcoord, character font and debug font defaults to the screen localcoord.
 
-**text = *"format_string"* (string)**  
-Text to be rendered. Defaults to "%v" (rendering first *params* argument of any type). *format_string* must be encased in double-quotes. It is a *printf* format string. You can use \t to generate a tab character (tab width is equivalent to 4 characters) and \n to break lines. To display the value of an arithmetic expression, you can put a %d (for ints) or a %f (for floats) in the format string, then specify the expression in the params list. To display a % character, you must put %% in the format string. Accepted format specifiers: %v (any type), %d, %i, %f, %F, %e, %E, %g, or %G. Syntax such as %0.2f is also supported.  
+**text = "*format_string*" (string)**  
+Text to be rendered. Defaults to "%v" (rendering first *params* argument of any type). *format_string* must be encased in double-quotes. It is a *printf* format string. You can use \t to generate a tab character (tab width is equivalent to 4 characters) and \n to break lines. To display the value of an arithmetic expression, you can put a %d (for ints) or a %f (for floats) in the format string, then specify the expression in the params list. To display a % character, you must put %% in the format string. Accepted format specifiers: %v (any type), %d, %i, %f, %F, %e, %E, %g, or %G. Syntax such as %0.2f is also supported.
 
-**params =** *exp_1, exp_2, (...)*
+**params = *exp_1*, *exp_2*, ... (int, float or string)**
 
 Unlimited amount of numeric arguments can be specified in the format string. These should be listed under the params item, in order. The type of each parameter must match its format specifier.
 
-**font = *[F]font_no* (int)**  
-*font_no* specifies the number of the font to use for text rendering. The 'F' prefix is optional: if included, then the text is rendred using lifebar (fight.def) fonts. Otherwise font [declared](https://github.com/ikemen-engine/Ikemen-GO/wiki/Character-features#def_files_font) in character's DEF file is used. If specified font doesn't exist than the debug font is used. Defaults to debug font.  
+**font = [F]*font_no* (int)**  
+*font_no* specifies the number of the font to use for text rendering. The 'F' prefix is optional: if included, then the text is rendred using lifebar (fight.def) fonts. Otherwise font [declared](https://github.com/ikemen-engine/Ikemen-GO/wiki/Character-features#def_files_font) in character's DEF file is used. If specified font doesn't exist than the debug font is used. Defaults to debug font.
 
 **bank = *bank_no* (int)**  
-Color bank of the font to use. Refer to the font for what color banks it has. Defaults to 0.  
+Color bank of the font to use. Refer to the font for what color banks it has. Defaults to 0.
 
 **align = *alignment* (int)**  
-*alignment* is a number representing the text alignment. 1 is left, 0 means center, and -1 is for right-alignment. Defaults to 1.  
+*alignment* is a number representing the text alignment. 1 is left, 0 means center, and -1 is for right-alignment. Defaults to 1.
 
 **angle = *angle* (int)**  
-Specify the rotation, rotation point is based on the text's alignment. Defaults to 0.  
+Specify the rotation, rotation point is based on the text's alignment. Defaults to 0.
 
-**pos = *off_x, off_y* (int, int)**  
-Specify the offset at which to create the text. Defaults to 0,0.  
+**pos = *off_x*, *off_y* (int, int)**  
+Specify the offset at which to create the text. Defaults to 0,0.
 
-**scale = *x_scale, y_scale* (float, float)**  
-Specify the scaling factors to apply to the text in the horizontal and vertical directions. Defaults to 1,1.  
+**scale = *x_scale*, *y_scale* (float, float)**  
+Specify the scaling factors to apply to the text in the horizontal and vertical directions. Defaults to 1,1.
 
-**color = *r, g, b, a* (int, int, int, int)**  
-Color adjustment values for the font. Defaults to 256,256,256,256 (no color adjustment).  
+**color = *r*, *g*, *b*, *a* (int, int, int, int)**  
+Color adjustment values for the font. Defaults to 256,256,256,256 (no color adjustment).
 
 **id = *id_no* (int)**  
-Specifies an ID number for this text. Used to identify particular text in numText trigger and removeText sctrl.  
+Specifies an ID number for this text. Used to identify particular text in numText trigger and removeText sctrl.
 
-**textspacing = *x_spacing, y_spacing* (float, float)**  
-Specifies extra spacing between letters (*x_spacing*) and extra spacing between lines when `\n` is used to break lines (*y_spacing*). These values are added on top of the font’s DEF Spacing values.  
+**textspacing = *x_spacing*, *y_spacing* (float, float)**  
+Specifies extra spacing between letters (*x_spacing*) and extra spacing between lines when `\n` is used to break lines (*y_spacing*). These values are added on top of the font’s DEF Spacing values.
 
 **textdelay = *time* (float)**  
-Adjusts the text typing time, the longer the time the longer the delay between each letter typed.  
+Adjusts the text typing time, the longer the time the longer the delay between each letter typed.
 
-**velocity = *vel_x, vel_y* (float, float)**  
-Applies speed to text on the defined axis.  
+**velocity = *vel_x*, *vel_y* (float, float)**  
+Applies speed to text on the defined axis.
 
-**accel = *accel_x, accel_y* (float, float)**  
-Applies acceleration to text on the defined axis.  
+**accel = *accel_x*, *accel_y* (float, float)**  
+Applies acceleration to text on the defined axis.
 
-**friction = *friction_x, friction_y* (float, float)**  
-Applies friction to text on the defined axis (Friction value example: 0.95).  
+**friction = *friction_x*, *friction_y* (float, float)**  
+Applies friction to text on the defined axis (Friction value example: 0.95).
 
 **xshear = *xshear* (float)**  
-Specifies the amount of horizontal shearing to apply to the text. Defaults to 0.  
+Specifies the amount of horizontal shearing to apply to the text. Defaults to 0.
 
 **maxdist = *maxdist* (float)**  
-Specifies the maximum velocity beyond which additional velocity will no longer be applied. Defaults to 0 (unlimited).  
+Specifies the maximum velocity beyond which additional velocity will no longer be applied. Defaults to 0 (unlimited).
 
-**palfx.key**  
-The text sctrl can accept all the same key values from [PalFX state controller](http://www.elecbyte.com/mugendocs/sctrls.html#palfx)  
+Accepts the [PalFX](sctrl#changed_palfx) parameters with the `palfx.` prefix, for example `palfx.hue`. <!-- inherit: palfx prefix=palfx. -->
 
 **hidewithbars = *bvalue* (bool)**  
-Enabling this parameter hides the text automatically when the fight screen is hidden.  
+Enabling this parameter hides the text automatically when the fight screen is hidden.
+
+**xangle = *xangle* (float)**  
+**yangle = *yangle* (float)**  
+Rotation around the X and Y axes, as in the Explod parameters of the same names.
+
+**projection = *projection* (string)**  
+**focallength = *focallength* (float)**  
+As in the Explod [projection](sctrl#changed_explod_projection) and [focallength](sctrl#changed_explod_focallength) parameters.
+
+Accepts the [ShaderSet](sctrl#new_shaderset) parameters with the `shader.` prefix, for example `shader.name`. (nightly build only) <!-- inherit: shaderset prefix=shader. -->
 
 **Example:**
 ```go
@@ -8578,7 +8813,7 @@ trans{trans: sub; alpha: 192, 64}
 
 The `subadd` transparency mode was added. It draws the sprite in grayscale subtractive transparency, then draws it again in full color additive transparency. The result is a transparent effect that looks more solid and is easier to see against bright backgrounds.  
 The `alpha` source parameter controls the intensity of the additive layer, while destination controls the subtractive layer.  
-Native implementation of a classic Mugen trick.  
+Native implementation of a classic Mugen trick.
 
 ```
 trans{trans: subAlpha; alpha: 256, 256}
@@ -8589,7 +8824,7 @@ trans{trans: subAlpha; alpha: 256, 256}
 <a id="new_transformclsn"></a>
 ## TransformClsn (new)
 
-Changes the geometry or certain properties of the player's collision boxes.  
+Changes the geometry or certain properties of the player's collision boxes.
 
 **Required parameters:**
 
@@ -8606,9 +8841,9 @@ Defaults to `None`.
 
 **index = *index* (int)** (nightly build only)
 
-Determines the index of the collision box to transform. Use `-1` for all of them.  
+Determines the index of the collision box to transform. Use `-1` for all of them.
 
-**scale = *x_scale, y_scale* (float, float)**
+**scale = *x_scale*, *y_scale* (float, float)**
 
 Scale multiplier to be applid to the boxes.
 
@@ -8616,9 +8851,9 @@ Scale multiplier to be applid to the boxes.
 
 Changes the angle of the boxes. In degrees.
 
-**pivot = *pivot_x, pivot_y* (float, float)**
+**pivot = *pivot_x*, *pivot_y* (float, float)**
 
-Determines the angle's rotation center.  
+Determines the angle's rotation center.
 
 **Example:**
 ```go
@@ -8635,7 +8870,7 @@ transformClsn{
 <a id="new_transformsprite"></a>
 ## TransformSprite (new)
 
-Apply certain deformations to the char's sprite.  
+Apply certain deformations to the char's sprite.
 
 **Required parameters:**
 
@@ -8643,7 +8878,7 @@ At least one of the optional parameters.
 
 **Optional parameters:**
 
-**window = *x1, y1, x2, y2* (float, float, float, float)**
+**window = *x1*, *y1*, *x2*, *y2* (float, float, float, float)**
 
 The window parameter forms a rectangle (similar to clsn) relative to the char, outside of which pixels will not be drawn.
 
@@ -8662,7 +8897,7 @@ Affects how the char sprite is drawn when `xangle` or `yangle` is not zero.
 
 **focallength = *focallength* (float)**
 
-Focal Length of the projection. Does nothing when projection is not perspective or perspective2.  
+Focal Length of the projection. Does nothing when projection is not perspective or perspective2.
 
 **Example:**
 ```go
@@ -8862,6 +9097,19 @@ none
 
 ---
 
+<a id="changed_varset"></a>
+## VarSet, VarAdd (changed)
+
+### <a name="changed_varset_sysv">SysV, SysFV</a>
+
+**sysv = *var_no* (int)**  
+Selects the system int variable *var_no* (`SysVar`), the same way `v` selects `Var`.
+
+**sysfv = *var_no* (int)**  
+Selects the system float variable *var_no* (`SysFVar`), the same way `fv` selects `FVar`.
+
+---
+
 ## VelAdd (old)
 
 Adds the specified amounts to the player's velocity. A positive x velocity is in the direction that the player is facing, while a positive y velocity is downward on the screen.  
@@ -9013,7 +9261,7 @@ none
 <a id="changed_zoom"></a>
 ## Zoom (changed)
 
-Zoom was a beta feature in Mugen 1.1. It is a fully functional state controller in Ikemen GO.  
+Zoom was a beta feature in Mugen 1.1. It is a fully functional state controller in Ikemen GO.
 
 ### <a name="changed_zoom_camerabound">CameraBound</a>
 

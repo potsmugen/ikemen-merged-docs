@@ -5,7 +5,7 @@
 - [enemy (old)](#enemy-old)
 - [enemy(n) (old)](#enemyn-old)
 - [enemyNear (old)](#enemynear-old)
-- [EnemyNear (nighly build only) (changed)](#enemynear-nighly-build-only-changed)
+- [EnemyNear (nightly build only) (changed)](#enemynear-nightly-build-only-changed)
 - [enemyNear(n) (old)](#enemynearn-old)
 - [helper (old)](#helper-old)
 - [Helper (changed)](#helper-changed)
@@ -54,7 +54,7 @@ Returns bottom if no opponent exists.
 ---
 
 <a id="redirection_enemynear"></a>
-## EnemyNear (nighly build only) (changed)
+## EnemyNear (nightly build only) (changed)
 
 When sorting enemies by distance, height differences now count as well. They only count past the player's own standing height constant, so a far away enemy high above or below no longer beats one standing right next to the player.
 
@@ -80,7 +80,7 @@ Returns bottom if no helper exists.
 ## Helper (changed)
 
 The `Helper` redirection now also accepts an optional index argument, through the new format `Helper(ID, index)`. Defaults to 0 (first one).  
-The old formats still work exactly the same.  
+The old formats still work exactly the same.
 
 **Example:**
 ```ini
@@ -103,11 +103,11 @@ Returns bottom if no such helper exists.
 
 Redirects the trigger to the helper entity by index.
 
-Each helper is assigned an index according to their position among the total number of helpers a player has. These indexes begin at 1, with index 0 being a special case that represents the `root` player. A player with 5 helpers, for instance, will have helpers with indexes 1 through 5.  
+Each helper is assigned an index according to their position among the total number of helpers a player has. These indexes begin at 1, with index 0 being a special case that represents the `root` player. A player with 5 helpers, for instance, will have helpers with indexes 1 through 5.
 
-It takes redirections into account, allowing the return of a helper's helpers.  
+It takes redirections into account, allowing the return of a helper's helpers.
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = NumHelper >= 2
 trigger1 = HelperIndex(2), MoveType = A
@@ -118,18 +118,18 @@ trigger1 = HelperIndex(2), MoveType = A
 <a id="redirection_p2"></a>
 ## P2 (new)
 
-Redirects the trigger to the same player as the "P2" family of triggers (P2StateNo, etc). So, for instance, `P2, StateNo` is equivalent to `P2StateNo`.  
+Redirects the trigger to the same player as the "P2" family of triggers (P2StateNo, etc). So, for instance, `P2, StateNo` is equivalent to `P2StateNo`.
 
-The "P2" enemy has some notable properties:  
-- If it is in state 5150 (KO), it will be ignored  
-- Is the one the character will always be facing automatically (`facep2`, etc)  
-- Only changes when another enemy is at least 30 pixels closer to the player, making it less erratic during team modes  
+The "P2" enemy has some notable properties:
+- If it is in state 5150 (KO), it will be ignored
+- Is the one the character will always be facing automatically (`facep2`, etc)
+- Only changes when another enemy is at least 30 pixels closer to the player, making it less erratic during team modes
 
-All of these properties make `P2` the optimal enemy redirection in most cases.  
+All of these properties make `P2` the optimal enemy redirection in most cases.
 
-Note: This redirection should not be mistaken for "Player(2)", which is always player number 2.  
+Note: This redirection should not be mistaken for "Player(2)", which is always player number 2.
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = P2, DizzyPoints <= 100
 ```
@@ -163,7 +163,7 @@ Returns bottom if there is no n'th partner.
 
 Redirects a trigger to the character with the specified PlayerNo.
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = Player(1), AILevel
 trigger2 = Player(TeamLeader), MoveType = A
@@ -182,11 +182,11 @@ Returns bottom if no player with that ID exists.
 <a id="redirection_playerindex"></a>
 ## PlayerIndex(n) (new)
 
-Each player is assigned a specific index in the internal player list. `PlayerIndex` will redirect a trigger to the player (helpers included) with the specified index. The first index is 0. If there are 20 players on screen, valid indexes will be 0 through 19.  
+Each player is assigned a specific index in the internal player list. `PlayerIndex` will redirect a trigger to the player (helpers included) with the specified index. The first index is 0. If there are 20 players on screen, valid indexes will be 0 through 19.
 
-Like all "index" triggers, this is especially useful in `for` and `while` loops.  
+Like all "index" triggers, this is especially useful in `for` and `while` loops.
 
-**Example:**  
+**Example:**
 ```go
 trigger1 = PlayerIndexExist(1)
 trigger1 = PlayerIndex(1), id = 56
@@ -213,9 +213,9 @@ Returns bottom if the player has no root.
 ## StateOwner (new)
 
 Redirects a trigger to the owner of the current state the character is in. Useful when a custom stated target needs to redirect a trigger to the player.  
-Note: states are owned by the root.  
+Note: states are owned by the root.
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = StateOwner,AILevel
 ```
@@ -234,7 +234,7 @@ Returns bottom if the player has no target.
 ## Target (changed)
 
 The `Target` redirection now also accepts an optional index argument, through the new format `Target(ID, index)`. Defaults to 0 (first one).  
-The old format still works exactly the same.  
+The old format still works exactly the same.
 
 **Example:**
 ```ini

@@ -33,6 +33,7 @@
 - [BackEdgeBodyDist (old)](#backedgebodydist-old)
 - [BackEdgeDist (old)](#backedgedist-old)
 - [BgmVar (new)](#bgmvar-new)
+- [BindID (nightly build only) (new)](#bindid-nightly-build-only-new)
 - [BotBoundBodyDist (new)](#botboundbodydist-new)
 - [BotBoundDist (new)](#botbounddist-new)
 - [BottomEdge (old)](#bottomedge-old)
@@ -385,7 +386,7 @@ Returns the difficulty level of the player's AI as a float value (unlike the *AI
 
 **Return type:** float
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = Random < (500 * (AILevelF ** 2 / 64.0))
 ```
@@ -398,10 +399,10 @@ trigger1 = Random < (500 * (AILevelF ** 2 / 64.0))
 Returns the number of (conventional) air jumps the P1 has performed.
 
 **Format:**  
-AirJumpCount  
+AirJumpCount
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
 int
@@ -443,10 +444,10 @@ Alpha argument
 **Arguments:**  
 source, dest
 
-**Return type:**
+**Return type:**  
 int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = Alpha source >= 128 && Alpha dest >= 128
 ```
@@ -466,10 +467,10 @@ Axis argument
 **Arguments:**  
 LeftX, LeftY, RightX, RightY, LeftTrigger, RightTrigger
 
-**Return type:**
+**Return type:**  
 float
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = Analog(LeftX) >= 0.5 && Analog(RightTrigger) > 0.75
 ```
@@ -485,12 +486,12 @@ Returns the value of the player's angle applied with AngleDraw/AngleSet/AngleAdd
 Angle
 
 **Arguments:**  
-none  
+none
 
-**Return type:**
+**Return type:**  
 float
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = Angle >= 90
 ```
@@ -663,17 +664,17 @@ trigger1 = AnimElemTime(3) < 0
 ## AnimElemVar (new)
 
 Returns information about the player's current animation frame as defined in the AIR file. Refer to the AIR file documentation for what each parameter means.  
-Note: This trigger was also called `AnimFrame` at one point during development.  
+Note: This trigger was also called `AnimFrame` at one point during development.
 
 **Format:**  
-AnimElemVar(param_name)  
+AnimElemVar(param_name)
 
 **Arguments:**  
 param_name  
 The name of the parameter to check. Valid values are:  
-AlphaDest, AlphaSource, Angle, Group, HFlip, Image, NumClsn1, NumClsn2, Time, VFlip, XOffset, XScale, YOffset, YScale  
+AlphaDest, AlphaSource, Angle, Group, HFlip, Image, NumClsn1, NumClsn2, Time, VFlip, XOffset, XScale, YOffset, YScale
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = AnimElemVar(Group) = 200
 trigger1 = AnimElemVar(NumClsn1) > 0
@@ -715,15 +716,15 @@ trigger1 = !AnimExist(200)
 Returns total length of the P1 current animation.
 
 **Format:**  
-AnimLength  
+AnimLength
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = Time = AnimTime - AnimLength
 trigger1 = Time = GetHitVar(hittime) - AnimLength
@@ -734,22 +735,22 @@ trigger1 = Time = GetHitVar(hittime) - AnimLength
 <a id="new_animloopcount"></a>
 ## AnimLoopCount (nightly build only) (new)
 
-Returns the number of times the current animation has looped. It can increment either by reaching the end on the animation normally, or by returning to a `LoopStart` point.  
+Returns the number of times the current animation has looped. It can increment either by reaching the end on the animation normally, or by returning to a `LoopStart` point.
 
 **Format:**  
-AnimLoopCount  
+AnimLoopCount
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
 **Error conditions:**  
-none  
+none
 
-**Example:**  
-```
+**Example:**
+```ini
 trigger1 = AnimLoopCount > 3
 ```
 
@@ -759,18 +760,18 @@ trigger1 = AnimLoopCount > 3
 ## AnimPlayerNo (new)
 
 Returns the player number of the owner of the player's current animation.  
-Normally returns the same number as the player's player number, but when for instance `ChangeAnim2` is used in a custom state, it will return the number of who owns that animation.  
+Normally returns the same number as the player's player number, but when for instance `ChangeAnim2` is used in a custom state, it will return the number of who owns that animation.
 
 **Format:**  
-AnimPlayerNo  
+AnimPlayerNo
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
 int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = Player(AnimPlayerNo), SelfAnimExist(1234)
 ```
@@ -781,21 +782,21 @@ trigger1 = Player(AnimPlayerNo), SelfAnimExist(1234)
 ## AnimPrefix (nightly build only) (new)
 
 Returns the prefix used to retrieve the current animation, e.g. `F` for lifebar common FX.  
-Returns `S` if no common FX is being used.  
+Returns `S` if no common FX is being used.
 
 **Format:**  
-AnimPrefix  
+AnimPrefix
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-string  
+string
 
 **Error conditions:**  
-none  
+none
 
-**Example:**  
+**Example:**
 ```
 # Any common FX animation
 if animPrefix != "S" {
@@ -892,19 +893,19 @@ value = atan(1)
 Takes two arguments, and returns the arc tangent of the two specified arguments.
 
 **Format:**  
-Atan2(exp1,exp2)  
+Atan2(exp1,exp2)
 
 **Arguments:**  
 exp1  
-Expression 1  
+Expression 1
 
 exp2  
-Expression 2  
+Expression 2
 
 **Return type:**  
-float  
+float
 
-**Example:**  
+**Example:**
 ```ini
 fvar(10) = Atan2(enemy,pos y-pos y, enemy,pos x-pos x)
 ```
@@ -917,15 +918,15 @@ fvar(10) = Atan2(enemy,pos y-pos y, enemy,pos x-pos x)
 Returns P1 current attack value.
 
 **Format:**  
-Attack  
+Attack
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = Attack = 100
 ```
@@ -938,15 +939,15 @@ trigger1 = Attack = 100
 Returns the player's current attackmul value.
 
 **Format:**  
-AttackMul  
+AttackMul
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-float  
+float
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = AttackMul > 1.0
 ```
@@ -985,7 +986,7 @@ trigger1 = Authorname = "Suika"
 <a id="changed_authorname"></a>
 ## AuthorName (nightly build only) (changed)
 
-`AuthorName` can now return a string directly instead of requiring a comparison.  
+`AuthorName` can now return a string directly instead of requiring a comparison.
 
 ```go
 displayToClipboard{text: "The author is %s"; params: AuthorName}
@@ -1077,17 +1078,17 @@ Allows checking the filename, freqmul, length, loop, loopcount, loopend, loopsta
 **Warning: The results of this trigger are NOT network-safe due to user settings such as `Sound.BGMRAMSwap` causing variability in the asynchronicity of BGM operations. Usage of this trigger in production environments is discouraged.**
 
 **Format:**  
-BGMVar  
+BGMVar
 
 **Arguments:**  
 param_name  
 The name of the variable to check. Valid values are:  
-filename, freqmul, length, loop, loopcount, loopend, loopstart, position, samplerate (nightly build only), startposition, volume.  
+filename, freqmul, length, loop, loopcount, loopend, loopstart, position, samplerate (nightly build only), startposition, volume.
 
 **Return type:**  
 variable
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = BGMVar(position) = 32768
 trigger2 = BGMVar(startPosition) = 0
@@ -1100,22 +1101,24 @@ trigger7 = BGMVar(length) = 65536
 
 ### <a name="new_bgmvar_string">String return</a> (nightly build only)
 
-`filename` can now return a string directly instead of requiring a comparison.  
+`filename` can now return a string directly instead of requiring a comparison.
 
 ```go
 displayToClipboard{text: "The filename is %s"; params: bgmVar(filename)}
 ```
 
+---
 
-### <a name="new_bindid">BindID</a> (nightly build only)
+<a id="new_bindid"></a>
+## BindID (nightly build only) (new)
 
-Returns the ID of the player that the current player is bound to. Returns -1 if it's not bound.  
+Returns the ID of the player that the current player is bound to. Returns -1 if it's not bound.
 
 **Format:**  
-BindID  
+BindID
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
 int
@@ -1138,12 +1141,12 @@ BotBoundDist gives the distance between the player's z-axis and the `botbound` l
 BotBoundDist
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
 float
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = BotBoundDist < 40
 ```
@@ -1291,22 +1294,22 @@ value = ceil(-2)
 
 Takes three arguments, returns a value clamped to an inclusive range of two specified arguments.  
 **Format:**  
-Clamp(value,min,max)  
+Clamp(value,min,max)
 
 **Arguments:**  
 value  
-Expression 1  
+Expression 1
 
 min  
-Expression 2  
+Expression 2
 
 max  
-Expression 3  
+Expression 3
 
 **Return type:**  
-float  
+float
 
-**Example:**  
+**Example:**
 ```ini
 fvar(10) = Clamp(fvar(10),10 100)
 ```
@@ -1317,25 +1320,25 @@ fvar(10) = Clamp(fvar(10),10 100)
 ## ClsnOverlap (new)
 
 Returns true if the player's specified collision box type is overlapping another player's collision boxes.  
-This trigger uses Ikemen's internal collision detection, so it will work even with angled and rescaled boxes.  
+This trigger uses Ikemen's internal collision detection, so it will work even with angled and rescaled boxes.
 
 **Format:**  
-ClsnOverlap(box_type_1, playerID, box_type_2)  
+ClsnOverlap(box_type_1, playerID, box_type_2)
 
 **Arguments:**  
 box_type_1  
-The player's collision box type. Valid values are Clsn1, Clsn2, Size and Dummy (nightly build only)  
+The player's collision box type. Valid values are Clsn1, Clsn2, Size and Dummy (nightly build only)
 
 playerID  
-The ID of the player against which to check the overlap  
+The ID of the player against which to check the overlap
 
 box_type_2  
-The target's collision box type. Valid values are Clsn1, Clsn2, Size and Dummy (nightly build only)  
+The target's collision box type. Valid values are Clsn1, Clsn2, Size and Dummy (nightly build only)
 
 **Return type:**  
-boolean int (1 or 0)  
+boolean int (1 or 0)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = ClsnOverlap(clsn1, p2,ID, clsn2)
 ```
@@ -1347,22 +1350,22 @@ trigger1 = ClsnOverlap(clsn1, p2,ID, clsn2)
 
 Returns the specified CLSN coordinate from the specified CLSN index. Back always returns the back coordinate, and front always returns the front coordinate, even if they are reversed in the .AIR file. All coordinates are in the same coordinate space as .AIR.  
 **Format:**  
-ClsnVar(value_type,index,elem)  
+ClsnVar(value_type,index,elem)
 
 **Arguments:**  
 value_type  
-Valid Values are Clsn1, Clsn2, Size and Dummy (nightly build only)  
+Valid Values are Clsn1, Clsn2, Size and Dummy (nightly build only)
 
 index  
-Expression  
+Expression
 
 elem  
-Valid values are back, front, top, and bottom  
+Valid values are back, front, top, and bottom
 
 **Return type:**  
-float  
+float
 
-**Example:**  
+**Example:**
 ```ini
 fvar(0) = ClsnVar(Clsn2, 0, Back)
 ```
@@ -1375,15 +1378,15 @@ fvar(0) = ClsnVar(Clsn2, 0, Back)
 Returns the total number of hits done by the player's side in the currently ongoing combo. This value is valid as long as the opposite team combo count stays above 0, otherwise it returns 0 too. Returned value always matches current combo counter tracked by lifebar.
 
 **Format:**  
-ComboCount  
+ComboCount
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = ComboCount > 8
 ```
@@ -1426,8 +1429,7 @@ trigger1 = Command = "fireball motion"
 
 ### <a name="changed_command_ikemenversion">ikemenversion</a>
 
-If a character has `ikemenversion`, when the `Command` trigger is redirected to another player, the engine will first check if the other player is performing its own command with the same name. If not, it'll check if it's performing the command from our own command list. Otherwise it will work like Mugen.  
-
+If a character has `ikemenversion`, when the `Command` trigger is redirected to another player, the engine will first check if the other player is performing its own command with the same name. If not, it'll check if it's performing the command from our own command list. Otherwise it will work like Mugen.
 
 ### <a name="changed_command_strings">String expressions</a> (nightly build only)
 
@@ -1478,15 +1480,15 @@ value = Cond(var(3),1,2)
 Returns number of matches won consecutively by this team side. The counter increases for the winning team at the same time MatchOver trigger starts returning 1. Losing a round resets the counter to 0 and prevents increment for this match.
 
 **Format:**  
-ConsecutiveWins  
+ConsecutiveWins
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = ConsecutiveWins > 0
 ```
@@ -1625,7 +1627,7 @@ The `Const` trigger can now also read Ikemen GO's [new constants](https://github
 
 ### <a name="changed_const_constants">Const(constants)</a>
 
-Returns the value of one of the player's custom constants from the [[Constants]](Character-features/#cns_constants) section.
+Returns the value of one of the player's custom constants from the [[Constants]](Character-features#cns_constants) section.
 
 ```ini
 [Constants]
@@ -1654,22 +1656,6 @@ Returns the value of the player's [Data] [guardsound.channel](https://github.com
 ### <a name="changed_const_datahitsoundchannel">data.hitsound.channel</a>
 
 Returns the value of the player's [Data] [hitsound.channel](https://github.com/ikemen-engine/Ikemen-GO/wiki/Character-features#cns_data_hitsoundchannel) constant.
-
-### <a name="changed_const_size_height_crouch">size.height.crouch</a>
-
-Returns the value of the player's [Size] [height.crouch](https://github.com/ikemen-engine/Ikemen-GO/wiki/Character-features#cns_size_height_crouch) constant.
-
-### <a name="changed_const_size_height_air_top">size.height.air.top</a>
-
-Returns the first value of the player's [Size] [height.air](https://github.com/ikemen-engine/Ikemen-GO/wiki/Character-features#cns_size_height_air) constant.
-
-### <a name="changed_const_size_height_air_bottom">size.height.air.bottom</a>
-
-Returns the second value of the player's [Size] [height.air](https://github.com/ikemen-engine/Ikemen-GO/wiki/Character-features#cns_size_height_air) constant.
-
-### <a name="changed_const_size_height_down">size.height.down</a>
-
-Returns the value of the player's [Size] [height.down](https://github.com/ikemen-engine/Ikemen-GO/wiki/Character-features#cns_size_height_down) constant.
 
 ### <a name="changed_const_velocityairgethitkoadd">velocity.air.gethit.ko.add</a>
 
@@ -1705,16 +1691,16 @@ Returns the value of the player's [Velocity] [ground.gethit.ko.ymin](https://git
 Converts a value from the 1080p coordinate space to the player's coordinate space. The conversion ratio between coordinate spaces is the ratio of their widths.
 
 **Format:**  
-Const1080p(exprn)  
+Const1080p(exprn)
 
 **Arguments:**  
 exprn  
-Expression containing the value to convert. (float)  
+Expression containing the value to convert. (float)
 
 **Return type:**  
-float  
+float
 
-**Example:**  
+**Example:**
 ```ini
 value = Const1080p(12)
 ; Sets value 2 if the player has a coordinate space of 320x240 (240p).
@@ -1889,9 +1875,10 @@ none
 **Return type:**  
 float
 
-**Example:**  
-
-    trigger1 = CustomBoundLeft < -200
+**Example:**
+```ini
+trigger1 = CustomBoundLeft < -200
+```
 
 ---
 
@@ -1911,9 +1898,10 @@ none
 **Return type:**  
 float
 
-**Example:**  
-
-    trigger1 = CustomBoundRight > 200
+**Example:**
+```ini
+trigger1 = CustomBoundRight > 200
+```
 
 ---
 
@@ -1923,14 +1911,14 @@ float
 Returns information related to the debug mode.
 
 **Format:**  
-DebugMode(param_name)  
+DebugMode(param_name)
 
 **Arguments:**  
 param_name  
 The name of the parameter to check. Valid values are:  
 accel, clsndisplay, debugdisplay, lifebarhide, wireframedisplay, roundrestarted
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = DebugMode(accel) != 0
 trigger1 = DebugMode(clsndisplay)
@@ -1944,15 +1932,15 @@ trigger1 = DebugMode(clsndisplay)
 Returns 1 if the match will conclude if the player's team wins.
 
 **Format:**  
-DecisiveRound  
+DecisiveRound
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-boolean int (1 or 0)  
+boolean int (1 or 0)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = DecisiveRound
 ```
@@ -1965,15 +1953,15 @@ trigger1 = DecisiveRound
 Returns the player's current defence value. This value accounts for all defence multipliers.
 
 **Format:**  
-Defence  
+Defence
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-float  
+float
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = Defence = 100
 ```
@@ -1989,12 +1977,12 @@ Returns the player's current defencemul value.
 DefenceMul
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-float  
+float
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = DefenceMul > 1.0
 ```
@@ -2007,16 +1995,16 @@ trigger1 = DefenceMul > 1.0
 Converts an argument value from radians to degrees.
 
 **Format:**  
-Deg(exp)  
+Deg(exp)
 
 **Arguments:**  
 exp  
-Expression  
+Expression
 
 **Return type:**  
-float  
+float
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = Deg(pi/2) = 90
 ```
@@ -2029,26 +2017,26 @@ trigger1 = Deg(pi/2) = 90
 Returns the player's displayed name. Note that the lifebar name is not necessarily the same.
 
 **Format:**  
-DisplayName [oper] "name"  
+DisplayName [oper] "name"
 
 **Arguments:**  
 [oper]  
-=, != (other operators not valid)  
+=, != (other operators not valid)
 
 "name" (string)  
-Name to compare against. Must be in double quotes.  
+Name to compare against. Must be in double quotes.
 
 **Return type:**  
-boolean int (1 or 0)  
+boolean int (1 or 0)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = EnemyNear, DisplayName = "Gopher"
 ```
 
 ### <a name="new_displayname_string">String return</a> (nightly build only)
 
-`DisplayName` can now return a string directly instead of requiring a comparison.  
+`DisplayName` can now return a string directly instead of requiring a comparison.
 
 ```go
 displayToClipboard{text: "The displayed name is %s"; params: displayName}
@@ -2059,18 +2047,18 @@ displayToClipboard{text: "The displayed name is %s"; params: displayName}
 <a id="new_dizzy"></a>
 ## Dizzy (new)
 
-Returns 1 if character is under [dizzy effect](https://github.com/ikemen-engine/Ikemen-GO/wiki/Miscellaneous-Info#dizzy) (assigned by [DizzySet](sctrl#new_dizzyset) sctrl).
+Returns 1 if character is under [dizzy effect](https://github.com/ikemen-engine/Ikemen-GO/wiki/Miscellaneous-info#dizzy) (assigned by [DizzySet](sctrl#new_dizzyset) sctrl).
 
 **Format:**  
-Dizzy  
+Dizzy
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-boolean int (1 or 0)  
+boolean int (1 or 0)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = !Dizzy
 ```
@@ -2083,15 +2071,15 @@ trigger1 = !Dizzy
 Returns the amount of [dizzy points](https://github.com/ikemen-engine/Ikemen-GO/wiki/Character-features#dizzypoints) the player has.
 
 **Format:**  
-DizzyPoints  
+DizzyPoints
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = DizzyPoints = 0
 ```
@@ -2104,15 +2092,15 @@ trigger1 = DizzyPoints = 0
 Returns the maximum amount of [dizzy points](https://github.com/ikemen-engine/Ikemen-GO/wiki/Character-features#dizzypoints) the player can have. This is normally the same value as LifeMax (adjustable in character's CNS `[Data]` section).
 
 **Format:**  
-DizzyPointsMax  
+DizzyPointsMax
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = DizzyPoints < DizzyPointsMax / 2
 ```
@@ -2152,12 +2140,12 @@ returns the value of the group and index of the palette being used to draw the s
 DrawPal(argument)
 
 **Arguments:**  
-group, index  
+group, index
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 [State -2, PowerAdd]
 type = PowerAdd
@@ -2191,16 +2179,16 @@ none
 Allows checking the (remaining) time, frequency and amplitude of the current EnvShake.
 
 **Format:**  
-EnvShakeVar  
+EnvShakeVar
 
 **Arguments:**  
 param_name  
-The name of the constant to check. Valid values are: time, freq, ampl  
+The name of the constant to check. Valid values are: time, freq, ampl
 
 **Return type:**  
-float  
+float
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = EnvShakeVar(time) = 1
 trigger2 = EnvShakeVar(freq) = 60
@@ -2243,17 +2231,17 @@ value = exp(4-var(0))
 Returns the specified explod parameter. Use -1 for ID to iterate over all explods.
 
 **Format:**  
-ExplodVar(id, index, param)  
+ExplodVar(id, index, param)
 
 **Arguments:**  
 id  
-Expression 1  
+Expression 1
 
 index  
-Expression 2  
+Expression 2
 
 param  
-Valid values are accel x, accel y, angle, angle x, angle y, anim, animelem, animelemtime, animloopcount (nightly build only), animprefix (nightly build only), bindid, bindtime, facing, drawpal.group, drawpal.index, ID, layerno, pausemovetime, pos x, pos y, removetime, scale x, scale y, shader, sprpriority, time, vel x, vel y  
+Valid values are accel x, accel y, angle, angle x, angle y, anim, animelem, animelemtime, animloopcount (nightly build only), animprefix (nightly build only), bindid, bindtime, facing, drawpal.group, drawpal.index, ID, layerno, pausemovetime, pos x, pos y, removetime, scale x, scale y, shader, sprpriority, time, vel x, vel y
 
 **Return type:**  
 int or float
@@ -2287,14 +2275,14 @@ Trigger = Facing = -1
 <a id="new_fightscreenstate"></a>
 ## FightScreenState (new)
 
-Allows checking if the fight screen is displaying specific screens.  
+Allows checking if the fight screen is displaying specific screens.
 
 **Format:**  
 FightScreenState(param)
 
 **Arguments:**  
 param  
-The parameter to check. See details  
+The parameter to check. See details
 
 **Details:**
 * `fightdisplay`: Returns true if the fight call is being displayed. (bool)
@@ -2302,7 +2290,7 @@ The parameter to check. See details
 * `rounddisplay`: Returns true if the round number screen is being displayed. (bool)
 * `windisplay`: Returns true if the winner announcement screen is being displayed. (bool)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = FightScreenState(rounddisplay) = 1
 trigger2 = FightScreenState(fightdisplay) = 1
@@ -2316,16 +2304,16 @@ trigger2 = FightScreenState(fightdisplay) = 1
 Returns information about the fight screen (commonly referred to as "lifebars").
 
 **Format:**  
-FightScreenVar(param_name)  
+FightScreenVar(param_name)
 
 **Arguments:**  
 param_name  
 The name of the parameter to check. Valid values are:  
-info.author, info.localcoord.x, info.localcoord.y, info.name, round.ctrl.time, round.over.hittime, round.over.time, round.over.waittime, round.over.wintime, round.slow.time, round.start.waittime, round.callfight.time, time.framespercount  
+info.author, info.localcoord.x, info.localcoord.y, info.name, round.ctrl.time, round.over.hittime, round.over.time, round.over.waittime, round.over.wintime, round.slow.time, round.start.waittime, round.callfight.time, time.framespercount
 
 Refer to lifebar documentation and examples for the function of each argument.
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = FightScreenVar(Info.Name) = "Some lifebar"
 trigger1 = FightScreenVar(Info.LocalCoord.X) = 1280
@@ -2334,7 +2322,7 @@ trigger1 = Time > FightScreenVar(Round.Ctrl.Time)
 
 ### <a name="new_fightscreenvar_string">String return</a> (nightly build only)
 
-`info.name` and `info.author` can now return a string directly instead of requiring a comparison.  
+`info.name` and `info.author` can now return a string directly instead of requiring a comparison.
 
 ```go
 displayToClipboard{text: "The lifebar name is %s"; params: fightScreenVar(info.name)}
@@ -2348,15 +2336,15 @@ displayToClipboard{text: "The lifebar name is %s"; params: fightScreenVar(info.n
 Returns the amount of ticks since the start of the actual fight.
 
 **Format:**  
-FightTime  
+FightTime
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = FightTime > 600
 ```
@@ -2369,15 +2357,15 @@ trigger1 = FightTime > 600
 Returns 1 if this character has landed the first attack (before any of the opponents or team partners) in the current round. Otherwise returns 0.
 
 **Format:**  
-FirstAttack  
+FirstAttack
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-boolean int (1 or 0)  
+boolean int (1 or 0)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = FirstAttack
 ```
@@ -2390,16 +2378,16 @@ trigger1 = FirstAttack
 Converts argument evaluating to int type into float type.
 
 **Format:**  
-Float(exp)  
+Float(exp)
 
 **Arguments:**  
 exp  
-Expression  
+Expression
 
 **Return type:**  
-float  
+float
 
-**Example:**  
+**Example:**
 ```ini
 fvar(10) = Float(Life) / LifeMax
 ```
@@ -2573,7 +2561,7 @@ trigger1 = ScreenPos Y < GameHeight / 2
 <a id="changed_gameheight"></a>
 ## GameHeight (changed)
 
-If mugenVersion is specified as 1.0 in character's [[Info]](Character-features/#def_info) section, GameHeight returns the same value as ScreenHeight.
+If mugenVersion is specified as 1.0 in character's [[Info]](Character-features#def_info) section, GameHeight returns the same value as ScreenHeight.
 
 ---
 
@@ -2583,19 +2571,19 @@ If mugenVersion is specified as 1.0 in character's [[Info]](Character-features/#
 Returns the current game mode.
 
 **Format:**  
-GameMode [oper] "name"  
+GameMode [oper] "name"
 
 **Arguments:**  
 [oper]  
-=, != (other operators not valid)  
+=, != (other operators not valid)
 
 "name" (string)  
-Name to compare against. Must be in double quotes.  
+Name to compare against. Must be in double quotes.
 
 **Return type:**  
-boolean int (1 or 0)  
+boolean int (1 or 0)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = GameMode = "arcade"
 ```
@@ -2620,11 +2608,11 @@ The following game modes are detectable by default:
 - versuscoop
 - watch
 
-The trigger can be also used to detect [story mode arcs](https://github.com/ikemen-engine/Ikemen-GO/wiki/Miscellaneous-Info#arcs) and modes added via [external modules](https://github.com/ikemen-engine/Ikemen-GO/wiki/Miscellaneous-Info#lua_modules).
+The trigger can be also used to detect [story mode arcs](https://github.com/ikemen-engine/Ikemen-GO/wiki/Lua#arcs) and modes added via [external modules](https://github.com/ikemen-engine/Ikemen-GO/wiki/Lua#modules).
 
 ### <a name="new_gamemode_string">String return</a> (nightly build only)
 
-`GameMode` can now return a string directly instead of requiring a comparison.  
+`GameMode` can now return a string directly instead of requiring a comparison.
 
 ```go
 displayToClipboard{text: "The game mode is %s"; params: gameMode}
@@ -2635,11 +2623,11 @@ displayToClipboard{text: "The game mode is %s"; params: gameMode}
 <a id="new_gameoption"></a>
 ## GameOption (new)
 
-Allows checking the various game options as defined in config.ini (TBD)
+Allows checking the various game options as defined in config.ini (TBD)  
 Keep in mind that until string support is added to the engine, only numeric values are useful to return.
 
 **Format:**  
-GameOption  
+GameOption
 
 **Arguments:**  
 param_name  
@@ -2648,7 +2636,7 @@ The name of the variable to check.
 **Return type:**  
 variable
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = GameOption(sound.wavchannels) = 32
 ```
@@ -2682,14 +2670,14 @@ trigger1 = (GameTime % 27) = 0
 <a id="new_gamevar"></a>
 ## GameVar (new)
 
-Allows checking some system variables that generally don't justify having their own dedicated triggers.  
+Allows checking some system variables that generally don't justify having their own dedicated triggers.
 
 **Format:**  
 GameVar(param)
 
 **Arguments:**  
 param  
-The parameter to check. See details  
+The parameter to check. See details
 
 **Details:**
 * `introtime`: Returns the internal timer that controls pre-fight screens. (int)
@@ -2702,7 +2690,7 @@ The parameter to check. See details
 * `persistmusic`: Returns `1` if the music persist flag is active. (int)
 * `hidebars`: Returns `1` if the hidebars flag is active. (int)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = GameVar(superpausetime) = 0
 trigger2 = GameVar(introtime) = FightScreenVar(round.ctrl.time)
@@ -2744,7 +2732,7 @@ trigger1 = ScreenPos X >= GameWidth / 2
 <a id="changed_gamewidth"></a>
 ## GameWidth (changed)
 
-If mugenVersion is specified as 1.0 in character's [[Info]](Character-features/#def_info) section, GameWidth returns the same value as ScreenWidth.
+If mugenVersion is specified as 1.0 in character's [[Info]](Character-features#def_info) section, GameWidth returns the same value as ScreenWidth.
 
 ---
 
@@ -2837,14 +2825,14 @@ Returns the literal value specified in the HitDef.
 
 ### <a name="changed_gethitvar_attr">attr</a>
 
-Returns the last HitDef `attr` assignment. Requires a comparison to known flags. (string)  
+Returns the last HitDef `attr` assignment. Requires a comparison to known flags. (string)
 
 ```ini
 trigger1 = getHitVar(attr) = SCA, HA
 ```
 
 **Nightly build only:**  
-A comparison is no longer mandatory. When used bare, `GetHitVar(attr)` now returns an attr string directly in the form `"SCA, NA"`. The old syntax is still supported.  
+A comparison is no longer mandatory. When used bare, `GetHitVar(attr)` now returns an attr string directly in the form `"SCA, NA"`. The old syntax is still supported.
 
 ```go
 displayToClipboard{text: "The attr is %s"; params: GetHitVar(attr)}
@@ -2880,7 +2868,7 @@ Returns the X, Y or Z component of the last HitDef's `ground.velocity` parameter
 
 ### <a name="changed_gethitvar_guard_velocity_x">guard.velocity.x (y, z)</a>
 
-Returns the X, Y or Z component of the last HitDef's `guard.velocity` parameter, even if the player did not guard on the ground. (float)  
+Returns the X, Y or Z component of the last HitDef's `guard.velocity` parameter, even if the player did not guard on the ground. (float)
 
 ### <a name="changed_gethitvar_guardpoints">guardpoints</a>
 
@@ -2896,14 +2884,14 @@ Returns the second value of the last HitDef's `damage` parameter. (int)
 
 ### <a name="changed_gethitvar_guardflag">guardflag</a>
 
-Returns the `guardflag` parameter of the last HitDef that hit the player. Requires a comparison to known flags. (string)  
+Returns the `guardflag` parameter of the last HitDef that hit the player. Requires a comparison to known flags. (string)
 
 ```ini
 trigger1 = getHitVar(guardflag) = L
 ```
 
 **Nightly build only:**  
-A comparison is no longer mandatory. When used bare, `GetHitVar(guardflag)` now returns a guardflag string directly in the form `"HAD-"`. The old syntax is still supported.  
+A comparison is no longer mandatory. When used bare, `GetHitVar(guardflag)` now returns a guardflag string directly in the form `"HAD-"`. The old syntax is still supported.
 
 ```go
 displayToClipboard{text: "The guardflag is %s"; params: GetHitVar(guardflag)}
@@ -2919,14 +2907,14 @@ Returns the second value of the last HitDef's `givepower` parameter. In other wo
 
 ### <a name="changed_gethitvar_hitflag">hitflag</a>
 
-Returns the `hitflag` parameter of the last HitDef that hit the player. Requires a comparison to known flags. (string)  
+Returns the `hitflag` parameter of the last HitDef that hit the player. Requires a comparison to known flags. (string)
 
 ```ini
 trigger1 = getHitVar(hitflag) = MA
 ```
 
 **Nightly build only:**  
-A comparison is no longer mandatory. When used bare, `GetHitVar(hitflag)` now returns a hitflag string directly in the form `"HAD-"`. The old syntax is still supported.  
+A comparison is no longer mandatory. When used bare, `GetHitVar(hitflag)` now returns a hitflag string directly in the form `"HAD-"`. The old syntax is still supported.
 
 ```go
 displayToClipboard{text: "The hitflag is %s"; params: GetHitVar(hitflag)}
@@ -2947,7 +2935,7 @@ Returns the kill flag of the last hit or LifeAdd the character suffered. (int)
 ### <a name="changed_gethitvar_playerid">playerid</a>
 
 Returns the ID of the last character that hit the player. (int)  
-Note: Up until Ikemen GO version 0.99, this trigger used `ID` syntax instead of `playerID`. That syntax is still valid, but it's deprecated.  
+Note: Up until Ikemen GO version 0.99, this trigger used `ID` syntax instead of `playerID`. That syntax is still valid, but it's deprecated.
 
 ### <a name="changed_gethitvar_playerno">playerno</a>
 
@@ -2992,7 +2980,7 @@ Returns the value of either groundtype or airtype, depending on the character's 
 ### <a name="changed_gethitvar_xaccel">xaccel</a>
 
 Returns the X acceleration set by the hit. (float)  
-NOTE: Currently, this parameter will only work if the character does not override the `common1.cns.zss` states that use it.  
+NOTE: Currently, this parameter will only work if the character does not override the `common1.cns.zss` states that use it.
 
 ### <a name="changed_gethitvar_xveladd">xveladd</a>
 
@@ -3005,7 +2993,7 @@ This trigger was dummied out in Mugen, always returning 0. In Ikemen, it works a
 ### <a name="changed_gethitvar_zaccel">zaccel</a>
 
 Returns the Z acceleration set by the hit. (float)  
-NOTE: Currently, this parameter will only work if the character does not override the `common1.cns.zss` states that use it.  
+NOTE: Currently, this parameter will only work if the character does not override the `common1.cns.zss` states that use it.
 
 ### <a name="changed_gethitvar_zvel">zvel</a>
 
@@ -3020,18 +3008,19 @@ Returns the fixed z-velocity imparted by hit. (float)
 <a id="new_groundangle"></a>
 ## GroundAngle (new)
 
-TODO: ? Related to undocumented [PlatformAngle](https://github.com/ikemen-engine/Ikemen-GO/wiki/State-controllers-(changed)#changed_projectile_platformangle) projectile parameter.
+Returns the angle, in degrees, of the projectile platform the player is standing on, and 0 when the player is not on one.  
+No state controller parameter currently sets a platform angle, so this trigger returns 0.
 
 **Format:**  
-GroundAngle  
+GroundAngle
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-float  
+float
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = GroundAngle != 0
 ```
@@ -3041,13 +3030,13 @@ trigger1 = GroundAngle != 0
 <a id="new_groundlevel"></a>
 ## GroundLevel (new)
 
-Returns the character's ground level, which is normally 0 but can be changed via [GroundLevelOffset](sctrl#new_groundleveloffset).  
+Returns the character's ground level, which is normally 0 but can be changed via [GroundLevelOffset](sctrl#new_groundleveloffset).
 
 **Format:**  
 GroundLevel
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
 float
@@ -3057,18 +3046,18 @@ float
 <a id="new_guardbreak"></a>
 ## GuardBreak (new)
 
-Returns 1 if character is under [guard break](https://github.com/ikemen-engine/Ikemen-GO/wiki/Miscellaneous-Info#guardbreak) (assigned by [GuardBreakSet](sctrl#new_guardbreakset) sctrl).
+Returns 1 if character is under [guard break](https://github.com/ikemen-engine/Ikemen-GO/wiki/Miscellaneous-info#guardbreak) (assigned by [GuardBreakSet](sctrl#new_guardbreakset) sctrl).
 
 **Format:**  
-GuardBreak  
+GuardBreak
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-boolean int (1 or 0)  
+boolean int (1 or 0)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = !GuardBreak
 ```
@@ -3081,15 +3070,15 @@ trigger1 = !GuardBreak
 Returns how many hits of the current attack were guarded. Similar to Hitcount.
 
 **Format:**  
-GuardCount  
+GuardCount
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
 int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = GuardCount >= 2
 ```
@@ -3102,15 +3091,15 @@ trigger1 = GuardCount >= 2
 Returns the amount of [guard points](https://github.com/ikemen-engine/Ikemen-GO/wiki/Character-features#guardpoints) the player has.
 
 **Format:**  
-GuardPoints  
+GuardPoints
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = GuardPoints = 0
 ```
@@ -3123,15 +3112,15 @@ trigger1 = GuardPoints = 0
 Returns the maximum amount of [guard points](https://github.com/ikemen-engine/Ikemen-GO/wiki/Character-features#guardpoints) the player can have. This is normally the same value as LifeMax (adjustable in character's CNS `[Data]` section).
 
 **Format:**  
-GuardPointsMax  
+GuardPointsMax
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = GuardPoints < GuardPointsMax / 2
 ```
@@ -3143,7 +3132,7 @@ trigger1 = GuardPoints < GuardPointsMax / 2
 
 Returns 1 if a player's helper with the specified index number exists, or 0 otherwise.
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = HelperIndexExist(5)
 trigger1 = HelperIndex(5),time > 0
@@ -3157,26 +3146,26 @@ trigger1 = HelperIndex(5),time > 0
 Returns the helper's name (assigned via helper's name parameter, which defaults to "\<parent\>'s helper" if a unique name is not assigned).
 
 **Format:**  
-HelperName [oper] "name"  
+HelperName [oper] "name"
 
 **Arguments:**  
 [oper]  
-=, != (other operators not valid)  
+=, != (other operators not valid)
 
 "name" (string)  
-Name to compare against. Must be in double quotes.  
+Name to compare against. Must be in double quotes.
 
 **Return type:**  
-boolean int (1 or 0)  
+boolean int (1 or 0)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = HelperName = "Fireball"
 ```
 
 ### <a name="new_helpername_string">String return</a> (nightly build only)
 
-`HelperName` can now return a string directly instead of requiring a comparison.  
+`HelperName` can now return a string directly instead of requiring a comparison.
 
 ```go
 displayToClipboard{text: "The helper name is %s"; params: helperName}
@@ -3187,17 +3176,17 @@ displayToClipboard{text: "The helper name is %s"; params: helperName}
 <a id="new_helpervar"></a>
 ## HelperVar (new)
 
-Returns a helper's unique properties. If called from a root player, the return is always invalid.  
+Returns a helper's unique properties. If called from a root player, the return is always invalid.
 
 **Format:**  
 helpervar(param)
 
 **Arguments:**  
 param  
-The parameter to check. See details  
+The parameter to check. See details
 
 **Return type:**  
-Varies. See details  
+Varies. See details
 
 **Details:**
 * `clsnproxy`: Returns clsnproxy `ID` parameter (bool)
@@ -3208,7 +3197,7 @@ Varies. See details
 * `ownpal`: Returns the `ownpal` parameter (bool)
 * `preserve`: Returns the `preserve` parameter (bool)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = Helper(1000), HelperVar(keyctrl)
 ```
@@ -3219,24 +3208,24 @@ trigger1 = Helper(1000), HelperVar(keyctrl)
 ## HitByAttr (new)
 
 Checks if the player can be hit by an attack with the specified attribute.  
-See also documentation for the `attr` parameter in `HitDef` as well as `HitDefAttr`.  
+See also documentation for the `attr` parameter in `HitDef` as well as `HitDefAttr`.
 
 **Format:**  
-HitByAttr(flag1, flag2)  
+HitByAttr(flag1, flag2)
 
 **Arguments:**  
 flag1  
-The state type flag.  
+The state type flag.
 
 flag2  
-The attack type flag.  
+The attack type flag.
 
 **Return type:**  
-boolean int (1 or 0)  
+boolean int (1 or 0)
 
-Note: Because `HitBy` and `NotHitBy` often last only one frame, player processing order can have a great influence in the return of this trigger.  
+Note: Because `HitBy` and `NotHitBy` often last only one frame, player processing order can have a great influence in the return of this trigger.
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = HitByAttr(S, NT); Returns true if the player can be hit by standing throws
 ```
@@ -3317,7 +3306,7 @@ trigger1 = HitDefAttr = SC, NA, SA
 
 ### <a name="changed_hitdefattr_string">String return</a> (nightly build only)
 
-A comparison is no longer mandatory. When used bare, `HitDefAttr` now returns an attr string in the form `"SCA, NA"`. The old syntax is still supported.  
+A comparison is no longer mandatory. When used bare, `HitDefAttr` now returns an attr string in the form `"SCA, NA"`. The old syntax is still supported.
 
 ```go
 displayToClipboard{text: "The attr is %s"; params: HitDefAttr}
@@ -3329,19 +3318,19 @@ displayToClipboard{text: "The attr is %s"; params: HitDefAttr}
 ## HitDefVar (new)
 
 Returns information about the player's currently active HitDef or ReversalDef. The parameter format is the same as in the `HitDef` state controller.  
-Note: When the player has no active HitDef or ReversalDef, this trigger will return the default values of each parameter. It is generally advised to check if a HitDef or ReversalDef is active first with `HitDefAttr` or `ReversalDefAttr`.  
+Note: When the player has no active HitDef or ReversalDef, this trigger will return the default values of each parameter. It is generally advised to check if a HitDef or ReversalDef is active first with `HitDefAttr` or `ReversalDefAttr`.
 
 **Format:**  
 HitDefVar(param)
 
 **Arguments:**  
-param  
+param
 
 The parameter to check. Valid values:  
-See details  
+See details
 
 **Return type:**  
-Varies. See details  
+Varies. See details
 
 **Details:**
 * `guard.dist.depth.bottom`: Returns the guard distance in the z-axis, under the char
@@ -3398,9 +3387,9 @@ Varies. See details
 * `fall.velocity.z`: Returns the Z component of the Hitdef's `fall.velocity` parameter (float)
 
 **Notes:**
-* `guardflag` and `hitflag` are not simply a direct reading of the Hitdef's parameter. That is to say `HitDefVar(guardflag) = L` returns true whether the Hitdef's guardflag is `L`, `M` or `MA` for example.  
+* `guardflag` and `hitflag` are not simply a direct reading of the Hitdef's parameter. That is to say `HitDefVar(guardflag) = L` returns true whether the Hitdef's guardflag is `L`, `M` or `MA` for example.
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = HitDefVar(hitdamage) >= 100
 trigger2 = P2, HitDefVar(guardflag) = L; attack can be blocked crouching
@@ -3409,7 +3398,7 @@ trigger3 = P2, HitDefVar(guardflag) != H; attack cannot be blocked standing
 
 ### <a name="new_hitdefvar_string">String return</a> (nightly build only)
 
-A comparison is no longer mandatory. When used bare, `guardflag` and `hitflag` return a flag string in the form `"HAD-"`. The old syntax is still supported.  
+A comparison is no longer mandatory. When used bare, `guardflag` and `hitflag` return a flag string in the form `"HAD-"`. The old syntax is still supported.
 
 ```go
 displayToClipboard{text: "The guardflag is %s"; params: hitDefVar(guardflag)}
@@ -3471,15 +3460,15 @@ trigger1 = HitOver = 1
 Returns 1 during frame in which player has overridden default gethit behavior via HitOverride state controller. Otherwise returns 0.
 
 **Format:**  
-HitOverridden  
+HitOverridden
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-boolean int (1 or 0)  
+boolean int (1 or 0)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = HitOverridden
 ```
@@ -3638,16 +3627,16 @@ value = ifelse(var(3),1,2)
 
 Returns one component of the character's Ikemen version as an integer.
 
-**Format:**
-IkemenVersion(param_name)  
+**Format:**  
+IkemenVersion(param_name)
 
-**Arguments:**
+**Arguments:**  
 param_name  
 The version component to return. Valid values are:  
-Major, Minor, Patch  
+Major, Minor, Patch
 
-**Return type:**
-int  
+**Return type:**  
+int
 
 **Example:**
 ```ini
@@ -3659,18 +3648,18 @@ trigger1 = IkemenVersion(major) = 0 && IkemenVersion(minor) = 98 && IkemenVersio
 <a id="new_incustomanim"></a>
 ## InCustomAnim (new)
 
-Returns 1 if the character is in a custom animation, such as when `ChangeAnim2` is used in a custom state.  
+Returns 1 if the character is in a custom animation, such as when `ChangeAnim2` is used in a custom state.
 
 **Format:**  
-InCustomAnim  
+InCustomAnim
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-boolean int (1 or 0)  
+boolean int (1 or 0)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = InCustomAnim
 ```
@@ -3683,15 +3672,15 @@ trigger1 = InCustomAnim
 Returns 1 if the character is in a custom state (sent into another player's state).
 
 **Format:**  
-InCustomState  
+InCustomState
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-boolean int (1 or 0)  
+boolean int (1 or 0)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = InCustomState
 ```
@@ -3711,15 +3700,15 @@ Returns the player's index as an integer. See [PlayerIndex](redirections#playeri
 Returns 1 during ongoing dialogue initiated by [Dialogue](sctrl#new_dialogue) state controller.
 
 **Format:**  
-InDialogue  
+InDialogue
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-boolean int (1 or 0)  
+boolean int (1 or 0)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = InDialogue
 ```
@@ -3749,20 +3738,20 @@ none
 <a id="new_inputtime"></a>
 ## InputTime (new)
 
-Returns number of frames since a given button was pressed or released. A positive number means the button is being held, while a negative number means it has been released. For players without `keyctrl`, it returns 0.  
+Returns number of frames since a given button was pressed or released. A positive number means the button is being held, while a negative number means it has been released. For players without `keyctrl`, it returns 0.
 
-This time advances regardless of the player being paused.  
+This time advances regardless of the player being paused.
 
 **Format:**  
-InputTime(button)  
+InputTime(button)
 
 **Arguments:**  
 button  
 The button to check. Valid values are:  
 B, F, D, U, a, b, c, x, y, z, s, d, w, m, L, R  
-These are the four cardinal directional inputs (B, F, D, U); the six attack buttons (a, b, c, x, y, z); start (s); the two new attack/tag buttons (d, w); the select/back/menu button (m); and absolute left/right directional inputs (L, R).  
+These are the four cardinal directional inputs (B, F, D, U); the six attack buttons (a, b, c, x, y, z); start (s); the two new attack/tag buttons (d, w); the select/back/menu button (m); and absolute left/right directional inputs (L, R).
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = InputTime(F) > 0; forward is being held
 trigger2 = InputTime(U) < 0; up is not being held
@@ -3776,18 +3765,18 @@ trigger5 = InputTime(c) = -40; c was released 40 frames ago
 <a id="new_inrunstate"></a>
 ## InRunState (nightly build only) (new)
 
-Returns 1 if the current state is being executed by the `RunState` state controller. 
+Returns 1 if the current state is being executed by the `RunState` state controller.
 
 **Format:**  
 InRunState
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-boolean int (1 or 0)  
+boolean int (1 or 0)
 
-**Example:**  
+**Example:**
 ```ini
 if !inRunState{
     playSnd{...}
@@ -3804,18 +3793,18 @@ Returns the current intro state number:
 1: Pre-intro (RoundState = 0)  
 2: Player intros (RoundState = 1)  
 3: Round announcement  
-4: Fight called  
+4: Fight called
 
 **Format:**  
-IntroState  
+IntroState
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = IntroState = 3
 ```
@@ -3828,16 +3817,16 @@ trigger1 = IntroState = 3
 Returns 1 if the character has specified AssertSpecial state controller flag asserted. Flags that affect all characters at once don't have to be asserted directly by character to be detectable.
 
 **Format:**  
-IsAsserted(flag_name)  
+IsAsserted(flag_name)
 
 **Arguments:**  
 flag_name  
-The name of the AssertSpecial state controller flag to check (string).  
+The name of the AssertSpecial state controller flag to check (string).
 
 **Return type:**  
-boolean int (1 or 0)  
+boolean int (1 or 0)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = IsAsserted(noBG)
 ```
@@ -3847,18 +3836,18 @@ trigger1 = IsAsserted(noBG)
 <a id="new_isclsnproxy"></a>
 ## IsClsnProxy (new)
 
-Returns if the helper is a [Clsn Proxy](sctrl#clsnproxy).
+Returns if the helper is a [Clsn Proxy](sctrl#changed_helper_clsnproxy).
 
 **Format:**  
 IsClsnProxy
 
-**Arguments:**
+**Arguments:**  
 none
 
-**Return type:**
+**Return type:**  
 boolean int (1 or 0)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = IsClsnProxy
 ```
@@ -3899,7 +3888,7 @@ trigger1 = IsHelper(1234)
 ## IsHelper (changed)
 
 The `IsHelper` trigger now also accepts an optional index argument, through the new format `IsHelper(ID, index)`. Defaults to -1 (any index).  
-The old formats still work exactly the same.  
+The old formats still work exactly the same.
 
 **Example:**
 ```ini
@@ -3936,15 +3925,15 @@ none
 Returns if the player is host in online match.
 
 **Format:**  
-IsHost  
+IsHost
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-boolean int (1 or 0)  
+boolean int (1 or 0)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = IsHost
 ```
@@ -3960,13 +3949,13 @@ Returns the remaining juggle points between the player and another player with t
 JugglePoints(exprn)
 
 **Arguments:**  
-exprn
+exprn  
 An expression evaluating to a player ID number (int).
 
 **Return type:**  
 int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = JugglePoints(EnemyNear, ID) < 10
 ```
@@ -3982,12 +3971,12 @@ Returns the ID number of the last spawned player or helper.
 LastPlayerID
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
 int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = PlayerID(LastPlayerID), HitDefAttr = SCA, AP
 ```
@@ -4003,12 +3992,12 @@ Returns the layer number on which the character is currently being drawn on.
 LayerNo
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
 int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = LayerNo = -1
 ```
@@ -4048,22 +4037,22 @@ trigger1 = Pos X + CameraPos X < LeftEdge
 Linear interpolation. Takes three arguments, and returns a number between two specified arguments at a specific increment.
 
 **Format:**  
-Lerp(a,b,amount)  
+Lerp(a,b,amount)
 
 **Arguments:**  
 a  
-Expression 1  
+Expression 1
 
 b  
-Expression 2  
+Expression 2
 
 amount(Avaiable range 0-1)  
-Expression 3  
+Expression 3
 
 **Return type:**  
-float  
+float
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = Lerp(0, 100, 0.5) = 50
 ```
@@ -4152,16 +4141,16 @@ value = ln(time)
 Returns the character's `localcoord` as a float. This trigger returns a constant value even when the player is in a custom state.
 
 **Format:**  
-LocalCoord [component]  
+LocalCoord [component]
 
 **Arguments:**  
 [component]  
-X, Y  
+X, Y
 
 **Return type:**  
-float  
+float
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = LocalCoord X < Enemy, LocalCoord Y
 ```
@@ -4232,27 +4221,27 @@ trigger1 = !LoseKO
 <a id="new_map"></a>
 ## Map (new)
 
-Returns the value of a player's map with the specified name. Returns 0 if that map was not set yet.  
-  
-Note: In the nightly build, maps are now auto-typed instead of locked to float type. They become the same type of whatever they were assigned.  
+Returns the value of a player's map with the specified name. Returns 0 if that map was not set yet.
+
+Note: In the nightly build, maps are now auto-typed instead of locked to float type. They become the same type of whatever they were assigned.
 
 **Format:**  
 Map(name)  
-Map(name, index) (nightly build only)  
+Map(name, index) (nightly build only)
 
 **Arguments:**  
 name  
-Name of the map  
+Name of the map
 
 index (int) (optional) (nightly build only)  
 Index of the map entry. This lets a single map name act as an array.  
-Index `0` is the same as having no index, so `Map(foo, 0)` is the same as `Map(foo)`.  
+Index `0` is the same as having no index, so `Map(foo, 0)` is the same as `Map(foo)`.
 
 **Return type:**  
 float (stable build)  
-int, float or string (nightly build)  
+int, float or string (nightly build)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = Map(age) >= 18
 trigger1 = Map(ifelse(random < 500, "foo", "bar")) := "word"; nightly build only
@@ -4319,19 +4308,19 @@ trigger1 = !matchover
 Takes two arguments, and returns the highest-valued number.
 
 **Format:**  
-Max(exp1,exp2)  
+Max(exp1,exp2)
 
 **Arguments:**  
 exp1  
-Expression 1  
+Expression 1
 
 exp2  
-Expression 2  
+Expression 2
 
 **Return type:**  
-float  
+float
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = Max(var(3), 10)
 ```
@@ -4341,18 +4330,18 @@ trigger1 = Max(var(3), 10)
 <a id="new_memberno"></a>
 ## MemberNo (new)
 
-Returns character's team member position. Team leader is 1, while partners receive successive numbers. In Tag mode this value is dynamic.  
+Returns character's team member position. Team leader is 1, while partners receive successive numbers. In Tag mode this value is dynamic.
 
 **Format:**  
-MemberNo  
+MemberNo
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = MemberNo = 1
 ```
@@ -4365,19 +4354,19 @@ trigger1 = MemberNo = 1
 Takes two arguments, and returns the lowest-valued number.
 
 **Format:**  
-Min(exp1,exp2)  
+Min(exp1,exp2)
 
 **Arguments:**  
 exp1  
-Expression 1  
+Expression 1
 
 exp2  
-Expression 2  
+Expression 2
 
 **Return type:**  
-float  
+float
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = Min(var(3), 10)
 ```
@@ -4387,7 +4376,7 @@ trigger1 = Min(var(3), 10)
 <a id="new_motifstate"></a>
 ## MotifState (new)
 
-Allows retrieval of whether the specified post-round sequence is active.  
+Allows retrieval of whether the specified post-round sequence is active.
 
 **Format:**  
 MotifState(parameter)
@@ -4395,7 +4384,7 @@ MotifState(parameter)
 **Arguments:**  
 parameter  
 The name of the motif state to check. Valid values are:  
-challenger, continuescreen, continueyes, continueno, demo, dialogue, menu, victoryscreen, winscreen, hiscore  
+challenger, continuescreen, continueyes, continueno, demo, dialogue, menu, victoryscreen, winscreen, hiscore
 
 **Return type:**  
 boolean int (1 or 0)
@@ -4405,11 +4394,11 @@ boolean int (1 or 0)
 <a id="new_motifvar"></a>
 ## MotifVar (new)
 
-Allows checking the various screenpack options as defined in system.def (TBD)
+Allows checking the various screenpack options as defined in system.def (TBD)  
 Keep in mind that until string support is added to the engine, only numeric values are useful to return.
 
 **Format:**  
-MotifVar  
+MotifVar
 
 **Arguments:**  
 param_name  
@@ -4418,7 +4407,7 @@ The name of the variable to check.
 **Return type:**  
 variable
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = MotifVar(info.mugenversion) >= 1
 ```
@@ -4467,15 +4456,15 @@ trigger1 = MoveContact = 1
 This trigger is valid only when the player is in an attack state. MoveCountered returns 1 on attack contact, at the exact frame that p1 interrupts p2 attack (true for 1 frame, even if both P1 and P2 countered each other's moves). After contact, MoveCountered's return value will increase by 1 for each game tick that P1 is not paused. It gives 0 otherwise. See Details section of Mugen's `MoveContact` trigger for more information.
 
 **Format:**  
-MoveCountered  
+MoveCountered
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = MoveCountered = 1
 ```
@@ -4544,7 +4533,7 @@ trigger1 = MoveHit
 ## MoveHitVar (new)
 
 Similarly to `GetHitVar`, this trigger allows retrieving information about the last hit the player inflicted.  
-This trigger works even if that hit acquired no `target`.  
+This trigger works even if that hit acquired no `target`.
 
 **Format:**  
 MoveHitVar(parameter)
@@ -4552,27 +4541,27 @@ MoveHitVar(parameter)
 **Arguments:**  
 parameter  
 The name of the hit parameter to check. Valid values are:  
-cornerpush.veloff, frame, overridden, playerid, playerno, sparkx, sparky, uniqhit  
+cornerpush.veloff, frame, overridden, playerid, playerno, sparkx, sparky, uniqhit
 
 **Return type:**  
 Varies. See details
 
 **Details:**
-* `cornerpush.veloff`: Returns the stored velocity offset used for cornerpush. (float)  
-* `frame`: Returns true only during the same frame where the player connected an attack. (bool)  
-* `overridden`: Returns true if the last hit encountered a HitOverride. (bool)  
-* `playerid`: Returns ID of the last player hit by the HitDef. (int)  
-* `playerno`: Returns the player number of the last player hit by the HitDef. (int)  
-* `power`: Returns the power the player gained or lost from the last hit. (int)  
-* `sparkx`: Returns the horizontal offset of the hitsparks created by the Hitdef. (float)  
-* `sparky`: Returns the vertical offset of the hitsparks created by the Hitdef. (float)  
-* `uniqhit`: Returns the number of players the last HitDef connected against. (int)  
+* `cornerpush.veloff`: Returns the stored velocity offset used for cornerpush. (float)
+* `frame`: Returns true only during the same frame where the player connected an attack. (bool)
+* `overridden`: Returns true if the last hit encountered a HitOverride. (bool)
+* `playerid`: Returns ID of the last player hit by the HitDef. (int)
+* `playerno`: Returns the player number of the last player hit by the HitDef. (int)
+* `power`: Returns the power the player gained or lost from the last hit. (int)
+* `sparkx`: Returns the horizontal offset of the hitsparks created by the Hitdef. (float)
+* `sparky`: Returns the vertical offset of the hitsparks created by the Hitdef. (float)
+* `uniqhit`: Returns the number of players the last HitDef connected against. (int)
 
-**Notes:**  
+**Notes:**
 * Unlike `MoveHit`, `MoveHitVar(frame)` updates during a hitpause.
 * `MoveHitVar(sparkx)` and `MoveHitVar(sparky)` offsets are relative to the attacking player's position.
 
-**Example:**  
+**Example:**
 ```ini
 [State FX]
 type = explod
@@ -4648,7 +4637,7 @@ trigger1 = movetype != H
 
 ### <a name="changed_movetype_string">String return</a> (nightly build only)
 
-A comparison is no longer mandatory. When used bare, `MoveType` now returns a move type string in the form `"A"`. The old syntax is still supported.  
+A comparison is no longer mandatory. When used bare, `MoveType` now returns a move type string in the form `"A"`. The old syntax is still supported.
 
 ```go
 displayToClipboard{text: "The move type is %s"; params: MoveType}
@@ -4663,16 +4652,16 @@ Returns one component of the character's Mugen version as an integer.
 
 Characters with an Ikemen version are treated as Mugen 1.1, regardless of the value specified in the DEF file. WinMugen characters are treated as 0.5.
 
-**Format:**
-MugenVersion(param_name)  
+**Format:**  
+MugenVersion(param_name)
 
-**Arguments:**
+**Arguments:**  
 param_name  
 The version component to return. Valid values are:  
-Major, Minor  
+Major, Minor
 
-**Return type:**
-int  
+**Return type:**  
+int
 
 **Example:**
 ```ini
@@ -4713,7 +4702,7 @@ trigger1 = Name = "Kumquat"
 <a id="changed_name"></a>
 ## Name (nightly build only) (changed)
 
-`Name` can now return a string directly instead of requiring a comparison.  
+`Name` can now return a string directly instead of requiring a comparison.
 
 ```go
 displayToClipboard{text: "The name is %s"; params: Name}
@@ -4844,7 +4833,7 @@ trigger1 = partner, life < 200
 
 Returns total number of players (including helpers, attached chars, etc) existing ingame.
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = NumPlayer > 5
 ```
@@ -4907,20 +4896,20 @@ trigger1 = NumProjID(1234) = 1
 <a id="new_numstagebg"></a>
 ## NumStageBG (new)
 
-Returns the number of BG elements in the stage that have the specified ID. If the ID argument is not used, or if ID is -1, it returns the total.  
+Returns the number of BG elements in the stage that have the specified ID. If the ID argument is not used, or if ID is -1, it returns the total.
 
-**Format:**  
-1. NumStageBG  
-2. NumStageBG(ID)  
+**Format:**
+1. NumStageBG
+2. NumStageBG(ID)
 
 **Arguments:**  
 ID  
-Expression evaluating to an ID number (int)  
+Expression evaluating to an ID number (int)
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```go
 if numStageBG > 0 {
 	for i = 0; numStageBG(-1) - 1; 1 {
@@ -4974,16 +4963,16 @@ This trigger takes an ID number as an optional argument. If the ID number is omi
 
 **Format:**  
 1.NumText  
-2.NumText(exprn)  
+2.NumText(exprn)
 
 **Arguments:**  
 exprn  
-Expression evaluating to an ID number (int)  
+Expression evaluating to an ID number (int)
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = NumText >= 2
 trigger1 = NumText(1234) >= 2
@@ -5002,10 +4991,10 @@ OffSet argument
 **Arguments:**  
 x, y
 
-**Return type:**
+**Return type:**  
 float
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = OffSet x > 100 && OffSet y > 50
 ```
@@ -5021,18 +5010,18 @@ Returns the current outro state number:
 2: Players still have control, but the match outcome can no longer be changed  
 3: Players lose control, but the round has not yet entered win states  
 4: Player win states  
-5: Round over (starting from the last frame of the RoundState sequence and continuing through the entire post-round sequence, individually detactable with [MotifState](https://github.com/ikemen-engine/Ikemen-GO/wiki/Triggers-(new)#motifstate) trigger)  
+5: Round over (starting from the last frame of the RoundState sequence and continuing through the entire post-round sequence, individually detactable with [MotifState](triggers#new_motifstate) trigger)
 
 **Format:**  
-OutroState  
+OutroState
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = OutroState = 3
 ```
@@ -5148,7 +5137,7 @@ Returns bottom if p2 does not exist.
 
 ### <a name="changed_p2movetype_string">String return</a> (nightly build only)
 
-A comparison is no longer mandatory. When used bare, `P2MoveType` now returns a move type string in the form `"A"`. The old syntax is still supported.  
+A comparison is no longer mandatory. When used bare, `P2MoveType` now returns a move type string in the form `"A"`. The old syntax is still supported.
 
 ```go
 displayToClipboard{text: "The opponent's move type is %s"; params: P2MoveType}
@@ -5166,7 +5155,7 @@ If there is no primary opponent, then `p2name = "name"` returns 0 no matter what
 <a id="changed_p2name"></a>
 ## P2Name (nightly build only) (changed)
 
-`P2Name` can now return a string directly instead of requiring a comparison.  
+`P2Name` can now return a string directly instead of requiring a comparison.
 
 ```go
 displayToClipboard{text: "The opponent's name is %s"; params: P2Name}
@@ -5197,7 +5186,7 @@ Returns bottom if p2 does not exist. (For instance, if the round has been won.)
 
 ### <a name="changed_p2statetype_string">String return</a> (nightly build only)
 
-A comparison is no longer mandatory. When used bare, `P2StateType` now returns a state type string in the form `"S"`. The old syntax is still supported.  
+A comparison is no longer mandatory. When used bare, `P2StateType` now returns a state type string in the form `"S"`. The old syntax is still supported.
 
 ```go
 displayToClipboard{text: "The opponent's state type is %s"; params: P2StateType}
@@ -5215,7 +5204,7 @@ If there is no teammate, then `p3name = "name"` returns 0 no matter what name is
 <a id="changed_p3name"></a>
 ## P3Name (nightly build only) (changed)
 
-`P3Name` can now return a string directly instead of requiring a comparison.  
+`P3Name` can now return a string directly instead of requiring a comparison.
 
 ```go
 displayToClipboard{text: "The teammate's name is %s"; params: P3Name}
@@ -5233,7 +5222,7 @@ If there is no secondary opponent, then `p4name = "name"` returns 0 no matter wh
 <a id="changed_p4name"></a>
 ## P4Name (nightly build only) (changed)
 
-`P4Name` can now return a string directly instead of requiring a comparison.  
+`P4Name` can now return a string directly instead of requiring a comparison.
 
 ```go
 displayToClipboard{text: "The opponent's name is %s"; params: P4Name}
@@ -5247,26 +5236,26 @@ displayToClipboard{text: "The opponent's name is %s"; params: P4Name}
 Same as P1Name-P4Name, except that these return the name of other team members, if present. If there is no such opponent, then it returns 0 no matter what name is specified. Similarly, P5Name != "name" will return 1 no matter what name is specified.
 
 **Format:**  
-PXName [oper] "name"  
+PXName [oper] "name"
 
 **Arguments:**  
 [oper]  
-=, != (other operators not valid)  
+=, != (other operators not valid)
 
 "name" (string)  
-Name to compare against. Must be in double quotes.  
+Name to compare against. Must be in double quotes.
 
 **Return type:**  
-boolean int (1 or 0)  
+boolean int (1 or 0)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = P5Name = "Kumquat"
 ```
 
 ### <a name="new_pxname_string">String return</a> (nightly build only)
 
-`P5Name` can now return a string directly instead of requiring a comparison.  
+`P5Name` can now return a string directly instead of requiring a comparison.
 
 ```go
 displayToClipboard{text: "The team member's name is %s"; params: p5Name}
@@ -5290,11 +5279,11 @@ bg.color, bg.hue, bg.scroll, bg.invertall
 all.time  
 all.add.r, all.add.g, all.add.b  
 all.mul.r, all.mul.g, all.mul.b  
-all.color, all.hue, all.scroll, all.invertall, all.invertblend  
+all.color, all.hue, all.scroll, all.invertall, all.invertblend
 
-`scroll`, `bg.scroll` and `all.scroll` are nightly build only.  
+`scroll`, `bg.scroll` and `all.scroll` are nightly build only.
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = PalFXVar(add.r) != 0
   ;triggers when red has been added to the player via PalFX
@@ -5377,7 +5366,7 @@ The `ParentDist` trigger now also accepts a `Z` argument. Returns the distance b
 
 Returns true if the helper's parent is still present in the game.
 
-**Example:**  
+**Example:**
 ```
 if parentExist {
     bindToParent{}
@@ -5394,15 +5383,15 @@ Returns the time until the active Pause and/or SuperPause effect expires (whiche
 Normally states are not running during Pause and SuperPause, so this trigger will only work when used in a special statedef -4, which ignores these state controllers.
 
 **Format:**  
-PauseTime  
+PauseTime
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = PauseTime = 0
   ;triggers when the player's movement is not paused by Pause/SuperPause sctrls.
@@ -5416,26 +5405,26 @@ trigger1 = PauseTime = 0
 Returns the player's physics-type. Refer to the section on StateDef in the CNS documentation for more details on physics.
 
 **Format:**  
-Physics [oper] physics_type  
+Physics [oper] physics_type
 
 **Arguments:**  
 [oper]  
-=, != (other operators not valid)  
+=, != (other operators not valid)
 
 physics_type (string)  
-S, C, A, N *(stand, crouch, air, none)*  
+S, C, A, N *(stand, crouch, air, none)*
 
 **Return type:**  
-boolean int (1 or 0)  
+boolean int (1 or 0)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = Physics != A
 ```
 
 ### <a name="new_physics_string">String return</a> (nightly build only)
 
-A comparison is no longer mandatory. When used bare, `Physics` returns a physics type string in the form `"S"`. The old syntax is still supported.  
+A comparison is no longer mandatory. When used bare, `Physics` returns a physics type string in the form `"S"`. The old syntax is still supported.
 
 ```go
 displayToClipboard{text: "The physics type is %s"; params: physics}
@@ -5494,7 +5483,7 @@ trigger1 = PlayerIDExist(var(4))
 
 Returns 1 if a player with the specified index number exists, 0 otherwise. See [PlayerIndex](redirections#playerindexn-new).
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = PlayerIndexExist(2)
 ```
@@ -5504,18 +5493,18 @@ trigger1 = PlayerIndexExist(2)
 <a id="new_playerno"></a>
 ## PlayerNo (new)
 
-Returns character's player number. Player 1 side uses odd numbers (1, 3, 5, 7), player 2 side even numbers (2, 4, 6, 8). Stage [AttachedChar](https://github.com/ikemen-engine/Ikemen-GO/wiki/Stage-features#info_attachedchar) uses number outside maximum player range (9).
+Returns character's player number. Player 1 side uses odd numbers (1, 3, 5, 7), player 2 side even numbers (2, 4, 6, 8). Stage [AttachedChar](https://github.com/ikemen-engine/Ikemen-GO/wiki/Stage-features#new_info_attachedchar) uses number outside maximum player range (9).
 
 **Format:**  
-PlayerNo  
+PlayerNo
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = PlayerNo < 3
 ```
@@ -5525,19 +5514,19 @@ trigger1 = PlayerNo < 3
 <a id="new_playernoexist"></a>
 ## PlayerNoExist (new)
 
-Evaluates if the specified player number is currently in use.  
+Evaluates if the specified player number is currently in use.
 
 **Format:**  
-PlayerNoExist(player_number)  
+PlayerNoExist(player_number)
 
 **Arguments:**  
 player_number  
-An expression that evaluates to the player number to check for (int)  
+An expression that evaluates to the player number to check for (int)
 
 **Return type:**  
-boolean int (1 or 0)  
+boolean int (1 or 0)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = PlayerNoExist(3); Returns true if there's a player number 3
 trigger1 = Player(3), Alive
@@ -5635,15 +5624,15 @@ Returns the number of the anim that the player was last in.
 **Example:**
 
 **Format:**  
-PrevAnim  
+PrevAnim
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = PrevAnim = 200
 ```
@@ -5658,26 +5647,26 @@ Returns the MoveType that the player was last in.
 **Example:**
 
 **Format:**  
-PrevMoveType  
+PrevMoveType
 
 **Arguments:**  
 [oper]  
-=, != (other operators not valid)  
+=, != (other operators not valid)
 
 move_type (char)  
 move_type to compare against: A, I, H (Attack, Idle and GetHit move-types respectively)
 
 **Return type:**  
-boolean int (1 or 0)  
+boolean int (1 or 0)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = PrevMoveType = H
 ```
 
 ### <a name="new_prevmovetype_string">String return</a> (nightly build only)
 
-A comparison is no longer mandatory. When used bare, `PrevMoveType` returns a move type string in the form `"A"`. The old syntax is still supported.  
+A comparison is no longer mandatory. When used bare, `PrevMoveType` returns a move type string in the form `"A"`. The old syntax is still supported.
 
 ```go
 displayToClipboard{text: "The previous move type is %s"; params: prevMoveType}
@@ -5718,26 +5707,26 @@ Returns the StateType that the player was last in.
 **Example:**
 
 **Format:**  
-PrevStateType  
+PrevStateType
 
 **Arguments:**  
 [oper]  
-=, != (other operators not valid)  
+=, != (other operators not valid)
 
 state_type (char)  
 state_type to compare against: S, C, A, L (Stand, Crouch, Air and Liedown respectively)
 
 **Return type:**  
-boolean int (1 or 0)  
+boolean int (1 or 0)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = PrevStateType = C
 ```
 
 ### <a name="new_prevstatetype_string">String return</a> (nightly build only)
 
-A comparison is no longer mandatory. When used bare, `PrevStateType` returns a state type string in the form `"S"`. The old syntax is still supported.  
+A comparison is no longer mandatory. When used bare, `PrevStateType` returns a state type string in the form `"S"`. The old syntax is still supported.
 
 ```go
 displayToClipboard{text: "The previous state type is %s"; params: prevStateType}
@@ -5783,7 +5772,7 @@ trigger1 = ProjCancelTime(0) != -1 && ProjCancelTime(0) < 15
 
 Returns true if the projectile's collision box (either Clsn1 or Clsn2) overlaps with another player's collision boxes.  
 This trigger uses Ikemen's internal collision detection, so it will work even with angled and rescaled boxes.  
-If you want to specify a projectile with a specific projID, create a loop process that combines the projID with ProjVar.  
+If you want to specify a projectile with a specific projID, create a loop process that combines the projID with ProjVar.
 
 **Format:**  
 ProjClsnOverlap(index, playerID, box_type)
@@ -5791,18 +5780,18 @@ ProjClsnOverlap(index, playerID, box_type)
 **Arguments:**  
 index  
 An index number based on all projectiles owned by the player.  
-The index is equivalent to the index when -1 is specified for the ID in ProjVar.  
+The index is equivalent to the index when -1 is specified for the ID in ProjVar.
 
 playerID  
-The ID of the player against which to check the overlap  
+The ID of the player against which to check the overlap
 
 box_type  
-The target's collision box type. Valid values are Clsn1, Clsn2, Size and Dummy (nightly build only)  
+The target's collision box type. Valid values are Clsn1, Clsn2, Size and Dummy (nightly build only)
 
 **Return type:**  
-boolean int (1 or 0)  
+boolean int (1 or 0)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = ProjClsnOverlap(var(3), p2,ID, clsn2)
 ```
@@ -6058,25 +6047,25 @@ trigger1 = ProjHitTime(0) != -1 && ProjHitTime(0) < 15
 Returns the specified projectile parameter. Use -1 for ID to iterate over all projectiles.
 
 **Format:**  
-ProjVar(id, index, param)  
+ProjVar(id, index, param)
 
 **Arguments:**  
 id  
-Expression 1  
+Expression 1
 
 index  
-Expression 2  
+Expression 2
 
 param  
-Valid values are accel x, accel y, angle, angle x, angle y, anim, animelem, animprefix (nightly build only), attr, drawpal.group, drawpal.index, guardflag, highbound, hitflag, layerno, lowbound, pausemovetime, pos x, pos y, projcancelanim, projedgebound, projhitanim, projhits, projID, projmisstime, projpriority, projremove, projremovetime, projremanim, projstagebound, remvelocity x, remvelocity y, scale x, scale y, shader, shadow r, shadow g, shadow b, sprpriority, teamside, vel x, vel y, velmul x, velmul y  
+Valid values are accel x, accel y, angle, angle x, angle y, anim, animelem, animprefix (nightly build only), attr, drawpal.group, drawpal.index, guardflag, highbound, hitflag, layerno, lowbound, pausemovetime, pos x, pos y, projcancelanim, projedgebound, projhitanim, projhits, projID, projmisstime, projpriority, projremove, projremovetime, projremanim, projstagebound, remvelocity x, remvelocity y, scale x, scale y, shader, shadow r, shadow g, shadow b, sprpriority, teamside, vel x, vel y, velmul x, velmul y
 
 **Return type:**  
-int or float  
+int or float
 
 Note:  
-`attr`, `guardflag` and `hitflag` require a comparison against known flags.  
+`attr`, `guardflag` and `hitflag` require a comparison against known flags.
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = ProjVar(1000, 0, vel Y) > 0
 trigger2 = ProjVar(2000, 0, attr) = SCA, HP
@@ -6085,7 +6074,7 @@ trigger3 = ProjVar(3000, 0, guardflag) = L
 
 ### <a name="new_projvar_string">String return</a> (nightly build only)
 
-A comparison is no longer mandatory. When used bare, `attr` returns an attr string in the form `"SCA, NA"`, while `guardflag` and `hitflag` return a flag string in the form `"HAD-"`. The old syntax is still supported.  
+A comparison is no longer mandatory. When used bare, `attr` returns an attr string in the form `"SCA, NA"`, while `guardflag` and `hitflag` return a flag string in the form `"HAD-"`. The old syntax is still supported.
 
 ```go
 displayToClipboard{text: "The attr is %s"; params: projVar(1000, 0, attr)}
@@ -6099,16 +6088,16 @@ displayToClipboard{text: "The attr is %s"; params: projVar(1000, 0, attr)}
 Converts an argument value from degree to radians.
 
 **Format:**  
-Rad(exp)  
+Rad(exp)
 
 **Arguments:**  
 exp  
-Expression  
+Expression
 
 **Return type:**  
-float  
+float
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = Rad(Angle) > pi*0.5
 ```
@@ -6143,22 +6132,22 @@ trigger1 = Random <= 249
 <a id="new_rand"></a>
 ## RandomRange(math) (new)
 
-Generates pseudo-random integer numbers uniformly distributed between the given range (both bounds inclusive).  
+Generates pseudo-random integer numbers uniformly distributed between the given range (both bounds inclusive).
 
 **Format:**  
-RandomRange(lower,upper)  
+RandomRange(lower,upper)
 
 **Arguments:**  
 lower  
-Lower range (inclusive)  
+Lower range (inclusive)
 
 upper  
-Upper range (inclusive)  
+Upper range (inclusive)
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 type = Explod
 trigger1 = RandomRange(var(3), 666) > 100
@@ -6173,15 +6162,15 @@ pos = RandomRange(-300, 600), 0
 Returns the total damage dealt by the opposite team to this character, in the currently ongoing combo. This value is valid as long as the opposite team combo count stays above 0, otherwise it returns 0 too.
 
 **Format:**  
-ReceivedDamage  
+ReceivedDamage
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = ReceivedDamage > (LifeMax / 10)
 ```
@@ -6194,15 +6183,15 @@ trigger1 = ReceivedDamage > (LifeMax / 10)
 Returns the total number of hits done by the opposite team to this character, in the currently ongoing combo. Unlike GetHitVar(hitcount), it takes into account all hits, including those applied by HitAdd. This value is valid as long as the opposite team combo count stays above 0, otherwise it returns 0 too.
 
 **Format:**  
-ReceivedHits  
+ReceivedHits
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = ReceivedHits > 10
 ```
@@ -6212,18 +6201,18 @@ trigger1 = ReceivedHits > 10
 <a id="new_redlife"></a>
 ## RedLife (new)
 
-Returns the amount of [red life](https://github.com/ikemen-engine/Ikemen-GO/wiki/Miscellaneous-Info#redlife) the player has.
+Returns the amount of [red life](https://github.com/ikemen-engine/Ikemen-GO/wiki/Miscellaneous-info#redlife) the player has.
 
 **Format:**  
-RedLife  
+RedLife
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = RedLife = 0
 ```
@@ -6238,34 +6227,34 @@ Checks the attribute parameter of the player's currently-active ReversalDef. If 
 Note: ReversalDefAttr != value1, value2 is logically equivalent to !(ReversalDefAttr = value1, value2).
 
 **Format:**  
-	ReversalDefAttr [oper] value1, value2  
+	ReversalDefAttr [oper] value1, value2
 
 **Arguments:**  
 	[oper]  
-=, !=  
+=, !=
 
 	value1  
-A string that has at least one of the letters "S", "C" and "A" for standing, crouching and aerial attacks respectively. For example, "SA" is for standing and aerial attacks.  
+A string that has at least one of the letters "S", "C" and "A" for standing, crouching and aerial attacks respectively. For example, "SA" is for standing and aerial attacks.
 
 	value2  
-A set of 2-character strings, separated by commas. Each 2-character string must be of the form described: The first character is either "N" for "normal", "S" for "special", or "H" for "hyper". The second character must be either "A" for "attack" (a normal hit attack) or "T" for "throw". For example, "NA, ST" is for normal attacks and special throws.  
+A set of 2-character strings, separated by commas. Each 2-character string must be of the form described: The first character is either "N" for "normal", "S" for "special", or "H" for "hyper". The second character must be either "A" for "attack" (a normal hit attack) or "T" for "throw". For example, "NA, ST" is for normal attacks and special throws.
 
-Assuming the attribute of the player's ReversalDefAttr is in the form:  
+Assuming the attribute of the player's ReversalDefAttr is in the form:
 
-arg1, arg2  
+arg1, arg2
 
-then the trigger condition is determined to be true only if arg1 is a subset of value1, AND arg2 is a subset of value2.  
+then the trigger condition is determined to be true only if arg1 is a subset of value1, AND arg2 is a subset of value2.
 
 **Return type:**  
- boolean int (1 or 0)  
+ boolean int (1 or 0)
 
 **Error conditions:**  
- none  
+ none
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = ReversalDefAttr = A, HA
-  Triggers when the player activates a ReversalDef with the following attributes:  
+  Triggers when the player activates a ReversalDef with the following attributes:
     1. player will reverse an aerial attack
     2. player will reverse a hyper (super) attack
 
@@ -6277,7 +6266,7 @@ trigger1 = ReversalDefAttr = SC, NA, SA
 
 ### <a name="new_reversaldefattr_string">String return</a> (nightly build only)
 
-A comparison is no longer mandatory. When used bare, `ReversalDefAttr` returns an attr string in the form `"SCA, NA"`. The old syntax is still supported.  
+A comparison is no longer mandatory. When used bare, `ReversalDefAttr` returns an attr string in the form `"SCA, NA"`. The old syntax is still supported.
 
 ```go
 displayToClipboard{text: "The reversal attr is %s"; params: reversalDefAttr}
@@ -6358,19 +6347,19 @@ The `RootDist` trigger now also accepts a `Z` argument. Returns the distance bet
 Returns the rounded value of `val` to specified `precision` (number of digits after the decimal point). `precision` can also be negative or zero.
 
 **Format:**  
-Round(val,precision)  
+Round(val,precision)
 
 **Arguments:**  
 val  
-Expression evaluating to the value to round.  
+Expression evaluating to the value to round.
 
 precision  
-Expression evaluating to the number of decimal digits to round to. If the precision is positive, the rounding will occur after the decimal point. If the precision is negative, the rounding will occur before the decimal point. If the absolute value of the precision is greater than or equal to the number of digits, the result of the rounding is equal to 0.  
+Expression evaluating to the number of decimal digits to round to. If the precision is positive, the rounding will occur after the decimal point. If the precision is negative, the rounding will occur before the decimal point. If the absolute value of the precision is greater than or equal to the number of digits, the result of the rounding is equal to 0.
 
 **Return type:**  
-float  
+float
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = Round(var(3), -2) > 100
 ```
@@ -6489,15 +6478,15 @@ Returns how many total rounds the teamside has won during the current match. Res
 Returns the tick count since the start of the round.
 
 **Format:**  
-RoundTime  
+RoundTime
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = RoundTime > 600
 ```
@@ -6514,7 +6503,7 @@ At the start of each frame, players are sorted into a list for code processing b
 <a id="new_scale"></a>
 ## Scale (new)
 
-Returns the value of the player's drawing scale. `Scale X` and `Scale Y` refer to the scale applied by `AngleDraw`. `Scale Z` refers to the rescaling that affects the player when moving in the Z space.  
+Returns the value of the player's drawing scale. `Scale X` and `Scale Y` refer to the scale applied by `AngleDraw`. `Scale Z` refers to the rescaling that affects the player when moving in the Z space.
 
 **Format:**  
 Scale argument
@@ -6522,10 +6511,10 @@ Scale argument
 **Arguments:**  
 x, y, z
 
-**Return type:**
+**Return type:**  
 float
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = Scale x > 2 && Scale y > 1
 ```
@@ -6538,15 +6527,15 @@ trigger1 = Scale x > 2 && Scale y > 1
 Returns the score points gained in this round by all team members.
 
 **Format:**  
-Score  
+Score
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-float  
+float
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = Score > 10000
 ```
@@ -6559,15 +6548,15 @@ trigger1 = Score > 10000
 Returns the total score points value. Takes into account all team members, previous rounds and previous matches since the start of this game mode.
 
 **Format:**  
-ScoreTotal  
+ScoreTotal
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-float  
+float
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = ScoreTotal > 1000000
 ```
@@ -6698,16 +6687,16 @@ boolean int (1 or 0)
 Checks for the existence of a state only within P1's state numbers, even when P1 is custom stated by a hit. Returns 1 if there is a statedef with the specified number. Otherwise it returns 0. Use the statedef number you want to recognize in parentheses.
 
 **Format:**  
-SelfStatenoExist(exprn)  
+SelfStatenoExist(exprn)
 
 **Arguments:**  
 exprn  
-An expression evaluating to a state number (int).  
+An expression evaluating to a state number (int).
 
 **Return type:**  
-boolean int (1 or 0)  
+boolean int (1 or 0)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = !SelfStatenoExist(200)
   ;Triggers if the player is missing state 200.
@@ -6720,7 +6709,7 @@ trigger1 = !SelfStatenoExist(200)
 
 Returns the name of the custom shader applied to the player. If no custom shader is applied, "" is returned.
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = shader != ""
   ;Triggers if any shader is applied to the player.
@@ -6728,7 +6717,7 @@ trigger1 = shader != ""
 
 ### <a name="new_shader_string">String return</a> (nightly build only)
 
-`Shader` can now return a string directly instead of requiring a comparison.  
+`Shader` can now return a string directly instead of requiring a comparison.
 
 ```go
 displayToClipboard{text: "The shader is %s"; params: shader}
@@ -6746,12 +6735,12 @@ Sign(exp)
 
 **Arguments:**  
 exp  
-Expression  
+Expression
 
 **Return type:**  
 int
 
-**Example:**  
+**Example:**
 ```ini
 var(0) = var(0)*Sign(vel x)
 ```
@@ -6793,19 +6782,19 @@ Returns the specified sound channel parameter. Use -1 for channelNo to find the 
 **Warning: The results of this trigger are NOT network-safe due to the asynchronous nature of sound playback. Usage of this trigger in production environments is discouraged.**
 
 **Format:**  
-SoundVar(channelNo, param)  
+SoundVar(channelNo, param)
 
 **Arguments:**  
 channelNo  
-Expression  
+Expression
 
 param  
-Valid values are group, number, freqmul, isplaying, length, loopcount, loopstart, loopend, pan, position, priority, samplerate (nightly build only), startposition, volumescale  
+Valid values are group, number, freqmul, isplaying, length, loopcount, loopstart, loopend, pan, position, priority, samplerate (nightly build only), startposition, volumescale
 
 **Return type:**  
-int or float  
+int or float
 
-**Example:**  
+**Example:**
 ```ini
 var(0) = SoundVar(0, IsPlaying)
 fvar(1) = SoundVar(1, VolumeScale)
@@ -6817,18 +6806,18 @@ fvar(1) = SoundVar(1, VolumeScale)
 ## SpritePlayerNo (new)
 
 Returns the player number of the owner of the player's current sprite.  
-Normally returns the same number as the player's player number, but when for instance `ChangeAnim2` is used in a custom state, it will return the number of who owns that sprite.  
+Normally returns the same number as the player's player number, but when for instance `ChangeAnim2` is used in a custom state, it will return the number of who owns that sprite.
 
 **Format:**  
-SpritePlayerNo  
+SpritePlayerNo
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
 int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = Player(SpritePlayerNo), SelfAnimExist(1234)
 ```
@@ -6838,17 +6827,17 @@ trigger1 = Player(SpritePlayerNo), SelfAnimExist(1234)
 <a id="new_spritevar"></a>
 ## SpriteVar (new)
 
-Returns information about the player's current sprite.  
+Returns information about the player's current sprite.
 
 **Format:**  
-SpriteVar(param_name)  
+SpriteVar(param_name)
 
 **Arguments:**  
 param_name  
 The name of the parameter to check. Valid values are:  
 Group, Height, Image, Width, XOffset, YOffset
 
-**Example:**  
+**Example:**
 ```ini
 ; top left corner of sprite
 pos = -SpriteVar(xoffset), -SpriteVar(yoffset)
@@ -6864,15 +6853,15 @@ pos = -SpriteVar(xoffset) + SpriteVar(width), -SpriteVar(yoffset) + SpriteVar(he
 Returns the player's/helper's current SprPriority value.
 
 **Format:**  
-SprPriority  
+SprPriority
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = SprPriority > 0
 ```
@@ -6885,15 +6874,15 @@ trigger1 = SprPriority > 0
 Returns the distance to the stage edge (corner) behind the player.
 
 **Format:**  
-StageBackEdgeDist  
+StageBackEdgeDist
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = StageBackEdgeDist < 100
 ```
@@ -6903,23 +6892,23 @@ trigger1 = StageBackEdgeDist < 100
 <a id="new_stagebgvar"></a>
 ## StageBGVar (new)
 
-Returns information about the stage's BG elements.  
+Returns information about the stage's BG elements.
 
 **Format:**  
 stagebgvar(ID, index, param)
 
 **Arguments:**  
 ID  
-The ID of the element to be checked  
+The ID of the element to be checked
 
 index  
-The index of the element to be checked  
+The index of the element to be checked
 
 param  
-The parameter to check. See details  
+The parameter to check. See details
 
 **Return type:**  
-Varies. See details  
+Varies. See details
 
 **Details:**
 * `actionno`: Returns the animation number for `type = anim` elements (int)
@@ -6940,7 +6929,7 @@ Varies. See details
 * `velocity.x`: Returns the X velocity (float)
 * `velocity.y`: Returns the Y velocity (float)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = StageBGVar(4, 1, actionno) = 40
 ```
@@ -6950,19 +6939,19 @@ trigger1 = StageBGVar(4, 1, actionno) = 40
 <a id="new_stageconst"></a>
 ## StageConst (new)
 
-Returns the value of one of the stage's constants. Stage constant variables can be set under stage's DEF [[Constants]](Stage-features/#constants) section.
+Returns the value of one of the stage's constants. Stage constant variables can be set under stage's DEF [[Constants]](Stage-features#constants) section.
 
 **Format:**  
-StageConst(param_name)  
+StageConst(param_name)
 
 **Arguments:**  
 param_name  
-The name of the constant to check (string).  
+The name of the constant to check (string).
 
 **Return type:**  
-float  
+float
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = StageConst(WaterGround) = 1
 ```
@@ -6975,15 +6964,15 @@ trigger1 = StageConst(WaterGround) = 1
 Returns the distance to the stage edge (corner) in front of the player.
 
 **Format:**  
-StageFrontEdgeDist  
+StageFrontEdgeDist
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = StageFrontEdgeDist < 100
 ```
@@ -6993,18 +6982,18 @@ trigger1 = StageFrontEdgeDist < 100
 <a id="new_stagetime"></a>
 ## StageTime (new)
 
-Returns the stage's internal time, or the amount of ticks since the last stage reset. The value returned by this trigger corresponds directly to the amount of times stage backgrounds have been updated (taking into account `pausebg`, `resetbg`, etc), allowing one to for instance reliably synchronize [attachedchar](https://github.com/ikemen-engine/Ikemen-GO/wiki/Stage-features#info_attachedchar) actions to what's currently displayed by the stage.
+Returns the stage's internal time, or the amount of ticks since the last stage reset. The value returned by this trigger corresponds directly to the amount of times stage backgrounds have been updated (taking into account `pausebg`, `resetbg`, etc), allowing one to for instance reliably synchronize [attachedchar](https://github.com/ikemen-engine/Ikemen-GO/wiki/Stage-features#new_info_attachedchar) actions to what's currently displayed by the stage.
 
 **Format:**  
-StageTime  
+StageTime
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = StageTime > 600
 ```
@@ -7067,11 +7056,11 @@ info.ikemenversion.patch = *patch version component* (int)
 info.mugenversion.major = *major version component* (int)  
 info.mugenversion.minor = *minor version component* (int)  
 stageinfo.localcoord.x = *width* (int)  
-stageinfo.localcoord.y = *height* (int)  
+stageinfo.localcoord.y = *height* (int)
 
 ### <a name="changed_stagevar_string">String return</a> (nightly build only)
 
-A comparison is no longer mandatory. When used bare, `StageVar` returns the stage's name, display name or author name as a string, so it can be compared against another string instead of only a literal. The old syntax is still supported.  
+A comparison is no longer mandatory. When used bare, `StageVar` returns the stage's name, display name or author name as a string, so it can be compared against another string instead of only a literal. The old syntax is still supported.
 
 ```go
 displayToClipboard{text: "The stage name is %s"; params: StageVar(info.name)}
@@ -7085,15 +7074,15 @@ displayToClipboard{text: "The stage name is %s"; params: StageVar(info.name)}
 Returns 1 if character is under standby effect (assigned by [TagOut](sctrl#new_tagout) sctrl).
 
 **Format:**  
-Standby  
+Standby
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-boolean int (1 or 0)  
+boolean int (1 or 0)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = !Standby
 ```
@@ -7166,7 +7155,7 @@ trigger1 = StateType != A
 
 ### <a name="changed_statetype_string">String return</a> (nightly build only)
 
-A comparison is no longer mandatory. When used bare, `StateType` now returns a state type string in the form `"S"`. The old syntax is still supported.  
+A comparison is no longer mandatory. When used bare, `StateType` now returns a state type string in the form `"S"`. The old syntax is still supported.
 
 ```go
 displayToClipboard{text: "The state type is %s"; params: StateType}
@@ -7264,20 +7253,20 @@ value = tan(pi/4)
 <a id="new_teamleader"></a>
 ## TeamLeader (new)
 
-Returns [playerno](triggers#playerno) of the character that is considered a team leader. In modes where only one player is controlled in particular round (*single*, *turns* and *ratio*) it will be either 1 or 2, depending on team side. In *simul* and *tag* modes, team leader is the first party member (again 1 or 2) by default, but who is considered a leader can be also dynamically adjusted via optional [TagIn](sctrl#new_tagin) sctrl *leader* parameter.
+Returns [playerno](triggers#new_playerno) of the character that is considered a team leader. In modes where only one player is controlled in particular round (*single*, *turns* and *ratio*) it will be either 1 or 2, depending on team side. In *simul* and *tag* modes, team leader is the first party member (again 1 or 2) by default, but who is considered a leader can be also dynamically adjusted via optional [TagIn](sctrl#new_tagin) sctrl *leader* parameter.
 
 Manually swapping leader changes lifebar elements assignment - leader always uses P1 (or P2, depending on team side) lifebar elements, remaining players positions are moved accordingly, in ascending players order.
 
 **Format:**  
-TeamLeader  
+TeamLeader
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = TeamLeader = PlayerNo
 ```
@@ -7329,7 +7318,7 @@ trigger1 = TeamMode = Tag
 
 ### <a name="changed_teammode_string">String return</a> (nightly build only)
 
-A comparison is no longer mandatory. When used bare, `TeamMode` returns the current mode as a string directly, which can be read by another trigger or displayed. The old syntax is still supported.  
+A comparison is no longer mandatory. When used bare, `TeamMode` returns the current mode as a string directly, which can be read by another trigger or displayed. The old syntax is still supported.
 
 ```go
 displayToClipboard{text: "The current mode is %s"; params: TeamMode}
@@ -7367,15 +7356,15 @@ trigger1 = TeamSide = 2
 Returns character's team size (for *turns* mode it returns information that was previously not obtainable, for other team modes the returned value is equivalent to using `NumPartner + 1`)
 
 **Format:**  
-TeamSize  
+TeamSize
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = TeamSize = 4
 ```
@@ -7436,15 +7425,15 @@ trigger1 = Time = 2
 Returns the amount of clock ticks since the battle began (0 if time is disabled). Value returned by this trigger corresponds to lifebar timer (only ticks during RoundState = 2)
 
 **Format:**  
-TimeElapsed  
+TimeElapsed
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = TimeElapsed > 600
 ```
@@ -7492,15 +7481,15 @@ trigger1 = TimeMod = 4, = [2, 3]
 Returns the amount of clock ticks until time over (-1 if time is disabled). Value returned by this trigger corresponds to lifebar timer (only ticks during RoundState = 2)
 
 **Format:**  
-TimeRemaining  
+TimeRemaining
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = TimeRemaining > 600
 ```
@@ -7513,15 +7502,15 @@ trigger1 = TimeRemaining > 600
 Returns the total number of clock ticks that have elapsed so far. Takes into account previous rounds and matches since the start of this game mode.
 
 **Format:**  
-TimeTotal  
+TimeTotal
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-int  
+int
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = TimeTotal > 5940
 ```
@@ -7544,12 +7533,12 @@ TopBoundDist gives the distance between the player's z-axis and the `topbound` l
 TopBoundDist
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
 float
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = TopBoundDist < 40
 ```
@@ -7706,10 +7695,10 @@ trigger1 = !WinKO
 Returns true if the player (or the player's team, in team mode) has won the round with health below the limit set by ``clutch.threshold`` in fight.def. If the parameter isn't defined, the default is under 10%.
 
 **Format:**  
-WinClutch  
+WinClutch
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
 boolean int (1 or 0)
@@ -7722,15 +7711,15 @@ boolean int (1 or 0)
 Returns true if the player (or the player's team, in team mode) has won the round with the finishing blow being a hyper attack.
 
 **Format:**  
-WinHyper  
+WinHyper
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-boolean int (1 or 0)  
+boolean int (1 or 0)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = !WinHyper
 ```
@@ -7743,15 +7732,15 @@ trigger1 = !WinHyper
 Returns true if the player (or the player's team, in team mode) has won the round with the finishing blow being a special attack.
 
 **Format:**  
-WinSpecial  
+WinSpecial
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
-boolean int (1 or 0)  
+boolean int (1 or 0)
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = !WinSpecial
 ```
@@ -7767,12 +7756,12 @@ Returns the value of the player's Xangle applied with AngleDraw/AngleSet/AngleAd
 XAngle
 
 **Arguments:**  
-none  
+none
 
-**Return type:**
+**Return type:**  
 float
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = XAngle >= 90
 ```
@@ -7788,12 +7777,12 @@ Returns the value of the player's xshear applied with TransformSprite sctrl.
 xshear
 
 **Arguments:**  
-none  
+none
 
 **Return type:**  
 float
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = xshear > 40
 ```
@@ -7809,12 +7798,12 @@ Returns the value of the player's yangle applied with AngleDraw/AngleSet/AngleAd
 YAngle
 
 **Arguments:**  
-none  
+none
 
-**Return type:**
+**Return type:**  
 float
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = YAngle >= 90
 ```
@@ -7832,12 +7821,12 @@ ZoomVar(param_name)
 **Arguments:**  
 param_name  
 The name of the variable to check. Valid values are:  
-scale, pos.x, pos.y, lag, time  
+scale, pos.x, pos.y, lag, time
 
 **Return type:**  
 int or float
 
-**Example:**  
+**Example:**
 ```ini
 trigger1 = ZoomVar(scale) < 0.9
 trigger2 = ZoomVar(pos.x) >= 100
