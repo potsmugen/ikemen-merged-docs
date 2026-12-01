@@ -60,6 +60,16 @@ class RewriteLinksTests(unittest.TestCase):
             "[PlatformAngle](https://github.com/ikemen-engine/Ikemen-GO/wiki/State-controllers-(changed)#changed_projectile_platformangle)",
         )
 
+    def test_heading_anchors_on_new_pages_map_to_explicit_anchors(self):
+        self.assertEqual(
+            rewrite_links("[MotifState](Triggers-(new)#motifstate)"),
+            "[MotifState](triggers#new_motifstate)",
+        )
+        self.assertEqual(
+            rewrite_links("[ModifyBGCtrl](State-controllers-(new)#modifybgctrl)"),
+            "[ModifyBGCtrl](sctrl#new_modifybgctrl)",
+        )
+
     def test_trigger_redirection_links_target_the_redirections_page(self):
         self.assertEqual(
             rewrite_links("[PlayerIndex](Triggers-(new)/#redirection_playerindex)"),

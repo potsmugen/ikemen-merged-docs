@@ -375,6 +375,9 @@ def rewrite_links(text: str) -> str:
         if (page_key, anchor.casefold()) in external_anchor_links:
             target = None
         if target:
+            # Merged headings get a "(new)" tag, so heading-based anchors no longer match; use the explicit anchor instead
+            if page_key.endswith("-(new)") and anchor and not re.match(r"^(new|changed|redirection)[_-]", anchor, re.IGNORECASE):
+                anchor = "new_" + anchor.casefold()
             anchor = anchor_aliases.get((page_key, anchor.casefold()), anchor)
             redirect = re.match(r"^redirection[_-](.+)$", anchor, re.IGNORECASE)
             if redirect:
