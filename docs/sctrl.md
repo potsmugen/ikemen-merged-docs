@@ -4506,6 +4506,12 @@ none
 <a id="changed_hitoverride"></a>
 ## HitOverride (changed)
 
+### <a name="changed_hitoverride_allowpalfx">allowpalfx</a> (nightly build only)
+
+**allowpalfx = *value* (bool)**
+
+If set to 1, an overridden hit can still apply the incoming Hit PalFX to the target. Defaults to 0.
+
 ### <a name="changed_hitoverride_forceguard">forceguard</a>
 
 **forceguard = *value* (bool)**
