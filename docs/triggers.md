@@ -59,6 +59,8 @@
 - [Ctrl (old)](#ctrl-old)
 - [CustomBoundLeft (nightly build only) (new)](#customboundleft-nightly-build-only-new)
 - [CustomBoundRight (nightly build only) (new)](#customboundright-nightly-build-only-new)
+- [CustomBoundZBottom (nightly build only) (new)](#customboundzbottom-nightly-build-only-new)
+- [CustomBoundZTop (nightly build only) (new)](#customboundztop-nightly-build-only-new)
 - [DebugMode (new)](#debugmode-new)
 - [DecisiveRound (new)](#decisiveround-new)
 - [Defence (new)](#defence-new)
@@ -1902,6 +1904,20 @@ float
 ```ini
 trigger1 = CustomBoundRight > 200
 ```
+
+---
+
+<a id="new_customboundzbottom"></a>
+## CustomBoundZBottom (nightly build only) (new)
+
+Returns the configured front Z boundary for the player as a float in world coordinates. Defaults to the stage's `botbound` in world coordinates when no custom Z boundary is active. Facing, character localcoord and camera clipping do not affect the result. See [CustomBoundSet](sctrl#new_customboundset).
+
+---
+
+<a id="new_customboundztop"></a>
+## CustomBoundZTop (nightly build only) (new)
+
+Returns the configured back Z boundary for the player as a float in world coordinates. Defaults to the stage's `topbound` in world coordinates when no custom Z boundary is active. Facing, character localcoord and camera clipping do not affect the result. See [CustomBoundSet](sctrl#new_customboundset).
 
 ---
 

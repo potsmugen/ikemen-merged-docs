@@ -34,4 +34,4 @@ The M.U.G.E.N documentation was validated against the engine itself and updated 
 ---
 
 *Updates checked daily via GitHub Actions.*  
-*Last updated: 2026-12-02 20:23:43 UTC*
+*Last updated: 2026-12-03 23:59:27 UTC*

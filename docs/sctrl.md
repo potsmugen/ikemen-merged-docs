@@ -1681,7 +1681,7 @@ none
 <a id="new_customboundset"></a>
 ## CustomBoundSet (nightly build only) (new)
 
-Sets custom horizontal boundaries for the player, replacing the normal stage boundaries without affecting the camera itself. The boundaries can be set independently for each player.
+Sets movement boundaries for an individual player on X, Z, or both axes. The camera keeps following the players according to the stage settings.
 
 Custom boundaries affect movement restrictions, edge related triggers, corner push.
 
@@ -1701,9 +1701,15 @@ If omitted, the current custom left boundary is retained, or the default stage l
 Specifies the right boundary.  
 If omitted, the current custom right boundary is retained, or the default stage right boundary is used if no custom boundary is active.
 
+**ztop = *z_top_bound* (float)**
+
+**zbottom = *z_bottom_bound* (float)**
+
+Set the back and front limits of the player's movement on the Z axis in world coordinates. An omitted edge keeps its current custom value, or defaults to the corresponding physical stage edge (`topbound` or `botbound`). These limits apply on stages with depth while [DepthBound](#new_depthbound) is enabled.
+
 **time = *time* (int)**
 
-Number of ticks the custom boundaries remain active. Set to -1 to make them last indefinitely, or 0 to immediately restore the normal boundaries.  Defaults to 1.
+Number of ticks the custom boundaries remain active. Defaults to 1. Use -1 for an indefinite duration. Each axis keeps its own timer. Updating only Z preserves the X settings and vice versa. With `time = 0`, supplying an edge clears that axis. With `time = 0` and no edges, both axes are cleared.
 
 **camerabound = *bound_flag* (bool)**
 
@@ -1712,22 +1718,37 @@ Defaults to 1.
 
 **postype = *position_type* (string)**
 
-Specifies the reference position for `left` and `right`.
+Specifies the reference position for the supplied edges.
 
 - `None`: Absolute stage coordinates.
-- `Stage`: Offsets relative to the original left and right stage boundaries, respectively.
+- `Stage`: Offsets relative to the corresponding original stage edges. For example, a positive `ztop` and a negative `zbottom` narrow the playable depth.
 
 Defaults to `None`.
 
 **Details:**
 
-The `left` and `right` parameters use world coordinates and are not scaled by the player's localcoord or affected by facing.
+All four edges use world coordinates and are not scaled by the player's localcoord or affected by facing.
 
 Helpers inherit their parent's custom boundaries when created.
 
-The `CustomBoundLeft` and `CustomBoundRight` triggers can be used to retrieve the current boundary positions.
+Use `CustomBoundLeft`, `CustomBoundRight`, `CustomBoundZTop` and `CustomBoundZBottom` to retrieve the configured edges.
+
+While the player has custom Z bounds, `TopBoundDist`, `BotBoundDist` and their body-distance variants measure distance to those bounds. The player's projectiles also use them when checking `projdepthbound`. With only custom X bounds, or once the custom Z bounds expire or are cleared, these checks use the stage's `topbound` and `botbound`.
+
+On Z, `camerabound = 1` also enforces the character's Z screen margins when [ScreenBound](sctrl#changed_screenbound_value) is enabled. With `camerabound = 0`, the character can walk offscreen up to the custom depth limits.
 
 **Examples:**
+
+Keep this player between Z = -80 and Z = 120:
+
+```ini
+[State 0, Limit depth]
+type = CustomBoundSet
+trigger1 = Time = 0
+ztop = -80
+zbottom = 120
+time = -1
+```
 
 Restrict the player to a specific area for 120 ticks:
 ```ini
@@ -1868,7 +1889,7 @@ edge = 0, 0
 <a id="new_depthbound"></a>
 ## DepthBound (nightly build only) (new)
 
-Lets a character bypass topbound and botbound from stage.
+Controls whether the stage's physical Z limits (`topbound` and `botbound`) apply to the character. Use [ScreenBound](sctrl#changed_screenbound_value) to control the Z screen limits.
 
 **Required parameters:**
 
@@ -4390,6 +4411,17 @@ For backwards compatibility reasons, this acceleration is not used by default, a
 
 **sprpriority = *drawing_priority* (int)**  
 Alternative name for `p1sprpriority`, kept from DOS M.U.G.E.N. Used only when `p1sprpriority` is not specified.
+
+### <a name="changed_hitdef_n">n (velocity preservation)</a> (nightly build only)
+
+The ground.velocity, air.velocity, down.velocity, guard.velocity, airguard.velocity parameters accept `n` in place of any velocity component (X, Y or Z).
+
+Using `n` preserves P2's current velocity on the corresponding axis when the attack connects.
+
+**Example:**
+```ini
+ground.velocity = n, -5, n
+```
 
 ---
 
@@ -7583,6 +7615,14 @@ none
 <a id="changed_screenbound"></a>
 ## ScreenBound (changed)
 
+### <a name="changed_screenbound_value">Value</a> (nightly build only)
+
+**value = *bound_x*, *bound_z* (boolean, boolean)**
+
+The first value controls whether the character is kept on screen in X. The optional second value controls containment in Z. If only one value is given, it applies to both axes. If the parameter is omitted, both flags default to 0.
+
+For example, `value = 0, 1` allows the character to leave through the sides while keeping its Z movement within the stage's [Z screen margins](https://github.com/ikemen-engine/Ikemen-GO/wiki/Stage-features#new_bound_zscreentop). Use [DepthBound](sctrl#new_depthbound) to control the physical Z limits.
+
 ### <a name="changed_screenbound_stagebound">StageBound</a>
 
 Lets a character bypass leftbound and rightbound from stage.
@@ -9294,6 +9334,8 @@ The camera zoom factor as a float. Values greater than 1 zoom in, while values b
 ### <a name="changed_zoom_stagebound">StageBound</a>
 
 If set to 1, the zoom position is restricted to the stage boundaries. Defaults to 1.
+
+**Nightly build only:** On Z-axis stages, the vertical range available to the zoom includes the camera travel allowed by `zboundtop` and `zboundbot`.
 
 ### <a name="changed_zoom_time">Time</a>
 
