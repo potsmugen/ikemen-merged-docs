@@ -68,6 +68,7 @@
 - [Gravity (old)](#gravity-old)
 - [GroundLevelOffset (new)](#groundleveloffset-new)
 - [GuardBreakSet (new)](#guardbreakset-new)
+- [GuardDef (nightly build only) (new)](#guarddef-nightly-build-only-new)
 - [GuardPointsAdd (new)](#guardpointsadd-new)
 - [GuardPointsSet (new)](#guardpointsset-new)
 - [Height (new)](#height-new)
@@ -902,7 +903,11 @@ While asserted, the player's animation will be frozen on the current frame.
 
 #### <a name="changed_assertspecial_flag_autoguard">AutoGuard</a>
 
-While asserted, makes the player guard automatically, without need to press back direction. The player will also switch automatically between standing and crouching guard.
+While asserted, makes the player guard automatically, without need to press back direction.  
+The player will also switch automatically between standing and crouching guard.
+
+**Nightly build only:**  
+Has no effect while [GuardDef](sctrl#new_guarddef) is used.
 
 #### <a name="changed_assertspecial_flag_camerafreeze">CameraFreeze</a>
 
@@ -1109,6 +1114,9 @@ While asserted, makes the player code be processed after all other players.
 #### <a name="changed_assertspecial_flag_sizepushonly">SizePushOnly</a>
 
 In Ikemen, like Mugen, characters will push each other when both their size boxes (width * height) and their Clsn2 boxes overlap. Asserting this flag makes it so that only the size boxes are checked, as in most fighting games.
+
+**Nightly build only:**  
+Clsn2 overlap is no longer necessary, so this flag disables the Clsn2 presence check instead.
 
 #### <a name="changed_assertspecial_flag_skipfightdisplay">SkipFightDisplay</a>
 
@@ -3047,7 +3055,7 @@ none
 Changes a player's `GetHitVar` directly, without requiring a hit.
 
 **Supported parameters:**  
-ID, airtype, animtype, attr, chainid, crouch.friction, ctrltime, damage, dizzypoints, down.recover, down.recovertime, fall, fall.damage, fall.envshake.ampl, fall.envshake.decay, fall.envshake.dir, fall.envshake.diradd, fall.envshake.freq, fall.envshake.mul, fall.envshake.phase, fall.envshake.time, fall.kill, fall.recover, fall.recovertime, fall.xvel, fall.yvel, fall.zvel, fallcount, groundtype, guardcount, guarded, guardpoints, hitcount, hitshaketime, hittime, playerid, playerno, projid, redlife, slidetime, stand.friction, teamside, xaccel, xvel, yaccel, yvel, zaccel, zvel
+ID, air.animtype, air.velocity.x, air.velocity.y, air.velocity.z, airguard.velocity.x, airguard.velocity.y, airguard.velocity.z, airtype, animtype, attr, chainid, crouch.friction, ctrltime, damage, dizzypoints, down.recover, down.recovertime, down.velocity.x, down.velocity.y, down.velocity.z, facing, fall, fall.animtype, fall.damage, fall.envshake.ampl, fall.envshake.decay, fall.envshake.dir, fall.envshake.diradd, fall.envshake.freq, fall.envshake.mul, fall.envshake.phase, fall.envshake.time, fall.kill, fall.recover, fall.recovertime, fall.time, fall.xvel, fall.yvel, fall.zvel, fallcount, ground.animtype, ground.velocity.x, ground.velocity.y, ground.velocity.z, groundtype, guard.velocity.x, guard.velocity.y, guard.velocity.z, guardcount, guarddamage, guarded, guardflag, guardko, guardpoints, guardpower, hit, hitcount, hitdamage, hitpower, hitshaketime, hittime, keepstate, kill, playerid, playerno, power, priority, projid, redlife, reversed, score, slidetime, sparkx, sparky, stand.friction, teamside, xaccel, xoff, xvel, xveladd, yaccel, yoff, yvel, yveladd, zaccel, zoff, zvel
 
 **Example:**
 ```ini
@@ -3114,6 +3122,35 @@ Set to nonzero to add Guard Break flag, or 0 to remove it.
 **Example:**
 ```go
 guardBreakSet{value: 1}
+```
+
+---
+
+<a id="new_guarddef"></a>
+## GuardDef (nightly build only) (new)
+
+Defines how a player should guard incoming attacks.  
+When active, it replaces the default guarding mechanic for one frame.
+
+Note: Holding back can still start state 120 as usual. Use AssertSpecial flags such as `NoStandGuard` for a full override.
+
+**Required parameters:**  
+none
+
+**Optional parameters:**
+
+**guardflag = *hit_flags* (string)**  
+The player guards attacks whose HitDef `guardflag` contains any of these flags (H, L or A).  
+If omitted, the player can't guard.
+
+**stateno = *state_no* (int)**  
+The state the player goes to after guarding a hit.  
+If omitted, the player guards without changing state.
+
+**Example:**
+```ini
+# Guard any attack level
+guardDef{guardflag: HLA; stateno: 150}
 ```
 
 ---
@@ -4201,9 +4238,9 @@ Defaults to -1 for Ikemen characters and 0.7 for Mugen characters.
 
 See `ground.cornerpush.velmul`.
 
-### <a name="changed_hitdef_guard_hittime">guard.hittime</a>
+### <a name="changed_hitdef_guard_ctrltime">guard.ctrltime</a> (nightly build only)
 
-If the character has `ikemenversion`, this value now defaults to `ground.hittime` as documented, as opposed to `ground.slidetime`.
+If the character has `ikemenversion`, `guard.ctrltime` defaults to `guard.hittime` instead of `guard.slidetime`, so control returns when the guard stun ends.
 
 ### <a name="changed_hitdef_guardpoints">guardpoints</a>
 
