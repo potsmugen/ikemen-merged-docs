@@ -278,6 +278,19 @@ RedirectID = Player(TeamLeader), ID
 Due to limitations in how some logic must be handled, certain state controllers may not work with RedirectID. Usually because of the order the players are processed in.  
 TODO: list of sctrls that can't be redirected.
 
+## <a name="changed_all_strings">String concatenation</a> (nightly build only)
+
+Any parameter that takes a string can join strings with `+`. Adding a string and a number gives Undefined and prints a warning, so use [String](triggers#new_string) to convert numbers first.
+
+**Example:**
+```ini
+[State Test]
+type = Text
+trigger1 = Time = 0
+text = "Hello, " + Map(Title) + " " + Name + "! Life: %d"
+params = Life
+```
+
 ---
 
 # State Controllers
@@ -621,6 +634,9 @@ This is the same as DisplayToClipboard, except that message text is added on a n
 ## AppendToClipboard, DisplayToClipboard (changed)
 
 Unlike Mugen, Ikemen GO can use unlimited amount of numeric arguments. Also it supports format specifiers, e.g. %0.2f (prints float value truncated to 2 digits), %v (prints the value in a default format and optimal formatting, regardless if it's int, float or string).
+
+**Nightly build only:**  
+The text can also be a string [joined](sctrl#changed_all_strings) with `+`.
 
 ---
 
@@ -1472,32 +1488,72 @@ The index of the target to bind to. Defaults to 0 (first one).
 
 **This SCTRL is still experimental and subject to possible changes, there is no guarantee this will be supported as is in future IKEMEN Go versions.**
 
-Changes the camera position and the way players interact with screen and stage edges.
+Changes the normal camera position, zoom and the way players interact with screen edges. Unlike [Zoom](sctrl#changed_zoom), this controller changes the camera itself, not a temporary effect applied to it.
 
 **Required parameters:**
 
 **view = "*view_type*" (string)**  
-Specifies the type of view to implement.  
-Valid values are "Fighting", "Follow" or "Free". Fighting works like common MUGEN camera. Follow anchors the camera to a specific player/helper and follows it. Free is not bound to anything other than the own camera's limitations.
+Valid values are "Fighting", "Follow" or "Free". Fighting restores the usual automatic camera. Follow tracks a player or helper. Free uses a fixed target position.
 
 **Optional parameters:**
 
 **pos = *x*, *y* (float, float)**  
-This should be used during Free view, as it lets a character directly control the camera position values.  
-**followid = *id* (int)**  
-When in Follow view and a player/helper ID is specified in this parameter, camera will start following that player/helper.
+In Free view, sets the target CameraPos X and Y, in the executing character's localcoord. In Follow view, offsets the followed character's camera position, in the same units. Positive X is right and positive Y is down, regardless of facing. Follow also accounts for the target's Z projection. If omitted, the target position is retained while the view is unchanged.
 
-**Details:**  
-When in Free view, Screenbound and Movecamera will not influence camera or char positions. Follow view will only be influenced by Screenbound/Movecamera from the player being followed (this might change in the future).
+**scale = *zoom_scale* (float)** (nightly build only)  
+Sets the absolute normal camera zoom as returned by CameraZoom. Must be finite and positive. The manual camera does not use the stage's zoomin/zoomout limits or the global zoom enable setting, but stagebound can impose a minimum scale. Retained across subsequent manual view updates if omitted.
+
+**followid = *id* (int)**  
+PlayerID of the player or helper to follow. Defaults to the executing character when entering Follow, and is retained in Follow if omitted. If the followed character no longer exists, the camera returns to Fighting.
+
+**stagebound = *bound_flag* (bool)** (nightly build only)  
+If 1, the normal camera is restricted to the stage's view area (including the minimum zoom needed to fit). If 0, the camera may move or zoom outside the stage's view area. Defaults to 1 at round start.
+
+**camerabound = *bound_flag* (bool)** (nightly build only)  
+If 1, screen based movement restrictions, edge triggers, are all overridden to be based on the currently controlled camera. If 0, they use the continuously updated Fighting camera instead. Does not disable the actual ScreenBound or DepthBound settings or override CustomBoundSet. Defaults to 1 at round start.
+
+**lag = *lag_factor* (float)** (nightly build only)  
+Camera position and scale approach their targets by a fraction of the remaining difference each tick. 0 is immediate; larger values approach the target more slowly. Must be at least 0 and less than 1. Defaults to 0 at round start.
+
+**endlag = *lag_factor* (float)** (nightly build only)  
+Lag when returning to Fighting. The difference from the moving Fighting camera decays over time. Must be at least 0 and less than 1. Defaults to 0 at round start.
+
+**time = *time* (int)** (nightly build only)  
+Number of ticks to use the manual camera, including the initial movement. Defaults to 1 each time Camera runs. -1 keeps the manual camera indefinitely. 0 releases it, just like view = Fighting, with endlag if configured. The return transition is not included in time. Reapply the controller to refresh its timer without restarting smoothing. CameraFreeze suspends camera updates and the timer.
+
+**Details:**
+
+**Nightly build only:**  
+`view` is required. Camera requests are applied in the camera update after character states run. The current tick's camera and its combat boundaries remain in use until that update. All optional settings except time are retained when omitted, subject to the mode transitions described above. Settings reset at round start.
+
+The normal Fighting camera continues to track characters while the manual camera is active. ScreenBound and MoveCamera still control movement limits and Fighting tracking respectively. CameraPos, CameraZoom, ScreenPos, GameWidth, and GameHeight refer to the visible normal camera or the existing Zoom adjusted view as appropriate, not the selected combat camera.
+
+Earlier versions of Camera changed the view indefinitely by default. To retain that behavior, specify `time = -1`. The CameraBound flag here selects a combat boundaries,  it does not mean the same thing as CameraBound in Zoom sctrl.
 
 **Example:**
+```ini
+[State Test]
+type = Camera
+trigger1 = Time = 1
+view = Free
+pos = 0, -40
+scale = 0.5
+camerabound = 0
+stagebound = 1
+lag = 0.85
+endlag = 0.9
+time = 90
+```
+
 ```go
 camera{
-    view: "Free";
-    pos.x: 0;
-    pos.y: 0;
+    view: "Follow";
+    followid: ID;
+    pos: 0, -20;
+    scale: 1.2;
+    camerabound: 0;
+    time: -1;
 }
-
 ```
 
 ---
@@ -4880,8 +4936,8 @@ Adds a value to a player's map.
 **map = "*map_name*" (string)**  
 Specifies a name of the map that we add value to.
 
-**value = *expr* (int or float)**  
-*expr* is the value to add to the map.
+**value = *expr* (int or float) (or string in nightly build)**  
+*expr* is the value to add to the map. A string is appended to a map holding a string, or to an unset map.
 
 **Optional parameters:**
 
@@ -6159,8 +6215,8 @@ If the player is a helper, adds value to parent's map. If the player is not a he
 **map = "*map_name*" (string)**  
 Specifies a name of the map that we add value to.
 
-**value = *expr* (int or float)**  
-*expr* is the value to add to the map.
+**value = *expr* (int or float) (or string in nightly build)**  
+*expr* is the value to add to the map. A string is appended to a map holding a string, or to an unset map.
 
 **index = *index* (int)** (nightly build only)  
 The index of the map entry to add to. This lets a single map name act as an array.  
@@ -6747,9 +6803,9 @@ Accepts all [DisplayToClipboard](sctrl#changed_clipboard) parameters. <!-- inher
 **Required parameters:**
 
 **text = "*format_string*" (string)**  
-*format_string* must be encased in double-quotes. It is a printf format string, so if you know about printf, you can skip this description. The format string contains any text you wish to display. You can also use \n to generate a line break, and \t to generate a tab character (tab width is equivalent to 4 characters). To display the value of an arithmetic expression, you can put a %d (for ints) or a %f (for floats) in the format string, then specify the expression in the params list. To display a % character, you must put %% in the format string.
+*format_string* is a string, which can be [joined](#changed_all_strings) with `+` (nightly build only). It is a printf format string, so if you know about printf, you can skip this description. The format string contains any text you wish to display. You can also use \n to generate a line break, and \t to generate a tab character (tab width is equivalent to 4 characters). To display the value of an arithmetic expression, you can put a %d (for ints) or a %f (for floats) in the format string, then specify the expression in the params list. To display a % character, you must put %% in the format string.
 
-Following format specifiers are accepted: %v (any type), %d, %i, %f, %F, %e, %E, %g, or %G. Format specifier syntax such as %0.2f is also supported. Recognized escape sequences are \n, \t, \\, and \".
+Following format specifiers are accepted: %v (any type), %s, %d, %i, %f, %F, %e, %E, %g, or %G. Format specifier syntax such as %0.2f is also supported. Recognized escape sequences are \n, \t, \\, and \".
 
 **Optional parameters:**
 
@@ -7383,8 +7439,8 @@ If the player is a helper, adds value to root's map. If the player is not a help
 **map = "*map_name*" (string)**  
 Specifies a name of the map that we add value to.
 
-**value = *expr* (int or float)**  
-*expr* is the value to add to the map.
+**value = *expr* (int or float) (or string in nightly build)**  
+*expr* is the value to add to the map. A string is appended to a map holding a string, or to an unset map.
 
 **index = *index* (int)** (nightly build only)  
 The index of the map entry to add to. This lets a single map name act as an array.  
@@ -8692,8 +8748,8 @@ Adds value to all team members maps.
 **map = "*map_name*" (string)**  
 Specifies a name of the map that we add value to.
 
-**value = *expr* (int or float)**  
-*expr* is the value to add to the map.
+**value = *expr* (int or float) (or string in nightly build)**  
+*expr* is the value to add to the map. A string is appended to a map holding a string, or to an unset map.
 
 **index = *index* (int)** (nightly build only)  
 The index of the map entry to add to. This lets a single map name act as an array.  
@@ -8751,7 +8807,7 @@ Sets the layer to which the text will be drawn on. 0 is in front of the backgrou
 Sets custom localcoord. If omitted, lifebar font defaults to the lifebar localcoord, character font and debug font defaults to the screen localcoord.
 
 **text = "*format_string*" (string)**  
-Text to be rendered. Defaults to "%v" (rendering first *params* argument of any type). *format_string* must be encased in double-quotes. It is a *printf* format string. You can use \t to generate a tab character (tab width is equivalent to 4 characters) and \n to break lines. To display the value of an arithmetic expression, you can put a %d (for ints) or a %f (for floats) in the format string, then specify the expression in the params list. To display a % character, you must put %% in the format string. Accepted format specifiers: %v (any type), %d, %i, %f, %F, %e, %E, %g, or %G. Syntax such as %0.2f is also supported.
+Text to be rendered. Defaults to "%v" (rendering first *params* argument of any type). *format_string* is a string, which can be [joined](#changed_all_strings) with `+` (nightly build only). It is a *printf* format string. You can use \t to generate a tab character (tab width is equivalent to 4 characters) and \n to break lines. To display the value of an arithmetic expression, you can put a %d (for ints) or a %f (for floats) in the format string, then specify the expression in the params list. To display a % character, you must put %% in the format string. Accepted format specifiers: %v (any type), %s, %d, %i, %f, %F, %e, %E, %g, or %G. Syntax such as %0.2f is also supported.
 
 **params = *exp_1*, *exp_2*, ... (int, float or string)**
 

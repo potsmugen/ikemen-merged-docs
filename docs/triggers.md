@@ -127,6 +127,7 @@
 - [InGuardDist (old)](#inguarddist-old)
 - [InputTime (new)](#inputtime-new)
 - [InRunState (nightly build only) (new)](#inrunstate-nightly-build-only-new)
+- [Int (math) (nightly build only) (new)](#int-math-nightly-build-only-new)
 - [IntroState (new)](#introstate-new)
 - [IsAsserted (new)](#isasserted-new)
 - [IsClsnProxy (new)](#isclsnproxy-new)
@@ -268,6 +269,7 @@
 - [StateTime (old)](#statetime-old)
 - [StateType (old)](#statetype-old)
 - [StateType (changed)](#statetype-changed)
+- [String (math) (nightly build only) (new)](#string-math-nightly-build-only-new)
 - [SysFVar (old)](#sysfvar-old)
 - [SysVar (old)](#sysvar-old)
 - [Tan (math) (old)](#tan-math-old)
@@ -2040,7 +2042,7 @@ DisplayName [oper] "name"
 =, != (other operators not valid)
 
 "name" (string)  
-Name to compare against. Must be in double quotes.
+Name to compare against (string).
 
 **Return type:**  
 boolean int (1 or 0)
@@ -2393,6 +2395,9 @@ trigger1 = FirstAttack
 
 Converts argument evaluating to int type into float type.
 
+**Nightly build only:**  
+A string is read as a number, so `Float("3.5")` gives 3.5. A string that isn't a number gives Undefined and prints a warning.
+
 **Format:**  
 Float(exp)
 
@@ -2594,7 +2599,7 @@ GameMode [oper] "name"
 =, != (other operators not valid)
 
 "name" (string)  
-Name to compare against. Must be in double quotes.
+Name to compare against (string).
 
 **Return type:**  
 boolean int (1 or 0)
@@ -3177,7 +3182,7 @@ HelperName [oper] "name"
 =, != (other operators not valid)
 
 "name" (string)  
-Name to compare against. Must be in double quotes.
+Name to compare against (string).
 
 **Return type:**  
 boolean int (1 or 0)
@@ -3805,6 +3810,30 @@ boolean int (1 or 0)
 if !inRunState{
     playSnd{...}
 }
+```
+
+---
+
+<a id="new_int"></a>
+## Int (math) (nightly build only) (new)
+
+Converts argument evaluating to float type into int type, dropping the fractional part.
+
+A string is read as a number, so `Int("12")` gives 12. A string that isn't a number gives Undefined and prints a warning.
+
+**Format:**  
+Int(exp)
+
+**Arguments:**  
+exp  
+Expression
+
+**Return type:**  
+int
+
+**Example:**
+```ini
+var(10) = Int(map(level))
 ```
 
 ---
@@ -5267,7 +5296,7 @@ PXName [oper] "name"
 =, != (other operators not valid)
 
 "name" (string)  
-Name to compare against. Must be in double quotes.
+Name to compare against (string).
 
 **Return type:**  
 boolean int (1 or 0)
@@ -7183,6 +7212,33 @@ A comparison is no longer mandatory. When used bare, `StateType` now returns a s
 
 ```go
 displayToClipboard{text: "The state type is %s"; params: StateType}
+```
+
+---
+
+<a id="new_string"></a>
+## String (math) (nightly build only) (new)
+
+Converts the argument to a string, so it can be [joined](sctrl#changed_all_strings) with other strings. Numbers are formatted like `%v` in [Text](sctrl#new_textrender), unless a format is given.
+
+**Format:**  
+String(exp)  
+String(exp, format)
+
+**Arguments:**  
+exp  
+Expression
+
+format (string) (optional)  
+A format string with one specifier, using the same syntax as [Text](sctrl#new_textrender), for example `"%.2f"` or `"%03d"`.
+
+**Return type:**  
+string
+
+**Example:**
+```ini
+text = "Round " + String(RoundNo)
+text = "Speed: " + String(vel x, "%.2f")
 ```
 
 ---
