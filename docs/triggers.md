@@ -66,6 +66,7 @@
 - [Defence (new)](#defence-new)
 - [DefenceMul (new)](#defencemul-new)
 - [Deg (Math) (new)](#deg-math-new)
+- [DialogueVar (nightly build only) (new)](#dialoguevar-nightly-build-only-new)
 - [DisplayName (new)](#displayname-new)
 - [Dizzy (new)](#dizzy-new)
 - [DizzyPoints (new)](#dizzypoints-new)
@@ -2025,6 +2026,33 @@ float
 **Example:**
 ```ini
 trigger1 = Deg(pi/2) = 90
+```
+
+---
+
+<a id="new_dialoguevar"></a>
+## DialogueVar (nightly build only) (new)
+
+Returns information about the text being typed out by the [Dialogue](sctrl#new_dialogue) state controller, or by [VictoryQuote](sctrl#changed_victoryquote_text) on the victory screen.
+
+**Format:**  
+DialogueVar(param_name)
+
+**Arguments:**  
+param_name  
+The name of the parameter to check. Valid values are:
+- `cue` (string): the name of the `<cue:name>` token reached by the text typing. It's returned for one frame, then "" until the next cue. Cues reached on the same frame are returned on consecutive frames. Cues in text skipped by the player are not returned.
+- `line` (int): number of the text being shown, starting at 1. On the victory screen, the texts of all speaking teammates are counted one after another. 0 when no text is shown.
+- `side` (int): dialogue side that is speaking, 1 or 2. 0 on the victory screen, or when no text is shown.
+- `playerid` (int): PlayerID of the player who is speaking. -1 when no text is shown.
+- `skipped` (boolean int): 1 for one frame after the player skipped the rest of a text. Its cues aren't returned, so code that waits for them can catch up here.
+
+**Example:**
+```ini
+[State 191, Voice]
+type = PlaySnd
+trigger1 = DialogueVar(cue) = "voice1"
+value = 9100,0
 ```
 
 ---
