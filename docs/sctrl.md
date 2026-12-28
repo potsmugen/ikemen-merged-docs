@@ -36,7 +36,6 @@
 - [ChangeAnim (changed)](#changeanim-changed)
 - [ChangeAnim2 (old)](#changeanim2-old)
 - [ChangeAnim2 (changed)](#changeanim2-changed)
-- [Changed state controller features (changed)](#changed-state-controller-features-changed)
 - [ChangeMovelist (new)](#changemovelist-new)
 - [ChangeState (old)](#changestate-old)
 - [ChangeState (changed)](#changestate-changed)
@@ -2052,7 +2051,7 @@ The look and timing of the dialogue come from the screenpack's `[Dialogue Info]`
 ### <a name="new_dialogue_tokens">Text tokens</a>
 
 **Nightly build only:**  
-Tokens use `:` instead of `=`, and the tokens that acted on players were removed. See [Updating to 1.1](Updating-to-1.1#char_sctrl_dialogue).
+Tokens use `:` instead of `=`, and the tokens that acted on players were removed. See [Updating to 1.1](https://github.com/ikemen-engine/Ikemen-GO/wiki/Updating-to-1.1#char_sctrl_dialogue).
 
 Tokens go inside the text in `<>` brackets. `<speaker>` and `<side>` apply to the whole text, so they go at the start of it, before any other token or letter, and once each. The other tokens take effect when the typing reaches them. In tokens starting with `pX`, X is the side (1 or 2). They are named after the `[Dialogue Info]` parameters they change. `<wait>`, `<clear>` and `<cue>` also work in [VictoryQuote](sctrl#changed_victoryquote_text) texts.
 
