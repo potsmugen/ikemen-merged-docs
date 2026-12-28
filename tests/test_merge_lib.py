@@ -4,6 +4,7 @@ from pathlib import Path
 
 from merge_lib import (
     clean_heading,
+    generate_toc_from_sections,
     hide_code_blocks,
     require_entries,
     require_sections,
@@ -82,12 +83,26 @@ class RewriteLinksTests(unittest.TestCase):
             "[Action](https://github.com/ikemen-engine/Ikemen-GO/wiki/Lifebar-features#new_action)",
         )
 
+    def test_dotted_version_in_page_name_is_not_a_file_extension(self):
+        self.assertEqual(
+            rewrite_links("[Updating to 1.1](Updating-to-1.1#char_sctrl_dialogue)"),
+            "[Updating to 1.1](https://github.com/ikemen-engine/Ikemen-GO/wiki/Updating-to-1.1#char_sctrl_dialogue)",
+        )
+
     def test_absolute_links_anchors_and_file_paths_are_unchanged(self):
         source = (
             "[web](https://example.com/a) [anchor](#local) "
             "![image](../assets/example.png)"
         )
         self.assertEqual(rewrite_links(source), source)
+
+
+class TableOfContentsTests(unittest.TestCase):
+    def test_empty_sections_are_not_listed(self):
+        merged = {"Empty (changed)": {"content": ""}, "Explod (old)": {"content": "text"}}
+        self.assertEqual(
+            generate_toc_from_sections(merged), "- [Explod (old)](#explod-old)"
+        )
 
 
 class SourceValidationTests(unittest.TestCase):
@@ -152,6 +167,46 @@ class GeneratedDocsValidationTests(unittest.TestCase):
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(ValueError, "anchor .* is missing"):
+                validate_generated_docs(docs)
+
+    def test_rejects_missing_same_page_anchors(self):
+        with tempfile.TemporaryDirectory() as directory:
+            docs = Path(directory)
+            for filename, title in {
+                "sctrl.md": "State Controller Reference",
+                "triggers.md": "Trigger Reference",
+                "redirections.md": "Trigger Redirection Reference",
+            }.items():
+                (docs / filename).write_text(
+                    f"# {title}\n\n## Table of Contents\n\n## Example\n",
+                    encoding="utf-8",
+                )
+            (docs / "sctrl.md").write_text(
+                (docs / "sctrl.md").read_text(encoding="utf-8")
+                + "\n[Missing](#missing-anchor)\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "same-page anchor .* is missing"):
+                validate_generated_docs(docs)
+
+    def test_rejects_unresolved_page_links_with_dotted_versions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            docs = Path(directory)
+            for filename, title in {
+                "sctrl.md": "State Controller Reference",
+                "triggers.md": "Trigger Reference",
+                "redirections.md": "Trigger Redirection Reference",
+            }.items():
+                (docs / filename).write_text(
+                    f"# {title}\n\n## Table of Contents\n\n## Example\n",
+                    encoding="utf-8",
+                )
+            (docs / "sctrl.md").write_text(
+                (docs / "sctrl.md").read_text(encoding="utf-8")
+                + "\n[Updating](Updating-to-1.1#section)\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "unresolved relative page link"):
                 validate_generated_docs(docs)
 
     def test_rejects_unresolved_relative_wiki_page_links(self):

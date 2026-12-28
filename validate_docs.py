@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from merge_lib import hide_code_blocks, slugify
+from merge_lib import hide_code_blocks, is_file_path, slugify
 
 
 PAGES = {
@@ -48,13 +48,20 @@ def validate_generated_docs(docs_dir: Path = Path("docs")) -> None:
         if len(HEADING_PATTERN.findall(content)) < 3:
             errors.append(f"{path}: too few headings; generated content may be incomplete")
 
+        page_anchors = _anchor_ids(content)
         visible_content, _ = hide_code_blocks(content)
         for match in LINK_PATTERN.finditer(visible_content):
             destination = match.group(2).strip().split(maxsplit=1)[0].strip("<>")
             parsed = urlsplit(destination)
-            if parsed.scheme or parsed.netloc or not parsed.path:
+            if parsed.scheme or parsed.netloc:
                 continue
-            if Path(parsed.path).suffix:
+            if not parsed.path:
+                if parsed.fragment and unquote(parsed.fragment) not in page_anchors:
+                    errors.append(
+                        f"{path}: same-page anchor '#{parsed.fragment}' is missing"
+                    )
+                continue
+            if is_file_path(parsed.path):
                 continue
 
             route = parsed.path.rstrip("/").casefold()

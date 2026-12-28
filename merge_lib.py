@@ -303,6 +303,12 @@ def tag_sections(
 # LINK REWRITING
 # ----------------------------------------------------------------------
 
+def is_file_path(path: str) -> bool:
+    """Tell file paths (usually images) apart from wiki page names."""
+    # Must start with a letter, so page names like "Updating-to-1.1" are not mistaken for files
+    return re.match(r"\.[a-z]", Path(unquote(path)).suffix, re.IGNORECASE) is not None
+
+
 def rewrite_links(text: str) -> str:
     """Route Ikemen wiki links to generated pages or the upstream wiki."""
     page_map = {
@@ -359,7 +365,7 @@ def rewrite_links(text: str) -> str:
             return match.group(0)
 
         # Relative paths to files (usually images) are not wiki page links.
-        if Path(unquote(parsed.path)).suffix:
+        if is_file_path(parsed.path):
             return match.group(0)
 
         page = unquote(parsed.path).rstrip("/")
@@ -423,7 +429,8 @@ def generate_toc_from_sections(merged: Dict[str, Dict[str, Set[str]]], sections_
         sections_to_skip = []
     items = []
     for name in sorted(merged.keys(), key=get_sort_key):
-        if name in sections_to_skip:
+        # Empty sections are not output, so listing them would create dead links
+        if name in sections_to_skip or not merged[name]['content'].strip():
             continue
         clean = clean_heading(name)
         if clean:

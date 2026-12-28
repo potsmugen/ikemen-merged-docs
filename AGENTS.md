@@ -25,16 +25,16 @@ This is a documentation merger, not an editorial spellchecker or style linter. K
 - The reference pages are generated output. Prefer changing the source Markdown or generator code rather than editing `docs/sctrl.md`, `docs/triggers.md`, or `docs/redirections.md` directly. `docs/index.md` is generated from `static/index_template.md` by the workflow when reference content changes.
 - `merge_lib.py::rewrite_links` maps known trigger/state-controller wiki pages to the generated Pages routes, preserves source heading anchors (including mapped legacy aliases), and sends other extensionless relative wiki-page links to the upstream wiki. Relative paths with file extensions are left alone as likely assets.
 - Generators fail on missing required sections or empty parsed reference entries instead of writing obviously incomplete output. Review these guards when upstream headings change.
-- `tests/` contains standard-library tests for merger behavior. CI runs these tests and `validate_docs.py`, which checks generated-page structure and internal routes/anchors; it is not a language or style linter.
+- `tests/` contains standard-library tests for merger behavior. CI runs these tests and `validate_docs.py`, which checks generated-page structure, internal routes/anchors, and same-page anchors; it is not a language or style linter.
 - `.github/workflows/update.yml` pins actions by commit SHA and installs exact Python dependency versions from `requirements.txt`. Keep these versions reviewed and updated deliberately.
 
 ## Validation
 
-At the follow-up on 2026-09-23, 15 standard-library unit tests passed, all three generators completed against the live wiki, and `python validate_docs.py` passed. `python -m compileall` also passed. `git diff --check` reports trailing spaces in regenerated Markdown inherited from the source docs; these spaces encode Markdown line breaks, so don’t strip them indiscriminately.
+At the audit on 2026-12-28, all 22 standard-library unit tests passed, all three generators completed against the live wiki, and `python validate_docs.py` passed. `git diff --check` reports trailing spaces in regenerated Markdown inherited from the source docs; these spaces encode Markdown line breaks, so don’t strip them indiscriminately.
 
 ## Audit baseline (time-sensitive)
 
-At that audit, local `main` was 12 commits behind its available `origin/main` reference. The intervening commits changed generated documentation pages; no generator or workflow files appeared in the diff. The local landing-page timestamp was 2026-07-31, while `origin/main` showed 2026-09-20. Recheck Git state and remote content before relying on these branch and timestamp details.
+At the 2026-12-28 audit, output regenerated from the live wiki matched `origin/main` exactly, with no dropped or duplicate sections. The static M.U.G.E.N sources were not rechecked against the engine. CI commits regenerated pages to `origin/main`, so a local clone is often behind; check Git state before comparing generated pages.
 
 ## Trigger version audit (2026-11-28)
 
